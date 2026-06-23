@@ -1,0 +1,89 @@
+###############################################################################
+# Ingress for blue-green + canary traffic splitting
+#
+# Normal operation:  all traffic → Alibabs-api (live service)
+# Canary mode:       nginx.ingress.kubernetes.io/canary-weight annotation
+#                    is patched by the canary script to split traffic between
+#                    Alibabs-api (stable) and Alibabs-api-canary.
+###############################################################################
+
+# ── Primary ingress (stable / active slot) ────────────────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: Alibabs-ingress
+  namespace: Alibabs
+  labels:
+    app.kubernetes.io/part-of: Alibabs
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Tune proxy timeouts to support long-running SSE/WS connections
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    # Enable real-IP forwarding
+    nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.Alibabs.io
+        - app.Alibabs.io
+      secretName: Alibabs-tls
+  rules:
+    - host: api.Alibabs.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: Alibabs-api
+                port:
+                  number: 80
+    - host: app.Alibabs.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: Alibabs-app
+                port:
+                  number: 3001
+
+---
+# ── Canary ingress (weight is patched to 0 outside canary deployments) ────────
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: Alibabs-ingress-canary
+  namespace: Alibabs
+  labels:
+    app.kubernetes.io/part-of: Alibabs
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # Mark this as the canary ingress
+    nginx.ingress.kubernetes.io/canary: "true"
+    # Weight is set to 0 by default; patched to 5/20/50 during canary rollouts
+    nginx.ingress.kubernetes.io/canary-weight: "0"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.Alibabs.io
+      secretName: Alibabs-tls
+  rules:
+    - host: api.Alibabs.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: Alibabs-api-canary
+                port:
+                  number: 80

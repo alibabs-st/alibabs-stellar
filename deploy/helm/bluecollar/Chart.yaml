@@ -1,0 +1,14 @@
+apiVersion: v2
+name: Alibabs
+description: Alibabs - Find Skilled Workers Near You
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - Alibabs
+  - workers
+  - stellar
+  - soroban
+maintainers:
+  - name: Alibabs Team
+    email: team@Alibabs.io

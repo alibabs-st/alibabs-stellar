@@ -1,0 +1,25 @@
+[package]
+name = "Alibabs-fuzz"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Property-based fuzz tests for Alibabs Soroban contracts"
+
+[lib]
+name = "Alibabs_fuzz"
+
+[[bin]]
+name = "fuzz_register"
+path = "fuzz_targets/fuzz_register.rs"
+
+[[bin]]
+name = "fuzz_tip"
+path = "fuzz_targets/fuzz_tip.rs"
+
+[dev-dependencies]
+soroban-sdk = { version = "21.0.0", features = ["testutils"] }
+Alibabs-registry = { path = "../registry" }
+Alibabs-market = { path = "../market" }
+proptest = "1.4"
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1.3", features = ["derive"] }

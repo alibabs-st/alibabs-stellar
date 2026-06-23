@@ -1,0 +1,14 @@
+packages:
+  - "packages/api"
+  - "packages/app"
+  - "packages/contracts"
+allowBuilds:
+  '@prisma/engines': true
+  argon2: true
+  core-js-pure: true
+  esbuild: true
+  prisma: true
+  protobufjs: true
+  sharp: true
+  unrs-resolver: true
+  v8-profiler-next: true

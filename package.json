@@ -1,0 +1,23 @@
+{
+  "name": "Aibabs",
+  "version": "1.0.0",
+  "description": "Aibabs - Decentralised protocol built on Stellar that connects local skilled workers with users through community-curated listings",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @Aibabs/api dev\" \"pnpm --filter @Aibabs/app dev\"",
+    "build": "pnpm --filter @Aibabs/api build && pnpm --filter @Aibabs/app build",
+    "test": "pnpm --filter @Aibabs/api test && pnpm --filter @Aibabs/app test",
+    "lint": "pnpm --filter @Aibabs/api lint && pnpm --filter @Aibabs/app lint",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,js,json,md}\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3"
+  },
+  "license": "MIT"
+}

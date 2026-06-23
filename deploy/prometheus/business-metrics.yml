@@ -1,0 +1,47 @@
+groups:
+  - name: Alibabs_business_metrics
+    interval: 1m
+    rules:
+      # Worker Registration Metrics
+      - record: Alibabs:worker:registrations:rate
+        expr: rate(Alibabs_worker_registrations_total[1h])
+
+      - record: Alibabs:worker:active:total
+        expr: Alibabs_workers_active
+
+      - record: Alibabs:worker:by_category:ratio
+        expr: Alibabs_workers_total{category != ""} / on() group_left() clamp_min(Alibabs_workers_total, 1)
+
+      # Payment & Tip Metrics
+      - record: Alibabs:tips:total_value:usd
+        expr: Alibabs_tips_value_usd_total
+
+      - record: Alibabs:tips:rate
+        expr: rate(Alibabs_tips_total[1h])
+
+      - record: Alibabs:tips:average_value
+        expr: Alibabs_tips_value_usd_total / clamp_min(Alibabs_tips_total, 1)
+
+      # User Growth Metrics
+      - record: Alibabs:users:total
+        expr: Alibabs_users_total
+
+      - record: Alibabs:users:verified:ratio
+        expr: Alibabs_users_verified / clamp_min(Alibabs_users_total, 1)
+
+      - record: Alibabs:users:growth:monthly
+        expr: rate(Alibabs_users_total[30d]) * 30 * 24 * 3600
+
+      # Reviews & Ratings
+      - record: Alibabs:reviews:average_rating
+        expr: Alibabs_reviews_avg_rating
+
+      - record: Alibabs:reviews:count:total
+        expr: Alibabs_reviews_total
+
+      # Contract Interactions
+      - record: Alibabs:contract:registrations:success_rate
+        expr: Alibabs_contract_registrations_successful / clamp_min(Alibabs_contract_registrations_total, 1)
+
+      - record: Alibabs:contract:transactions:avg_gas
+        expr: Alibabs_contract_gas_used_total / clamp_min(Alibabs_contract_transactions_total, 1)
