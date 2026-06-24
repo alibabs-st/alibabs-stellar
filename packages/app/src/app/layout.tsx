@@ -1,41 +1,34 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import type { ReactNode } from "react";
-
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://Aibabs.app";
+import { ThemeProvider } from "next-themes";
+import { AuthProvider } from "@/context/AuthContext";
+import { WalletProvider } from "@/context/WalletContext";
+import LiveBackgroundClient from "@/components/LiveBackgroundClient";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
   title: {
-    default: "Aibabs — Find Skilled Workers Near You",
-    template: "%s | Aibabs",
+    default: "Alibabs — Find Skilled Workers Near You",
+    template: "%s | Alibabs",
   },
-  description: "Connect with trusted local tradespeople on a decentralised Stellar-powered platform.",
+  description:
+    "Connect with trusted local tradespeople on a decentralised Stellar-powered platform.",
   keywords: ["skilled workers", "tradespeople", "Stellar", "blockchain", "local services"],
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-  },
-  manifest: "/manifest.json",
-  openGraph: {
-    type: "website",
-    siteName: "Aibabs",
-    title: "Aibabs — Find Skilled Workers Near You",
-    description: "Connect with trusted local tradespeople on a decentralised Stellar-powered platform.",
-    url: BASE_URL,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Aibabs" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Aibabs — Find Skilled Workers Near You",
-    description: "Connect with trusted local tradespeople on a decentralised Stellar-powered platform.",
-    images: ["/og-image.png"],
-  },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="alibabs_theme">
+          <LiveBackgroundClient />
+          <AuthProvider>
+            <WalletProvider>
+              {children}
+            </WalletProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }

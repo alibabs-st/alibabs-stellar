@@ -256,3 +256,63 @@ export async function resetPassword(token: string, password: string) {
     data: { password: hashedPassword, resetToken: null, resetTokenExpiry: null },
   })
 }
+
+// ── Email OTP verification ────────────────────────────────────────────────────
+const OTP_TTL_MS = 10 * 60 * 1000 // 10 minutes
+
+function generateOtp(): { code: string; hash: string; expiry: Date } {
+  const code = Math.floor(100000 + Math.random() * 900000).toString()
+  const hash = crypto.createHash('sha256').update(code).digest('hex')
+  const expiry = new Date(Date.now() + OTP_TTL_MS)
+  return { code, hash, expiry }
+}
+
+/**
+ * Generate and email a 6-digit OTP to an unverified user.
+ * Re-uses verificationToken / verificationTokenExpiry fields.
+ */
+export async function sendOtp(email: string) {
+  const user = await db.user.findUnique({ where: { email } })
+  if (!user) throw new AppError('No account found with that email', 404)
+  if (user.verified) throw new AppError('This account is already verified', 409)
+
+  const { code, hash, expiry } = generateOtp()
+  await db.user.update({
+    where: { id: user.id },
+    data: { verificationToken: hash, verificationTokenExpiry: expiry },
+  })
+
+  const { sendOtpEmail } = await import('../mailer/index.js')
+  sendOtpEmail(email, user.firstName, code).catch((err) =>
+    logger.error({ err }, 'Failed to send OTP email'),
+  )
+}
+
+/**
+ * Verify a 6-digit OTP, mark the user as verified, and return an access token.
+ */
+export async function verifyOtp(email: string, code: string) {
+  const user = await db.user.findUnique({ where: { email } })
+  if (!user) throw new AppError('No account found with that email', 404)
+  if (user.verified) throw new AppError('Account already verified', 409)
+
+  const hash = crypto.createHash('sha256').update(code).digest('hex')
+  const valid =
+    hash === user.verificationToken &&
+    user.verificationTokenExpiry &&
+    user.verificationTokenExpiry > new Date()
+
+  if (!valid) throw new AppError('Invalid or expired code', 400)
+
+  await db.user.update({
+    where: { id: user.id },
+    data: { verified: true, verificationToken: null, verificationTokenExpiry: null },
+  })
+
+  const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET!, {
+    expiresIn: ACCESS_TOKEN_TTL,
+  })
+
+  logger.info({ userId: user.id }, 'OTP verified, account activated')
+  return { token, user: sanitizeUser(user) }
+}

@@ -11,6 +11,8 @@ import {
   googleAuthCallback,
   unsubscribeReminders,
   refresh,
+  sendOtp,
+  verifyOtp,
 } from '../controllers/auth.js'
 import {
   setup2FA,
@@ -68,6 +70,8 @@ router.get('/me', authenticate, me)
 // the account as verified and clears the token fields.
 router.put('/verify-account', validate(verifyAccountRules), verifyAccount)
 router.post('/resend-verification', validate(resendVerificationRules), resendVerification)
+router.post('/send-otp', moderateAuthRateLimiter, sendOtp)
+router.post('/verify-otp', moderateAuthRateLimiter, verifyOtp)
 
 // Unsubscribe from verification reminder emails via token in email link
 router.get('/unsubscribe-reminders', unsubscribeReminders)

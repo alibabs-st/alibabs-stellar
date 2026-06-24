@@ -1,10 +1,7 @@
-import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 
-export const transporter = nodemailer.createTransport({
-  host: process.env.MAIL_HOST,
-  port: Number(process.env.MAIL_PORT) || 587,
-  auth: {
-    user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS,
-  },
-})
+if (!process.env.RESEND_API_KEY) {
+  throw new Error('RESEND_API_KEY is not set')
+}
+
+export const resend = new Resend(process.env.RESEND_API_KEY)

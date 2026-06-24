@@ -8,7 +8,6 @@ import { sanitizeUser } from "../models/user.model.js";
 import { UserResource } from "../resources/index.js";
 import { AppError } from "../services/AppError.js";
 import { catchAsync } from "../utils/catchAsync.js";
-import type { Request, Response } from "express";
 import type {
   LoginBody,
   RegisterBody,
@@ -55,6 +54,8 @@ export async function register(
 ) {
   try {
     const data = await authService.registerUser(req.body);
+    // Auto-send OTP so user lands on verify page immediately
+    authService.sendOtp(req.body.email).catch(() => {})
     return res.status(201).json({
       data: UserResource(data as any),
       status: "success",
@@ -260,5 +261,41 @@ export async function unsubscribeReminders(req: Request, res: Response) {
     return res.json({ status: 'success', message: 'You have been unsubscribed from reminder emails', code: 200 })
   } catch {
     return res.status(400).json({ status: 'error', message: 'Invalid or expired token', code: 400 })
+  }
+}
+
+/**
+ * POST /api/auth/send-otp
+ * Send a 6-digit OTP to the given email for account verification.
+ */
+export async function sendOtp(req: Request<{}, {}, { email: string }>, res: Response) {
+  try {
+    await authService.sendOtp(req.body.email)
+    return res.status(200).json({
+      status: 'success',
+      message: 'Verification code sent to your email.',
+      code: 200,
+    })
+  } catch (err) {
+    return handleError(res, err)
+  }
+}
+
+/**
+ * POST /api/auth/verify-otp
+ * Verify a 6-digit OTP and return an access token on success.
+ */
+export async function verifyOtp(req: Request<{}, {}, { email: string; code: string }>, res: Response) {
+  try {
+    const { token, user } = await authService.verifyOtp(req.body.email, req.body.code)
+    return res.status(200).json({
+      status: 'success',
+      message: 'Email verified successfully.',
+      code: 200,
+      token,
+      data: user,
+    })
+  } catch (err) {
+    return handleError(res, err)
   }
 }
