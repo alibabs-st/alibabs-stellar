@@ -1,21 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from "react";
-import {
-  isConnected,
-  requestAccess,
-  getAddress,
-  getNetwork,
-} from "@stellar/freighter-api";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
-const STORAGE_KEY = "bc_wallet_address";
+const STORAGE_KEY = "alibabs_wallet";
 
 interface WalletContextValue {
   publicKey: string | null;
@@ -40,26 +27,17 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [network, setNetwork] = useState<string | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
 
-  // Restore persisted connection on mount
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return;
-
-    // Verify Freighter still has the address (extension may have been removed)
-    isConnected()
-      .then(async (res) => {
-        if (!res.isConnected) {
-          localStorage.removeItem(STORAGE_KEY);
-          return;
-        }
+    import("@stellar/freighter-api")
+      .then(async ({ isConnected, getAddress, getNetwork }) => {
+        const res = await isConnected();
+        if (!res.isConnected) { localStorage.removeItem(STORAGE_KEY); return; }
         const { address } = await getAddress();
         const { network: net } = await getNetwork();
-        if (address === stored) {
-          setPublicKey(address);
-          setNetwork(net);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
+        if (address === stored) { setPublicKey(address); setNetwork(net); }
+        else localStorage.removeItem(STORAGE_KEY);
       })
       .catch(() => localStorage.removeItem(STORAGE_KEY));
   }, []);
@@ -67,11 +45,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const connect = useCallback(async () => {
     setIsConnecting(true);
     try {
+      const { isConnected, requestAccess, getAddress, getNetwork } = await import("@stellar/freighter-api");
       const connected = await isConnected();
-      if (!connected.isConnected) {
-        window.open("https://www.freighter.app", "_blank");
-        return;
-      }
+      if (!connected.isConnected) { window.open("https://www.freighter.app", "_blank"); return; }
       await requestAccess();
       const { address } = await getAddress();
       const { network: net } = await getNetwork();
@@ -92,16 +68,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <WalletContext.Provider
-      value={{
-        publicKey,
-        network,
-        isConnected: !!publicKey,
-        isConnecting,
-        connect,
-        disconnect,
-      }}
-    >
+    <WalletContext.Provider value={{ publicKey, network, isConnected: !!publicKey, isConnecting, connect, disconnect }}>
       {children}
     </WalletContext.Provider>
   );

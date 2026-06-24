@@ -43,6 +43,9 @@ model User {
   twoFactorBackupCodes    String[]  @default([])
   referralCode            String?   @unique
   onboardingCompleted     Boolean   @default(false)
+  unsubscribedReminders   Boolean   @default(false)
+  reminderCount           Int       @default(0)
+  reminderSentAt          DateTime?
   locationId              String?
   location                Location? @relation(fields: [locationId], references: [id])
   createdAt               DateTime  @default(now())

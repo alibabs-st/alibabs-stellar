@@ -1,19 +1,19 @@
 {
-  "name": "Aibabs",
+  "name": "alibabs",
   "version": "1.0.0",
-  "description": "Aibabs - Decentralised protocol built on Stellar that connects local skilled workers with users through community-curated listings",
+  "description": "Alibabs — Decentralised skilled-worker marketplace built on Stellar",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently \"pnpm --filter @Aibabs/api dev\" \"pnpm --filter @Aibabs/app dev\"",
-    "build": "pnpm --filter @Aibabs/api build && pnpm --filter @Aibabs/app build",
-    "test": "pnpm --filter @Aibabs/api test && pnpm --filter @Aibabs/app test",
-    "lint": "pnpm --filter @Aibabs/api lint && pnpm --filter @Aibabs/app lint",
-    "format": "prettier --write \"packages/**/*.{ts,tsx,js,json,md}\"",
-    "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "dev": "concurrently \"pnpm --filter @alibabs/api dev\" \"pnpm --filter @alibabs/app dev\"",
+    "build": "pnpm --filter @alibabs/api build && pnpm --filter @alibabs/app build",
+    "test": "pnpm --filter @alibabs/api test && pnpm --filter @alibabs/app test",
+    "lint": "pnpm --filter @alibabs/api lint && pnpm --filter @alibabs/app lint",
+    "migrate": "pnpm --filter @alibabs/api migrate",
+    "seed": "pnpm --filter @alibabs/api seed",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,js,json,md}\""
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

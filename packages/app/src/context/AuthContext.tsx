@@ -1,16 +1,9 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
-const TOKEN_KEY = "bc_token";
+const TOKEN_KEY = "alibabs_token";
 
 export interface AuthUser {
   id: string;
@@ -18,6 +11,7 @@ export interface AuthUser {
   lastName: string;
   email: string;
   role: "user" | "curator" | "admin";
+  avatar?: string | null;
 }
 
 interface AuthContextValue {
@@ -43,58 +37,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Validate stored token against /auth/me on mount
   useEffect(() => {
     const stored = localStorage.getItem(TOKEN_KEY);
-    if (!stored) {
-      setIsLoading(false);
-      return;
-    }
+    if (!stored) { setIsLoading(false); return; }
 
-    fetch(`${API}/auth/me`, {
-      headers: { Authorization: `Bearer ${stored}` },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Invalid token");
-        return res.json();
-      })
-      .then((json) => {
-        setUser(json.data as AuthUser);
-        setToken(stored);
-        document.cookie = `${TOKEN_KEY}=${stored}; path=/; SameSite=Lax`;
-      })
-      .catch(() => {
-        // Token is stale or invalid — clear it
-        localStorage.removeItem(TOKEN_KEY);
-      })
+    fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${stored}` } })
+      .then((res) => { if (!res.ok) throw new Error(); return res.json(); })
+      .then((json) => { setUser(json.data); setToken(stored); })
+      .catch(() => localStorage.removeItem(TOKEN_KEY))
       .finally(() => setIsLoading(false));
   }, []);
 
   const login = useCallback((user: AuthUser, token: string) => {
     localStorage.setItem(TOKEN_KEY, token);
-    document.cookie = `${TOKEN_KEY}=${token}; path=/; SameSite=Lax`;
     setUser(user);
     setToken(token);
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
-    document.cookie = `${TOKEN_KEY}=; path=/; max-age=0`;
     setUser(null);
     setToken(null);
   }, []);
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        isAuthenticated: !!user,
-        isLoading,
-        login,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={{ user, token, isAuthenticated: !!user, isLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

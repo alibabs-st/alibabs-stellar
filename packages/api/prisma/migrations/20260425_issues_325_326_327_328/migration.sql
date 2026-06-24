@@ -1,15 +1,21 @@
--- CreateEnum
-CREATE TYPE "ReviewStatus" AS ENUM ('pending', 'approved', 'rejected');
+-- CreateEnum (if not exists)
+DO $$ BEGIN
+  CREATE TYPE "ReviewStatus" AS ENUM ('pending', 'approved', 'rejected');
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
 
--- CreateEnum
-CREATE TYPE "SubscriptionTier" AS ENUM ('free', 'pro', 'premium');
+-- CreateEnum (if not exists)
+DO $$ BEGIN
+  CREATE TYPE "SubscriptionTier" AS ENUM ('free', 'pro', 'premium');
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
 
 -- AlterTable: add geolocation columns to Worker
-ALTER TABLE "Worker" ADD COLUMN "latitude" DOUBLE PRECISION;
-ALTER TABLE "Worker" ADD COLUMN "longitude" DOUBLE PRECISION;
+ALTER TABLE "Worker" ADD COLUMN IF NOT EXISTS "latitude" DOUBLE PRECISION;
+ALTER TABLE "Worker" ADD COLUMN IF NOT EXISTS "longitude" DOUBLE PRECISION;
 
 -- CreateTable: PortfolioItem
-CREATE TABLE "PortfolioItem" (
+CREATE TABLE IF NOT EXISTS "PortfolioItem" (
     "id" TEXT NOT NULL,
     "workerId" TEXT NOT NULL,
     "imageUrl" TEXT NOT NULL,
@@ -22,7 +28,7 @@ CREATE TABLE "PortfolioItem" (
 );
 
 -- CreateTable: Review
-CREATE TABLE "Review" (
+CREATE TABLE IF NOT EXISTS "Review" (
     "id" TEXT NOT NULL,
     "workerId" TEXT NOT NULL,
     "authorId" TEXT NOT NULL,
@@ -38,7 +44,7 @@ CREATE TABLE "Review" (
 );
 
 -- CreateTable: Subscription
-CREATE TABLE "Subscription" (
+CREATE TABLE IF NOT EXISTS "Subscription" (
     "id" TEXT NOT NULL,
     "workerId" TEXT NOT NULL,
     "tier" "SubscriptionTier" NOT NULL DEFAULT 'free',
@@ -53,20 +59,29 @@ CREATE TABLE "Subscription" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Subscription_workerId_key" ON "Subscription"("workerId");
+CREATE UNIQUE INDEX IF NOT EXISTS "Subscription_workerId_key" ON "Subscription"("workerId");
 
--- AddForeignKey
-ALTER TABLE "PortfolioItem" ADD CONSTRAINT "PortfolioItem_workerId_fkey"
+-- AddForeignKey (if not exists)
+DO $$ BEGIN
+  ALTER TABLE "PortfolioItem" ADD CONSTRAINT "PortfolioItem_workerId_fkey"
     FOREIGN KEY ("workerId") REFERENCES "Worker"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
 
--- AddForeignKey
-ALTER TABLE "Review" ADD CONSTRAINT "Review_workerId_fkey"
+DO $$ BEGIN
+  ALTER TABLE "Review" ADD CONSTRAINT "Review_workerId_fkey"
     FOREIGN KEY ("workerId") REFERENCES "Worker"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
 
--- AddForeignKey
-ALTER TABLE "Review" ADD CONSTRAINT "Review_authorId_fkey"
+DO $$ BEGIN
+  ALTER TABLE "Review" ADD CONSTRAINT "Review_authorId_fkey"
     FOREIGN KEY ("authorId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
 
--- AddForeignKey
-ALTER TABLE "Subscription" ADD CONSTRAINT "Subscription_workerId_fkey"
+DO $$ BEGIN
+  ALTER TABLE "Subscription" ADD CONSTRAINT "Subscription_workerId_fkey"
     FOREIGN KEY ("workerId") REFERENCES "Worker"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+EXCEPTION WHEN duplicate_object THEN null;
+END $$;
