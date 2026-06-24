@@ -1,489 +1,204 @@
 # Alibabs
 
-> Find Skilled Workers Near You
+A decentralised skilled-worker marketplace built on the Stellar network. Workers are listed on-chain by community curators — no middlemen, no gatekeepers. Payments flow directly between clients and tradespeople via Stellar smart contracts.
 
-**[English](./README.md) | [Português](./README.pt.md)**
-
-[![CI](https://github.com/Fidelis900/Alibabs/actions/workflows/ci.yml/badge.svg)](https://github.com/Fidelis900/Alibabs/actions/workflows/ci.yml)
-[![API Tests](https://github.com/Fidelis900/Alibabs/actions/workflows/api-tests.yml/badge.svg)](https://github.com/Fidelis900/Alibabs/actions/workflows/api-tests.yml)
-[![Node Version](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
-[![pnpm Version](https://img.shields.io/badge/pnpm-%3E%3D9-orange)](https://pnpm.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./packages/api/LICENSE)
-
-Alibabs is a **decentralised protocol built on [Stellar](https://stellar.org)** that connects local skilled workers (plumbers, electricians, carpenters, welders, and more) with users through community-curated listings. The platform creates a trustless ecosystem where workers can be discovered, verified, and compensated securely — without relying on centralised intermediaries.
-
-Many skilled workers lack a platform to help them get noticed. Meanwhile, countless people need quality recommendations for reliable tradespeople. Alibabs is the bridge connecting both worlds.
+> Plumbers, electricians, carpenters, welders, and more — verified by the community, powered by Stellar.
 
 ---
 
-## Table of Contents
+## What it is
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Monorepo Structure](#monorepo-structure)
-- [Packages](#packages)
-  - [API](#api-packagesapi)
-  - [Contracts](#contracts-packagescontracts)
-  - [App](#app-packagesapp)
-- [API Reference](#api-reference)
-- [Smart Contracts](#smart-contracts)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Production Deployment](#production-deployment)
-- [Status Page](#status-page)
-- [Roadmap](#roadmap)
-- [Community](#community)
-- [Contributing](#contributing)
-- [License](#license)
-- [Quick Start Guide](packages/api/QUICK_START_GUIDE.md)
-- [API Documentation](packages/api/DOCUMENTATION.json)
-- [API cURL Examples](packages/api/CURL_EXAMPLES.md)
-- [Security Policy](packages/api/SECURITY.md)
-- [Environment Variables](docs/ENVIRONMENT_VARIABLES.md)
-- [User Guide](docs/USER_GUIDE.md)
-- [Contract Integration Guide](docs/CONTRACT_INTEGRATION.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Frontend Contributing Guide](packages/app/CONTRIBUTING.md)
+Alibabs connects people who need skilled tradespeople with vetted workers in their area. Instead of a centralised agency taking a cut, listings live on the Stellar blockchain. Community curators vouch for workers, users browse and hire directly, and payments settle on-chain.
+
+**Key ideas:**
+- Workers are registered on-chain via Stellar Soroban contracts
+- Curators (trusted community members) manage worker listings
+- Users pay workers directly — no platform fee skimming payments
+- Email OTP verification keeps accounts secure
+- Full-text search, categories, ratings, reviews, and bookmarks
 
 ---
 
-## Overview
-
-| Feature                | Description                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| Decentralised listings | Worker profiles are anchored on-chain via Stellar Soroban smart contracts         |
-| Community curation     | Curators (verified community members) create and manage worker listings           |
-| Trustless payments     | Tips and payments flow directly between users and workers via the Market contract |
-| Google OAuth           | Users can sign in with Google in addition to email/password                       |
-| Role-based access      | Three roles: `user`, `curator`, `admin`                                           |
-| Media uploads          | Profile images handled with method-spoofed PUT requests (multipart/form-data)     |
-
----
-
-## Architecture
-
-![Alibabs Architecture](docs/architecture/system-overview.svg)
+## Monorepo structure
 
 ```
-User / Browser
-      │
-      ▼
- [Next.js App]  ──────────────────────────────────────────────────────────┐
-      │                                                                    │
-      ▼                                                                    ▼
- [Alibabs API]  (Node.js / Express / TypeScript)          [Stellar Network]
-      │                                                                    │
-      ▼                                                                    ▼
- [PostgreSQL via Prisma]                              [Soroban Smart Contracts]
-                                                       ├── Registry Contract
-                                                       └── Market Contract
-```
-
-- The **API** handles authentication, category management, and worker CRUD. It stores data in PostgreSQL via Prisma ORM.
-- The **Registry Contract** (Rust/Soroban) anchors worker registrations on the Stellar blockchain, providing immutable proof of listing.
-- The **Market Contract** (Rust/Soroban) handles on-chain tip/payment transfers between users and workers using Stellar tokens (XLM or custom assets).
-- The **App** is a Next.js frontend that consumes the API and interacts with Stellar wallets (Freighter, etc.).
-
-Diagram maintenance note: update `docs/architecture/system-overview.svg` whenever major architectural relationships or data flows change.
-
----
-
-## Monorepo Structure
-
-```
-Alibabs/
+/
 ├── packages/
-│   ├── api/                  # Node.js/Express backend API (TypeScript)
-│   │   ├── prisma/
-│   │   │   └── schema.prisma
-│   │   ├── src/
-│   │   │   ├── controllers/  # Route handlers
-│   │   │   ├── middleware/   # Auth, validation
-│   │   │   ├── routes/       # Express routers
-│   │   │   ├── services/     # Business logic
-│   │   │   ├── models/       # Type definitions
-│   │   │   ├── mailer/       # Email templates & transport
-│   │   │   ├── database/     # Seed scripts
-│   │   │   ├── utils/        # Helpers
-│   │   │   ├── db.ts         # Prisma client singleton
-│   │   │   └── index.ts      # App entry point
-│   │   ├── .env.example
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   │
-│   ├── contracts/            # Stellar Soroban smart contracts (Rust)
-│   │   ├── contracts/
-│   │   │   ├── registry/     # Worker registry contract
-│   │   │   │   └── src/lib.rs
-│   │   │   └── market/       # Tip/payment contract
-│   │   │       └── src/lib.rs
-│   │   └── Cargo.toml
-│   │
-│   └── app/                  # Next.js frontend
-│       ├── src/
-│       └── package.json
-│
-├── package.json              # Root workspace config
-├── pnpm-workspace.yaml
-└── README.md
+│   └── api/          — Express + Prisma REST API (Node.js)
+├── alibabs/          — Next.js 15 frontend (App Router)
+└── deploy/           — Kubernetes, Helm, Terraform, monitoring configs
 ```
 
 ---
 
-## Packages
+## Tech stack
 
-### API (`packages/api`)
-
-The backend REST API built with **Node.js**, **Express**, and **TypeScript**. Uses **Prisma** as the ORM against a PostgreSQL database.
-
-**Key modules:**
-
-| Module                      | Purpose                                       |
-| --------------------------- | --------------------------------------------- |
-| `controllers/auth.ts`       | Login, register, logout, password reset       |
-| `controllers/workers.ts`    | CRUD for worker listings                      |
-| `controllers/categories.ts` | Category listing and lookup                   |
-| `middleware/auth.ts`        | JWT authentication + role-based authorization |
-| `prisma/schema.prisma`      | Database schema (User, Worker, Category)      |
-
-**Tech stack:** Express · TypeScript · Prisma · PostgreSQL · Argon2 · JWT · Passport (Google OAuth) · Nodemailer · Vitest
+| Layer       | Technology                                      |
+|-------------|-------------------------------------------------|
+| Frontend    | Next.js 15 (App Router) · TypeScript · Tailwind |
+| API         | Express 4 · TypeScript · Node.js ≥ 20           |
+| Database    | PostgreSQL via Prisma 7                         |
+| Auth        | JWT · Argon2 · Google OAuth 2.0 · Email OTP     |
+| Blockchain  | Stellar · Soroban smart contracts               |
+| Email       | Resend                                          |
+| Logging     | Pino                                            |
+| Testing     | Vitest · Supertest                              |
+| Deploy      | Kubernetes · Helm · Terraform · ArgoCD          |
+| Monitoring  | Prometheus · Grafana · OpenTelemetry · Jaeger   |
 
 ---
 
-### Contracts (`packages/contracts`)
-
-Stellar **Soroban** smart contracts written in **Rust**.
-
-#### Registry Contract
-
-Manages on-chain worker registrations. Workers are stored in persistent contract storage keyed by a unique `Symbol` id.
-
-```
-register(id, owner, name, category)  → stores Worker on-chain
-get_worker(id)                        → returns Worker struct
-toggle(id, caller)                    → flips is_active (owner only)
-list_workers()                        → returns all worker ids
-upgrade(admin, new_wasm_hash)         → upgrades contract WASM (admin only)
-```
-
-#### Market Contract
-
-Handles direct token transfers (tips/payments) between users and workers.
-
-```
-tip(from, to, token_addr, amount)  → transfers Stellar tokens from user to worker
-upgrade(admin, new_wasm_hash)      → upgrades contract WASM (admin only)
-```
-
-Both contracts are compiled to WASM and deployed to the Stellar network (testnet / mainnet).
-
----
-
-### App (`packages/app`)
-
-Next.js 14 frontend. Connects to the Alibabs API and integrates with Stellar wallets (Freighter) for on-chain interactions.
-
----
-
-## API Reference
-
-Base URL: `http://localhost:3000/api`
-
-### Auth
-
-| Method   | Endpoint                | Description                  |
-| -------- | ----------------------- | ---------------------------- |
-| `POST`   | `/auth/login`           | Login with email + password  |
-| `POST`   | `/auth/register`        | Create a new account         |
-| `PUT`    | `/auth/verify-account`  | Verify email address         |
-| `DELETE` | `/auth/logout`          | Logout (requires auth)       |
-| `POST`   | `/auth/forgot-password` | Request password reset email |
-| `PUT`    | `/auth/reset-password`  | Reset password with token    |
-| `GET`    | `/auth/google`          | Initiate Google OAuth        |
-| `GET`    | `/auth/google/callback` | Google OAuth callback        |
-
-**Login response example:**
-
-```json
-{
-  "data": {
-    "id": "clxyz...",
-    "email": "user@example.com",
-    "firstName": "Jane",
-    "lastName": "Doe",
-    "role": "user",
-    "verified": true
-  },
-  "status": "success",
-  "message": "Login successful",
-  "code": 202,
-  "token": "<jwt>"
-}
-```
-
-### Categories
-
-| Method | Endpoint          | Description           |
-| ------ | ----------------- | --------------------- |
-| `GET`  | `/categories`     | List all categories   |
-| `GET`  | `/categories/:id` | Get a single category |
-
-### Workers (Curator)
-
-| Method   | Endpoint                              | Description                            | Auth    |
-| -------- | ------------------------------------- | -------------------------------------- | ------- |
-| `GET`    | `/workers`                            | List active workers (paginated)        | Public  |
-| `GET`    | `/workers/:id`                        | Get a single worker                    | Public  |
-| `POST`   | `/workers`                            | Create a worker listing                | Curator |
-| `POST`   | `/workers/:id` + `X-HTTP-Method: PUT` | Update a worker (supports file upload) | Curator |
-| `DELETE` | `/workers/:id`                        | Delete a worker                        | Curator |
-| `PATCH`  | `/workers/:id/toggle`                 | Toggle active status                   | Curator |
-
-> **Method spoofing for file uploads:** HTML forms and `multipart/form-data` requests only support `GET`/`POST`. To update a worker with a file upload, send a `POST` request with the header `X-HTTP-Method: PUT`. The API uses the [`method-override`](https://www.npmjs.com/package/method-override) middleware to rewrite the request method to `PUT` before it reaches the route handler, so the update route behaves identically to a standard `PUT`.
->
-> ```
-> POST /api/workers/:id
-> Content-Type: multipart/form-data
-> X-HTTP-Method: PUT
-> ```
->
-> See [DOCUMENTATION.json](packages/api/DOCUMENTATION.json) for detailed explanation of the method-override pattern, including client implementation examples and common mistakes to avoid.
-
-### Admin
-
-Admin endpoints mirror the Curator endpoints but are scoped to the `admin` role and include bulk operations.
-
----
-
-## Smart Contracts
+## Getting started
 
 ### Prerequisites
 
-- [Rust](https://rustup.rs/) with `wasm32-unknown-unknown` target
-- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/stellar-cli)
+- Node.js ≥ 20
+- pnpm
+- PostgreSQL running locally
+
+### 1. Install dependencies
 
 ```bash
-rustup target add wasm32-unknown-unknown
-cargo install --locked stellar-cli
-```
-
-### Build
-
-```bash
-cd packages/contracts
-cargo build --release --target wasm32-unknown-unknown
-```
-
-### Deploy to Testnet
-
-```bash
-stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/Alibabs_registry.wasm \
-  --source <your-secret-key> \
-  --network testnet
-```
-
-### Upgrading a Contract
-
-To upgrade a deployed contract without redeploying (preserving its contract ID and storage):
-
-1. Build the new WASM and install it on-chain to get its hash:
-
-```bash
-stellar contract install \
-  --wasm target/wasm32-unknown-unknown/release/Alibabs_registry.wasm \
-  --source <your-secret-key> \
-  --network testnet
-# outputs: <new_wasm_hash>
-```
-
-2. Invoke the `upgrade` function with the admin address:
-
-```bash
-stellar contract invoke \
-  --id <contract-id> \
-  --source <admin-secret-key> \
-  --network testnet \
-  -- upgrade \
-  --admin <admin-address> \
-  --new_wasm_hash <new_wasm_hash>
-```
-
-The same steps apply to the Market contract. The `admin` argument must match the signing key (`--source`), as `require_auth()` is enforced on-chain.
-
-### Storage TTL Strategy
-
-Soroban persistent storage entries have a TTL (time-to-live) measured in ledgers. Without extension, entries can expire and be pruned from the ledger.
-
-| Constant        | Value           | Approximate duration   |
-| --------------- | --------------- | ---------------------- |
-| `TTL_EXTEND_TO` | 535,000 ledgers | ~1 year (at 5s/ledger) |
-| `TTL_THRESHOLD` | 267,500 ledgers | ~6 months              |
-
-**How it works:**
-
-- Every write to persistent storage (`register`, `toggle`) automatically calls `extend_ttl` on the affected key.
-- `extend_ttl(key, threshold, extend_to)` only extends if the current TTL is below `threshold`, avoiding unnecessary fees.
-- A public `extend_worker_ttl(id)` function is available so anyone (users, bots, the app) can refresh a worker entry's TTL without needing special permissions.
-
-```bash
-# Extend a worker's TTL via CLI
-stellar contract invoke \
-  --id <contract-id> \
-  --source <any-account> \
-  --network testnet \
-  -- extend_worker_ttl \
-  --id <worker-id>
-```
-
----
-
-## Docker
-
-The quickest way to run the API and database locally is with Docker Compose.
-
-```bash
-# Copy and fill in the API env file first
-cp packages/api/.env.example packages/api/.env
-
-# Start API + PostgreSQL + Adminer
-pnpm docker:up
-
-# Stop and remove containers
-pnpm docker:down
-```
-
-| Service         | URL                   |
-| --------------- | --------------------- |
-| API             | http://localhost:3000 |
-| Adminer (DB UI) | http://localhost:8080 |
-| PostgreSQL      | localhost:5432        |
-
-> The API container runs `prisma migrate deploy` automatically on startup.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js >= 20
-- pnpm >= 9
-- PostgreSQL
-- Rust (for contracts)
-
-### Install
-
-```bash
-git clone https://github.com/Fidelis900/Alibabs.git
-cd Alibabs
 pnpm install
 ```
 
-### Run the API
+### 2. Configure the API
 
 ```bash
 cp packages/api/.env.example packages/api/.env
-# fill in DATABASE_URL and JWT_SECRET
-
-cd packages/api
-pnpm migrate       # run prisma migrations
-pnpm seed          # seed categories
-pnpm dev           # start dev server on :3000
 ```
 
-### Run the App
+Fill in at minimum:
+
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/alibabs"
+JWT_SECRET="your-random-secret"
+APP_URL="http://localhost:3001"
+RESEND_API_KEY="your-resend-key"
+```
+
+### 3. Run migrations and seed
 
 ```bash
-cd packages/app
-pnpm dev           # start Next.js on :3001
+cd packages/api
+npx prisma migrate dev
+npm run seed
 ```
 
----
+### 4. Start the API (port 3000)
 
-## Environment Variables
+```bash
+cd packages/api
+npm run dev
+```
 
-All variables for the API live in `packages/api/.env` (copy from `.env.example`):
+### 5. Start the frontend (port 3001)
 
-| Variable               | Description                            |
-| ---------------------- | -------------------------------------- |
-| `DATABASE_URL`         | PostgreSQL connection string           |
-| `JWT_SECRET`           | Secret key for signing JWTs            |
-| `PORT`                 | API port (default: 3000)               |
-| `GOOGLE_CLIENT_ID`     | Google OAuth client ID                 |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret             |
-| `MAIL_HOST`            | SMTP host                              |
-| `MAIL_PORT`            | SMTP port                              |
-| `MAIL_USER`            | SMTP username                          |
-| `MAIL_PASS`            | SMTP password                          |
-| `APP_URL`              | Public URL of the app (used in emails) |
+```bash
+cd alibabs
+npm run dev
+```
+
+Open [http://localhost:3001](http://localhost:3001).
 
 ---
 
-## Production Deployment
+## Frontend pages
 
-Use the production runbook in [docs/PRODUCTION_DEPLOYMENT.md](./docs/PRODUCTION_DEPLOYMENT.md) for:
-
-- API/app/database environment setup
-- Docker production examples
-- SSL/TLS reverse-proxy setup
-- Monitoring and logging recommendations
-- Backup and disaster recovery procedures
-
----
-
-## Roadmap
-
-| Status         | Feature                                             |
-| -------------- | --------------------------------------------------- |
-| ✅ Done        | Worker CRUD with curator-gated listings             |
-| ✅ Done        | JWT auth + email verification + password reset      |
-| ✅ Done        | Google OAuth 2.0                                    |
-| ✅ Done        | Registry & Market Soroban contracts (testnet)       |
-| ✅ Done        | Escrow payments with time-locked cancellation       |
-| ✅ Done        | Role-based access (user / curator / admin)          |
-| ✅ Done        | Profile image uploads (Multer + Sharp)              |
-| 🔄 In progress | Next.js frontend (worker discovery, wallet connect) |
-| 🔄 In progress | Freighter wallet integration                        |
-| 📋 Planned     | Mainnet deployment                                  |
-| 📋 Planned     | Worker reviews & ratings                            |
-| 📋 Planned     | Push notifications                                  |
-| 📋 Planned     | Mobile app (React Native)                           |
+| Route                  | Description                        |
+|------------------------|------------------------------------|
+| `/`                    | Landing page with worker search    |
+| `/workers`             | Browse all workers with filters    |
+| `/workers/:id`         | Worker profile                     |
+| `/auth/register`       | Create account                     |
+| `/auth/login`          | Sign in                            |
+| `/auth/verify`         | Email OTP verification             |
+| `/onboarding`          | Post-signup onboarding flow        |
+| `/dashboard/explorer`  | User dashboard                     |
+| `/dashboard/worker`    | Curator dashboard                  |
 
 ---
 
-## Status Page
+## API
 
-Check service health and uptime status at [status.Alibabs.app](https://status.Alibabs.app)
+Base URL: `http://localhost:3000/api`
 
-We monitor critical endpoints every 60 seconds:
-- API health check (`/health`)
-- API readiness check (`/ready`)
-- Frontend application
+Authenticated endpoints require:
+```
+Authorization: Bearer <jwt>
+```
 
-## Community
+### Auth endpoints
 
-Join the conversation and stay up to date:
+| Method   | Path                        | Description                        |
+|----------|-----------------------------|------------------------------------|
+| `POST`   | `/auth/register`            | Create account, sends OTP          |
+| `POST`   | `/auth/login`               | Login, returns JWT + refresh token |
+| `POST`   | `/auth/send-otp`            | Send 6-digit OTP to email          |
+| `POST`   | `/auth/verify-otp`          | Verify OTP, activate account       |
+| `POST`   | `/auth/refresh`             | Rotate refresh token               |
+| `DELETE` | `/auth/logout`              | Revoke all refresh tokens          |
+| `GET`    | `/auth/me`                  | Get current user                   |
+| `POST`   | `/auth/forgot-password`     | Request password reset email       |
+| `PUT`    | `/auth/reset-password`      | Reset password with token          |
+| `GET`    | `/auth/google`              | Start Google OAuth flow            |
 
-- **Telegram:** [t.me/Alibabs](https://t.me/Alibabs)
-- **GitHub Discussions:** [github.com/Fidelis900/Alibabs/discussions](https://github.com/Fidelis900/Alibabs/discussions)
-- **Issues:** [github.com/Fidelis900/Alibabs/issues](https://github.com/Fidelis900/Alibabs/issues)
+### Worker endpoints
+
+| Method   | Path                        | Description                        |
+|----------|-----------------------------|------------------------------------|
+| `GET`    | `/workers`                  | List workers (paginated, filtered) |
+| `GET`    | `/workers/:id`              | Get worker profile                 |
+| `POST`   | `/workers`                  | Create listing (curator only)      |
+| `PUT`    | `/workers/:id`              | Update listing (curator only)      |
+| `DELETE` | `/workers/:id`              | Delete listing (curator only)      |
+| `PATCH`  | `/workers/:id/toggle`       | Toggle active status               |
+
+See [`packages/api/DOCUMENTATION.json`](./packages/api/DOCUMENTATION.json) for the full API reference.
 
 ---
 
-## Contributing
+## User roles
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide, including commit message conventions and PR process.
+| Role      | Can do                                                  |
+|-----------|---------------------------------------------------------|
+| `user`    | Browse workers, bookmark, review, contact, post jobs    |
+| `curator` | All of the above + create and manage worker listings    |
+| `admin`   | Full access including moderation and user management    |
 
-1. Check the open issues for something to work on
-2. Fork the repo and create a feature branch
-3. Make your changes and open a pull request
+---
 
-All PRs require passing CI checks.
+## Deployment
+
+Infrastructure configs live in [`deploy/`](./deploy/):
+
+- **Kubernetes** — `deploy/k8s/` (blue-green deployments, HPA, cert-manager)
+- **Helm** — `deploy/helm/bluecollar/`
+- **Terraform** — `deploy/terraform/` (CDN, autoscaling, cost alerts)
+- **ArgoCD** — `deploy/argocd/` (GitOps)
+- **Monitoring** — Prometheus, Grafana dashboards, alerting, Jaeger tracing
+
+---
+
+## Environment variables (API)
+
+| Variable               | Required | Description                          |
+|------------------------|----------|--------------------------------------|
+| `DATABASE_URL`         | ✅       | PostgreSQL connection string         |
+| `JWT_SECRET`           | ✅       | JWT signing secret                   |
+| `APP_URL`              | ✅       | Frontend base URL                    |
+| `RESEND_API_KEY`       | ✅       | Resend API key for emails            |
+| `PORT`                 |          | API port (default: `3000`)           |
+| `ALLOWED_ORIGINS`      |          | CORS origins (default: `APP_URL`)    |
+| `GOOGLE_CLIENT_ID`     |          | Google OAuth client ID               |
+| `GOOGLE_CLIENT_SECRET` |          | Google OAuth client secret           |
+| `REDIS_URL`            |          | Redis URL (default: localhost:6379)  |
+| `DEV_EMAIL_OVERRIDE`   |          | Redirect all emails here in dev      |
+| `VAPID_PUBLIC_KEY`     |          | Web push VAPID public key            |
+| `VAPID_PRIVATE_KEY`    |          | Web push VAPID private key           |
 
 ---
 
 ## License
 
-MIT © Alibabs Contributors
+MIT
