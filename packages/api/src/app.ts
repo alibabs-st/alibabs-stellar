@@ -23,6 +23,7 @@ import analyticsRoutes from './routes/analytics.js'
 import paymentRoutes from './routes/payments.js'
 import jobRoutes from './routes/jobs.js'
 import vitalsRoutes from './routes/vitals.js'
+import freelancerRoutes from './routes/freelancer.js'
 import { auditMiddleware } from './middleware/audit.js'
 import { sanitize } from './middleware/sanitize.js'
 import { versionMiddleware, deprecationWarning, versionDeprecationMiddleware } from './middleware/version.js'
@@ -81,6 +82,7 @@ app.use('/api/referrals', referralRoutes)
 app.use('/api/analytics', analyticsRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/jobs', jobRoutes)
+app.use('/api/freelance', freelancerRoutes)
 app.use('/api', vitalsRoutes)
 // ── Versioned routes (v1) ─────────────────────────────────────────────────────
 app.use('/api/v1/auth', authRoutes)

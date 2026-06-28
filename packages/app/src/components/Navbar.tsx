@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, Wallet, X, User, ChevronDown } from "lucide-react";
+import { Menu, Wallet, X, ChevronDown } from "lucide-react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useAuth } from "@/context/AuthContext";
 import { useWallet } from "@/context/WalletContext";
@@ -13,8 +13,19 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/workers", label: "Workers" },
+  { href: "/freelance", label: "Freelance" },
+  { href: "/jobs", label: "Jobs" },
   { href: "/about", label: "About" },
 ];
+
+const GOLD = "#f59e0b";
+const GOLD_GRAD = "linear-gradient(135deg,#fbbf24,#f59e0b)";
+const SURFACE = "#05080f";
+const RAISED = "#0c1220";
+const BORDER = "#1e2a42";
+const T1 = "#eef2ff";
+const T2 = "#a0b0cc";
+const T3 = "#5a6e8a";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -26,30 +37,27 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 w-full border-b border-blue-900/50 bg-[#0d1f3c]/95 backdrop-blur">
+      <nav className="sticky top-0 z-50 w-full backdrop-blur-md"
+        style={{ background: `${SURFACE}ee`, borderBottom: `1px solid ${BORDER}` }}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-          <Link href="/" className="text-3xl font-bold text-white tracking-tight">
-            Ali<span className="text-blue-400">babs</span>
+
+          {/* Wordmark */}
+          <Link href="/" className="text-2xl font-black tracking-tight text-white">
+            Ali<span style={{ color: GOLD }}>babs</span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map(({ href, label }) => {
-              const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
+              const active = pathname === href || (href !== "/" && pathname.startsWith(href));
               return (
-                <Link
-                  key={href}
-                  href={href}
-                  className={cn(
-                    "relative text-sm font-medium transition-colors",
-                    isActive
-                      ? "text-blue-300"
-                      : "text-blue-100/70 hover:text-white"
-                  )}
-                >
+                <Link key={href} href={href}
+                  className={cn("relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active ? "text-white" : "hover:text-white hover:bg-[#0f1628]")}
+                  style={{ color: active ? T1 : T2 }}>
                   {label}
-                  {isActive && (
-                    <span className="absolute -bottom-0.5 left-0 h-0.5 w-full rounded-full bg-blue-400" />
+                  {active && (
+                    <span className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full" style={{ background: GOLD }} />
                   )}
                 </Link>
               );
@@ -57,47 +65,45 @@ export default function Navbar() {
           </div>
 
           {/* Desktop actions */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
             <ThemeToggle />
 
             {/* Wallet */}
             {publicKey ? (
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
-                  <button className="flex items-center gap-1.5 rounded-lg border border-blue-700 bg-blue-900/40 px-3 py-1.5 text-sm font-medium text-blue-200 hover:bg-blue-800/60 transition-colors">
-                    <Wallet size={15} />
+                  <button className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+                    style={{ border: `1px solid #2d1f00`, background: "rgba(45,31,0,0.4)", color: "#fbbf24" }}>
+                    <Wallet size={14} />
                     {shortAddress}
                     {network && (
-                      <span className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase",
-                        network.toLowerCase().includes("test")
-                          ? "bg-yellow-400/20 text-yellow-300"
-                          : "bg-green-400/20 text-green-300"
-                      )}>
-                        {network.toLowerCase().includes("test") ? "testnet" : "mainnet"}
+                      <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                        style={{ background: "rgba(245,158,11,0.15)", color: GOLD }}>
+                        {network.toLowerCase().includes("test") ? "test" : "main"}
                       </span>
                     )}
-                    <ChevronDown size={13} />
+                    <ChevronDown size={12} style={{ color: T3 }} />
                   </button>
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Portal>
-                  <DropdownMenu.Content align="end" sideOffset={6} className="z-50 min-w-[180px] rounded-xl border border-blue-900 bg-[#0d1f3c] p-1 shadow-xl text-sm">
-                    <div className="px-3 py-2 text-xs text-blue-300/60 font-mono break-all">{publicKey}</div>
-                    <DropdownMenu.Separator className="my-1 h-px bg-blue-900/60" />
-                    <DropdownMenu.Item onSelect={disconnect} className="cursor-pointer rounded-lg px-3 py-2 text-red-400 hover:bg-red-500/10 outline-none">
-                      Disconnect Wallet
+                  <DropdownMenu.Content align="end" sideOffset={6}
+                    className="z-50 min-w-[200px] rounded-xl p-1.5 shadow-2xl text-sm"
+                    style={{ background: RAISED, border: `1px solid ${BORDER}` }}>
+                    <div className="px-3 py-2 text-[11px] font-mono break-all" style={{ color: T3 }}>{publicKey}</div>
+                    <DropdownMenu.Separator className="my-1 h-px" style={{ background: BORDER }} />
+                    <DropdownMenu.Item onSelect={disconnect}
+                      className="cursor-pointer rounded-lg px-3 py-2 text-red-400 hover:bg-red-500/10 outline-none">
+                      Disconnect
                     </DropdownMenu.Item>
                   </DropdownMenu.Content>
                 </DropdownMenu.Portal>
               </DropdownMenu.Root>
             ) : (
-              <button
-                onClick={connect}
-                disabled={isConnecting}
-                className="flex items-center gap-1.5 rounded-lg border border-blue-700 bg-blue-900/40 px-3 py-1.5 text-sm font-medium text-blue-200 hover:bg-blue-800/60 disabled:opacity-60 transition-colors"
-              >
-                <Wallet size={15} />
-                {isConnecting ? "Connecting…" : "Connect Wallet"}
+              <button onClick={connect} disabled={isConnecting}
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50"
+                style={{ border: "1px solid #2d1f00", background: "rgba(45,31,0,0.4)", color: "#fbbf24" }}>
+                <Wallet size={14} />
+                Connect Wallet
               </button>
             )}
 
@@ -105,37 +111,56 @@ export default function Navbar() {
             {user ? (
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
-                  <button className="flex items-center gap-1.5 rounded-full border border-blue-700 bg-blue-900/40 px-3 py-1.5 text-sm font-medium text-blue-200 hover:bg-blue-800/60 transition-colors">
-                    <User size={15} />
+                  <button className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
+                    style={{ border: `1px solid ${BORDER}`, background: RAISED, color: T1 }}>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-[#05080f]"
+                      style={{ background: GOLD_GRAD }}>
+                      {user.firstName[0]}
+                    </span>
                     {user.firstName}
-                    <ChevronDown size={13} />
+                    <ChevronDown size={12} style={{ color: T3 }} />
                   </button>
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Portal>
-                  <DropdownMenu.Content align="end" sideOffset={6} className="z-50 min-w-[160px] rounded-xl border border-blue-900 bg-[#0d1f3c] p-1 shadow-xl text-sm">
+                  <DropdownMenu.Content align="end" sideOffset={6}
+                    className="z-50 min-w-[160px] rounded-xl p-1.5 shadow-2xl text-sm"
+                    style={{ background: RAISED, border: `1px solid ${BORDER}` }}>
                     <DropdownMenu.Item asChild>
-                      <Link href="/dashboard" className="cursor-pointer rounded-lg px-3 py-2 text-blue-100 hover:bg-blue-800/60 outline-none block">Dashboard</Link>
+                      <Link href="/dashboard"
+                        className="cursor-pointer rounded-lg px-3 py-2 outline-none block hover:bg-[#0f1628]"
+                        style={{ color: T1 }}>
+                        Dashboard
+                      </Link>
                     </DropdownMenu.Item>
-                    <DropdownMenu.Separator className="my-1 h-px bg-blue-900/60" />
-                    <DropdownMenu.Item onSelect={logout} className="cursor-pointer rounded-lg px-3 py-2 text-red-400 hover:bg-red-500/10 outline-none">Logout</DropdownMenu.Item>
+                    <DropdownMenu.Separator className="my-1 h-px" style={{ background: BORDER }} />
+                    <DropdownMenu.Item onSelect={logout}
+                      className="cursor-pointer rounded-lg px-3 py-2 text-red-400 hover:bg-red-500/10 outline-none">
+                      Logout
+                    </DropdownMenu.Item>
                   </DropdownMenu.Content>
                 </DropdownMenu.Portal>
               </DropdownMenu.Root>
             ) : (
               <>
-                <Link href="/auth/login" className="rounded-lg px-3 py-1.5 text-sm font-medium text-blue-200 hover:text-white hover:bg-blue-800/50 transition-colors">Login</Link>
-                <Link href="/auth/register" className="rounded-lg bg-blue-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-400 transition-colors shadow-md shadow-blue-500/20">Register</Link>
+                <Link href="/auth/login"
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors hover:text-white hover:bg-[#0f1628]"
+                  style={{ color: T2 }}>
+                  Login
+                </Link>
+                <Link href="/auth/register"
+                  className="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#05080f] transition-all hover:brightness-110 shadow-lg"
+                  style={{ background: GOLD_GRAD, boxShadow: "0 0 16px rgba(245,158,11,0.30)" }}>
+                  Register
+                </Link>
               </>
             )}
           </div>
 
           {/* Mobile hamburger */}
-          <button
-            className="md:hidden flex items-center justify-center rounded-md p-2 text-blue-200 hover:bg-blue-800/50 transition-colors"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu size={22} />
+          <button onClick={() => setMobileOpen(true)} aria-label="Open menu"
+            className="flex items-center justify-center rounded-lg p-2 transition-colors md:hidden hover:bg-[#0f1628]"
+            style={{ color: T2 }}>
+            <Menu size={20} />
           </button>
         </div>
       </nav>
@@ -143,60 +168,75 @@ export default function Navbar() {
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden">
-          <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="fixed right-0 top-0 z-50 h-full w-72 bg-[#0d1f3c] border-l border-blue-900/50 shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-blue-900/50">
-              <span className="text-lg font-bold text-white">Ali<span className="text-blue-400">babs</span></span>
+          <div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col shadow-2xl"
+            style={{ background: SURFACE, borderLeft: `1px solid ${BORDER}` }}>
+            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
+              <span className="text-lg font-black text-white">Ali<span style={{ color: GOLD }}>babs</span></span>
               <div className="flex items-center gap-1">
                 <ThemeToggle />
-                <button
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center rounded-md p-2 text-blue-200 hover:bg-blue-800/50"
-                  aria-label="Close menu"
-                >
-                  <X size={20} />
+                <button onClick={() => setMobileOpen(false)} className="rounded-lg p-2 hover:bg-[#0f1628]" style={{ color: T2 }}>
+                  <X size={18} />
                 </button>
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-1">
+
+            <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
               {NAV_LINKS.map(({ href, label }) => {
-                const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
+                const active = pathname === href || (href !== "/" && pathname.startsWith(href));
                 return (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors",
-                      isActive
-                        ? "bg-blue-500/20 text-blue-300"
-                        : "text-blue-100/70 hover:bg-blue-800/40 hover:text-white"
-                    )}
-                  >
+                  <Link key={href} href={href} onClick={() => setMobileOpen(false)}
+                    className="rounded-xl px-4 py-3 text-sm font-medium transition-colors"
+                    style={{
+                      background: active ? "rgba(245,158,11,0.12)" : "transparent",
+                      color: active ? "#fbbf24" : T2,
+                    }}>
                     {label}
                   </Link>
                 );
               })}
-              <div className="my-2 h-px bg-blue-900/50" />
+
+              <div className="my-2 h-px" style={{ background: BORDER }} />
+
               {publicKey ? (
-                <button onClick={() => { disconnect(); setMobileOpen(false); }} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 w-full text-left">
+                <button onClick={() => { disconnect(); setMobileOpen(false); }}
+                  className="rounded-xl px-4 py-3 text-left text-sm text-red-400 hover:bg-[#0f1628]">
                   Disconnect Wallet
                 </button>
               ) : (
-                <button onClick={() => { connect(); setMobileOpen(false); }} disabled={isConnecting} className="flex items-center gap-3 rounded-xl border border-blue-700 px-4 py-3 text-sm font-medium text-blue-200 hover:bg-blue-800/40 disabled:opacity-60">
-                  <Wallet size={16} />
-                  {isConnecting ? "Connecting…" : "Connect Wallet"}
+                <button onClick={() => { connect(); setMobileOpen(false); }} disabled={isConnecting}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium disabled:opacity-50"
+                  style={{ border: "1px solid #2d1f00", color: "#fbbf24" }}>
+                  <Wallet size={15} />
+                  Connect Wallet
                 </button>
               )}
-              <div className="my-2 h-px bg-blue-900/50" />
+
+              <div className="my-2 h-px" style={{ background: BORDER }} />
+
               {user ? (
-                <button onClick={() => { logout(); setMobileOpen(false); }} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 w-full text-left">
-                  Logout
-                </button>
+                <>
+                  <Link href="/dashboard" onClick={() => setMobileOpen(false)}
+                    className="rounded-xl px-4 py-3 text-sm hover:bg-[#0f1628]" style={{ color: T1 }}>
+                    Dashboard
+                  </Link>
+                  <button onClick={() => { logout(); setMobileOpen(false); }}
+                    className="rounded-xl px-4 py-3 text-left text-sm text-red-400 hover:bg-[#0f1628]">
+                    Logout
+                  </button>
+                </>
               ) : (
-                <div className="flex flex-col gap-2 pt-1">
-                  <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="rounded-xl border border-blue-700 px-4 py-3 text-center text-sm font-medium text-blue-200 hover:bg-blue-800/40">Login</Link>
-                  <Link href="/auth/register" onClick={() => setMobileOpen(false)} className="rounded-xl bg-blue-500 px-4 py-3 text-center text-sm font-medium text-white hover:bg-blue-400">Register</Link>
+                <div className="flex flex-col gap-2">
+                  <Link href="/auth/login" onClick={() => setMobileOpen(false)}
+                    className="rounded-xl px-4 py-3 text-center text-sm font-medium hover:bg-[#0f1628] transition-colors"
+                    style={{ border: `1px solid ${BORDER}`, color: T2 }}>
+                    Login
+                  </Link>
+                  <Link href="/auth/register" onClick={() => setMobileOpen(false)}
+                    className="rounded-xl px-4 py-3 text-center text-sm font-semibold text-[#05080f] hover:brightness-110 transition-all"
+                    style={{ background: GOLD_GRAD }}>
+                    Register
+                  </Link>
                 </div>
               )}
             </div>

@@ -135,7 +135,7 @@ export default function PortfolioGallery({
         onDragLeave={() => setIsDraggingOver(false)}
         onDrop={handleDropZone}
         className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${
-          isDraggingOver ? "rounded-xl ring-2 ring-blue-400 ring-offset-2" : ""
+          isDraggingOver ? "rounded-xl ring-2 ring-[#f59e0b] ring-offset-2" : ""
         }`}
       >
         {images.map((img, i) => (
@@ -147,7 +147,7 @@ export default function PortfolioGallery({
             onDrop={(e) => handleDrop(e, i)}
             onDragEnd={() => { setDragIndex(null); setOverIndex(null); }}
             className={`group relative rounded-xl overflow-hidden border bg-gray-50 aspect-square transition-opacity ${
-              overIndex === i && dragIndex !== i ? "ring-2 ring-blue-500 opacity-70" : ""
+              overIndex === i && dragIndex !== i ? "ring-2 ring-[#f59e0b] opacity-70" : ""
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -213,7 +213,7 @@ export default function PortfolioGallery({
         {editable && remaining > 0 && (
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 hover:border-blue-400 hover:text-blue-500 transition-colors"
+            className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#1e2a42] text-[#5a6e8a] hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors"
             aria-label="Add photos"
           >
             <Plus size={24} />

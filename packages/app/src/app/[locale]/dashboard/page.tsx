@@ -237,7 +237,7 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/workers/new"
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
           >
             <Plus size={16} />
             Create New Worker
@@ -302,7 +302,7 @@ export default function DashboardPage() {
                 </p>
                 <Link
                   href="/dashboard/workers/new"
-                  className="mt-4 flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                  className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
                 >
                   <Plus size={15} />
                   Create Worker
@@ -326,7 +326,7 @@ export default function DashboardPage() {
                         {worker.name}
                       </td>
                       <td className="px-5 py-4 text-gray-500">
-                        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-600">
+                        <span className="rounded-full bg-gold-muted px-2.5 py-0.5 text-xs font-medium text-gold">
                           {worker.category.name}
                         </span>
                       </td>
@@ -353,21 +353,21 @@ export default function DashboardPage() {
                         <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => fetchWorkerTrends(worker.id, worker.name)}
-                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition-colors"
+                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gold transition-colors"
                             title="View Trends"
                           >
                             <TrendingUp size={15} />
                           </button>
                           <Link
                             href={`/dashboard/workers/${worker.id}/edit`}
-                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition-colors"
+                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gold transition-colors"
                             title="Edit"
                           >
                             <Pencil size={15} />
                           </Link>
                           <button
                             onClick={() => handleToggle(worker)}
-                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition-colors"
+                            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gold transition-colors"
                             title={worker.isActive ? "Deactivate" : "Activate"}
                           >
                             {worker.isActive ? (
@@ -423,7 +423,7 @@ export default function DashboardPage() {
                     <Tooltip
                       labelFormatter={(d) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                     />
-                    <Line type="monotone" dataKey="views" stroke="#2563eb" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="views" stroke="#f59e0b" strokeWidth={2} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               )}
@@ -552,7 +552,7 @@ export default function DashboardPage() {
                       <XAxis dataKey="name" fontSize={12} />
                       <YAxis fontSize={12} />
                       <Tooltip />
-                      <Bar dataKey="views" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="views" fill="#f59e0b" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -51,7 +51,7 @@ export default function RatingBreakdown({ averageRating, reviewCount, distributi
               key={rating}
               onClick={() => handleFilter(rating)}
               className={`flex items-center gap-2 rounded-md px-2 py-0.5 transition-colors text-left ${
-                activeFilter === rating ? "bg-blue-50 ring-1 ring-blue-300" : "hover:bg-white"
+                activeFilter === rating ? "bg-[#2d1f00] ring-1 ring-[#f59e0b]" : "hover:bg-[#0f1628]"
               }`}
               aria-pressed={activeFilter === rating}
               aria-label={`Filter by ${rating} star${rating !== 1 ? "s" : ""}`}
@@ -78,7 +78,7 @@ export default function RatingBreakdown({ averageRating, reviewCount, distributi
           </p>
           <button
             onClick={() => handleFilter(activeFilter)}
-            className="text-xs text-blue-600 hover:underline"
+            className="text-xs hover:underline" style={{ color: "#f59e0b" }}
           >
             Clear filter
           </button>

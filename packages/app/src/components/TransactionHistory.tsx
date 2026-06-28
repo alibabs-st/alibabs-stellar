@@ -125,7 +125,8 @@ export default function TransactionHistory({
                         href={`https://stellar.expert/explorer/testnet/tx/${p.transaction_hash}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-blue-500 hover:text-blue-700 transition-colors"
+                        className="inline-flex items-center gap-1 hover:underline transition-colors"
+                      style={{ color: "#f59e0b" }}
                         aria-label="View on Stellar Expert"
                       >
                         <ExternalLink size={13} />

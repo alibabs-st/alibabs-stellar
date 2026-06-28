@@ -52,7 +52,7 @@ function VerifyEmailContent() {
         <div className="w-full max-w-md rounded-2xl border bg-white dark:bg-gray-900 dark:border-gray-800 p-8 shadow-sm text-center">
           {status === "loading" && (
             <>
-              <Loader2 size={36} className="mx-auto mb-4 animate-spin text-blue-600" />
+              <Loader2 size={36} className="mx-auto mb-4 animate-spin text-gold" />
               <h1 className="text-xl font-bold text-gray-900 dark:text-white">Verifying…</h1>
               <p className="mt-2 text-sm text-gray-500">Please wait while we verify your email.</p>
             </>
@@ -67,7 +67,7 @@ function VerifyEmailContent() {
               <p className="mt-2 text-sm text-gray-500">Your account is now active. You can sign in.</p>
               <Link
                 href="/auth/login"
-                className="mt-6 inline-block rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                className="mt-6 inline-block rounded-lg bg-gold px-6 py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
               >
                 Sign in
               </Link>
@@ -100,8 +100,8 @@ function VerifyEmailContent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
       <div className="w-full max-w-md rounded-2xl border bg-white dark:bg-gray-900 dark:border-gray-800 p-8 shadow-sm text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950">
-          <MailCheck size={28} className="text-blue-600" />
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold-muted dark:bg-gold-muted">
+          <MailCheck size={28} className="text-gold" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 dark:text-white">Check your email</h1>
         <p className="mt-2 text-sm text-gray-500 leading-relaxed">
@@ -127,7 +127,7 @@ function VerifyEmailContent() {
 
         <Link
           href="/auth/login"
-          className="mt-4 inline-block text-sm text-blue-600 hover:underline"
+          className="mt-4 inline-block text-sm text-gold hover:underline"
         >
           Back to sign in
         </Link>
@@ -171,14 +171,14 @@ function ResendForm({
         onChange={(e) => setEmail(e.target.value)}
         placeholder="your@email.com"
         className={cn(
-          "w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500",
+          "w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold",
           "dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-500"
         )}
       />
       <button
         type="submit"
         disabled={resendStatus === "loading"}
-        className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+        className="flex items-center justify-center gap-2 rounded-lg bg-gold py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
       >
         {resendStatus === "loading" && <Loader2 size={15} className="animate-spin" />}
         Resend verification email

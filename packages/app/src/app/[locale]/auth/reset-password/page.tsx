@@ -48,7 +48,7 @@ function ResetPasswordForm() {
 
   const inputClass = (hasError?: boolean, valid?: boolean) =>
     cn(
-      "w-full rounded-lg border px-3 py-2.5 pr-9 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-colors",
+      "w-full rounded-lg border px-3 py-2.5 pr-9 text-sm outline-none focus:ring-2 focus:ring-gold transition-colors",
       hasError && "border-red-400 focus:ring-red-300",
       valid && !hasError && "border-green-400 focus:ring-green-300"
     );
@@ -66,7 +66,7 @@ function ResetPasswordForm() {
           </p>
           <Link
             href="/auth/forgot-password"
-            className="mt-5 inline-block rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="mt-5 inline-block rounded-lg bg-gold px-6 py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
           >
             Request new link
           </Link>
@@ -149,7 +149,7 @@ function ResetPasswordForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                className="flex items-center justify-center gap-2 rounded-lg bg-gold py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
               >
                 {isSubmitting && <Loader2 size={15} className="animate-spin" />}
                 Update password

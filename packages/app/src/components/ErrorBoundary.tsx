@@ -29,7 +29,7 @@ export default function ErrorBoundary({
       <p className="mt-1 text-sm text-gray-500 max-w-sm">{description}</p>
       <button
         onClick={reset}
-        className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+        className="mt-5 rounded-lg bg-gold px-5 py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
       >
         Try Again
       </button>

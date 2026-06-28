@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 import type { Job, Category, Meta } from "@/types";
 
 const URGENCY_LABEL: Record<string, { label: string; color: string }> = {
-  low:    { label: "Low",    color: "bg-gray-100 text-gray-500" },
-  normal: { label: "Normal", color: "bg-blue-50 text-blue-600" },
-  urgent: { label: "Urgent", color: "bg-red-50 text-red-600" },
+  low:    { label: "Low",    color: "bg-[#0f1628] text-[#a0b0cc]" },
+  normal: { label: "Normal", color: "bg-[#0c1220] text-[#f59e0b]" },
+  urgent: { label: "Urgent", color: "bg-[#2d0000] text-[#ef4444]" },
 };
 
 function JobCard({ job }: { job: Job }) {
@@ -129,7 +129,8 @@ export default function JobsPage() {
         {user && (
           <Link
             href="/jobs/new"
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-[#05080f] hover:brightness-110 transition-colors"
+          style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
           >
             <Plus size={16} /> Post a Job
           </Link>
@@ -145,14 +146,14 @@ export default function JobsPage() {
             placeholder="Search jobs…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-lg border bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:ring-2 focus:ring-gold"
           />
         </div>
         <button
           onClick={() => setShowFilters((v) => !v)}
           className={cn(
             "flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors",
-            showFilters ? "border-blue-500 bg-blue-50 text-blue-600" : "bg-white text-gray-600 hover:bg-gray-50",
+            showFilters ? "border-[#f59e0b] bg-[#2d1f00] text-[#fbbf24]" : "border-[#1e2a42] bg-[#0c1220] text-[#a0b0cc] hover:bg-[#0f1628]",
           )}
         >
           <SlidersHorizontal size={15} /> Filters
@@ -165,7 +166,7 @@ export default function JobsPage() {
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -175,7 +176,7 @@ export default function JobsPage() {
           <select
             value={urgency}
             onChange={(e) => setUrgency(e.target.value)}
-            className="rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
           >
             <option value="">Any urgency</option>
             <option value="urgent">🔴 Urgent</option>
@@ -210,7 +211,7 @@ export default function JobsPage() {
           <p className="font-medium text-gray-500">No jobs found</p>
           <p className="mt-1 text-sm text-gray-400">Try adjusting your search or filters</p>
           {user && (
-            <Link href="/jobs/new" className="mt-5 flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors">
+            <Link href="/jobs/new" className="mt-5 flex items-center gap-2 rounded-lg bg-gold px-4 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors">
               <Plus size={15} /> Post the first job
             </Link>
           )}

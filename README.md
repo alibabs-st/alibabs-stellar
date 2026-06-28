@@ -1,50 +1,51 @@
 # Alibabs
 
-A decentralised skilled-worker marketplace built on the Stellar network. Workers are listed on-chain by community curators — no middlemen, no gatekeepers. Payments flow directly between clients and tradespeople via Stellar smart contracts.
+> A decentralised global marketplace for skilled workers and freelancers, built on the Stellar blockchain.
 
-> Plumbers, electricians, carpenters, welders, and more — verified by the community, powered by Stellar.
+Alibabs connects clients with verified tradespeople (plumbers, electricians, carpenters, welders) and global remote freelancers (developers, designers, writers, marketers) — all in one platform. Worker listings are anchored on-chain via Stellar Soroban smart contracts. Payments are held in trustless escrow and released milestone by milestone. No middlemen. No platform fees.
 
 ---
 
-## What it is
+## What makes it different
 
-Alibabs connects people who need skilled tradespeople with vetted workers in their area. Instead of a centralised agency taking a cut, listings live on the Stellar blockchain. Community curators vouch for workers, users browse and hire directly, and payments settle on-chain.
-
-**Key ideas:**
-- Workers are registered on-chain via Stellar Soroban contracts
-- Curators (trusted community members) manage worker listings
-- Users pay workers directly — no platform fee skimming payments
-- Email OTP verification keeps accounts secure
-- Full-text search, categories, ratings, reviews, and bookmarks
+- **0% platform fee** — payments go directly from client to worker
+- **On-chain worker registry** — listings are tamper-proof on Stellar
+- **Community-curated trades** — trusted curators verify tradespeople
+- **Self-registered freelancers** — remote workers onboard directly
+- **Milestone escrow** — Soroban smart contracts hold funds until work is approved
+- **Multi-wallet support** — Freighter, Lobstr, xBull, Rabet
+- **Multi-language** — full i18n with next-intl
 
 ---
 
 ## Monorepo structure
 
 ```
-/
+ai-studio-main/
 ├── packages/
-│   └── api/          — Express + Prisma REST API (Node.js)
-├── alibabs/          — Next.js 15 frontend (App Router)
-└── deploy/           — Kubernetes, Helm, Terraform, monitoring configs
+│   ├── api/          Express + Prisma REST API
+│   └── app/          Next.js 15 frontend (App Router)
+└── deploy/           Kubernetes, Helm, Terraform, monitoring
 ```
 
 ---
 
 ## Tech stack
 
-| Layer       | Technology                                      |
-|-------------|-------------------------------------------------|
-| Frontend    | Next.js 15 (App Router) · TypeScript · Tailwind |
-| API         | Express 4 · TypeScript · Node.js ≥ 20           |
-| Database    | PostgreSQL via Prisma 7                         |
-| Auth        | JWT · Argon2 · Google OAuth 2.0 · Email OTP     |
-| Blockchain  | Stellar · Soroban smart contracts               |
-| Email       | Resend                                          |
-| Logging     | Pino                                            |
-| Testing     | Vitest · Supertest                              |
-| Deploy      | Kubernetes · Helm · Terraform · ArgoCD          |
-| Monitoring  | Prometheus · Grafana · OpenTelemetry · Jaeger   |
+| Layer      | Technology                                                      |
+|------------|-----------------------------------------------------------------|
+| Frontend   | Next.js 15 (App Router) · TypeScript · Tailwind CSS             |
+| API        | Express 4 · TypeScript · Node.js ≥ 20                          |
+| Database   | PostgreSQL via Prisma 7                                         |
+| Auth       | JWT · Argon2 · Google OAuth · GitHub OAuth · Email OTP          |
+| Blockchain | Stellar · Soroban smart contracts                               |
+| Wallets    | Freighter · Lobstr · xBull · Rabet                              |
+| Email      | Resend                                                          |
+| Realtime   | Web Push (VAPID)                                                |
+| Logging    | Pino                                                            |
+| Testing    | Vitest · Supertest                                              |
+| Deploy     | Kubernetes · Helm · Terraform · ArgoCD                          |
+| Monitoring | Prometheus · Grafana · OpenTelemetry · Jaeger                   |
 
 ---
 
@@ -53,13 +54,15 @@ Alibabs connects people who need skilled tradespeople with vetted workers in the
 ### Prerequisites
 
 - Node.js ≥ 20
-- pnpm
+- npm or pnpm
 - PostgreSQL running locally
 
 ### 1. Install dependencies
 
 ```bash
-pnpm install
+# From the repo root
+cd ai-studio-main
+npm install
 ```
 
 ### 2. Configure the API
@@ -68,13 +71,14 @@ pnpm install
 cp packages/api/.env.example packages/api/.env
 ```
 
-Fill in at minimum:
+Minimum required variables:
 
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/alibabs"
 JWT_SECRET="your-random-secret"
 APP_URL="http://localhost:3001"
 RESEND_API_KEY="your-resend-key"
+NEXT_PUBLIC_APP_URL="http://localhost:3001"
 ```
 
 ### 3. Run migrations and seed
@@ -95,31 +99,42 @@ npm run dev
 ### 5. Start the frontend (port 3001)
 
 ```bash
-cd alibabs
+cd packages/app
 npm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001).
+Open **http://localhost:3001**
 
 ---
 
 ## Frontend pages
 
-| Route                  | Description                        |
-|------------------------|------------------------------------|
-| `/`                    | Landing page with worker search    |
-| `/workers`             | Browse all workers with filters    |
-| `/workers/:id`         | Worker profile                     |
-| `/auth/register`       | Create account                     |
-| `/auth/login`          | Sign in                            |
-| `/auth/verify`         | Email OTP verification             |
-| `/onboarding`          | Post-signup onboarding flow        |
-| `/dashboard/explorer`  | User dashboard                     |
-| `/dashboard/worker`    | Curator dashboard                  |
+| Route                         | Description                              |
+|-------------------------------|------------------------------------------|
+| `/`                           | Landing page — search, trust bar, CTA    |
+| `/workers`                    | Browse all workers with filters          |
+| `/workers/:id`                | Worker profile — ratings, portfolio, tip |
+| `/freelance`                  | Global freelance marketplace             |
+| `/freelance/register`         | Self-register as a freelancer            |
+| `/jobs`                       | Browse job postings                      |
+| `/jobs/new`                   | Post a job (hourly or fixed price)       |
+| `/jobs/:id`                   | Job detail — apply, message, milestones  |
+| `/contracts/:id`              | Active contract with milestone tracking  |
+| `/dashboard`                  | Curator dashboard — manage listings      |
+| `/dashboard/freelance`        | Freelancer earnings + contracts          |
+| `/dashboard/settings`         | Account settings + notifications         |
+| `/dashboard/bookmarks`        | Saved workers                            |
+| `/auth/register`              | Sign up                                  |
+| `/auth/login`                 | Sign in                                  |
+| `/auth/verify`                | Email OTP verification                   |
+| `/onboarding`                 | Post-signup role selection               |
+| `/about`                      | About Alibabs + mission                  |
+| `/terms`                      | Terms of Service                         |
+| `/privacy`                    | Privacy Policy                           |
 
 ---
 
-## API
+## API reference
 
 Base URL: `http://localhost:3000/api`
 
@@ -128,43 +143,100 @@ Authenticated endpoints require:
 Authorization: Bearer <jwt>
 ```
 
-### Auth endpoints
+### Auth
 
-| Method   | Path                        | Description                        |
-|----------|-----------------------------|------------------------------------|
-| `POST`   | `/auth/register`            | Create account, sends OTP          |
-| `POST`   | `/auth/login`               | Login, returns JWT + refresh token |
-| `POST`   | `/auth/send-otp`            | Send 6-digit OTP to email          |
-| `POST`   | `/auth/verify-otp`          | Verify OTP, activate account       |
-| `POST`   | `/auth/refresh`             | Rotate refresh token               |
-| `DELETE` | `/auth/logout`              | Revoke all refresh tokens          |
-| `GET`    | `/auth/me`                  | Get current user                   |
-| `POST`   | `/auth/forgot-password`     | Request password reset email       |
-| `PUT`    | `/auth/reset-password`      | Reset password with token          |
-| `GET`    | `/auth/google`              | Start Google OAuth flow            |
+| Method   | Path                     | Description                    |
+|----------|--------------------------|--------------------------------|
+| `POST`   | `/auth/register`         | Create account, sends OTP      |
+| `POST`   | `/auth/login`            | Login, returns JWT             |
+| `POST`   | `/auth/verify-otp`       | Verify OTP, activate account   |
+| `POST`   | `/auth/forgot-password`  | Send password reset email      |
+| `PUT`    | `/auth/reset-password`   | Reset password with token      |
+| `GET`    | `/auth/me`               | Current user                   |
+| `GET`    | `/auth/google`           | Google OAuth flow              |
+| `GET`    | `/auth/github`           | GitHub OAuth flow              |
+| `DELETE` | `/auth/logout`           | Revoke refresh tokens          |
 
-### Worker endpoints
+### Workers
 
-| Method   | Path                        | Description                        |
-|----------|-----------------------------|------------------------------------|
-| `GET`    | `/workers`                  | List workers (paginated, filtered) |
-| `GET`    | `/workers/:id`              | Get worker profile                 |
-| `POST`   | `/workers`                  | Create listing (curator only)      |
-| `PUT`    | `/workers/:id`              | Update listing (curator only)      |
-| `DELETE` | `/workers/:id`              | Delete listing (curator only)      |
-| `PATCH`  | `/workers/:id/toggle`       | Toggle active status               |
+| Method   | Path                        | Description                     |
+|----------|-----------------------------|---------------------------------|
+| `GET`    | `/workers`                  | List/search workers (paginated) |
+| `GET`    | `/workers/:id`              | Worker profile                  |
+| `POST`   | `/workers`                  | Create listing (curator)        |
+| `PUT`    | `/workers/:id`              | Update listing (curator)        |
+| `DELETE` | `/workers/:id`              | Delete listing (curator)        |
+| `PATCH`  | `/workers/:id/toggle`       | Toggle active status            |
+| `POST`   | `/workers/register-freelancer` | Self-register (user role)    |
 
-See [`packages/api/DOCUMENTATION.json`](./packages/api/DOCUMENTATION.json) for the full API reference.
+### Jobs & Contracts
+
+| Method   | Path                                      | Description               |
+|----------|-------------------------------------------|---------------------------|
+| `GET`    | `/jobs`                                   | List job postings         |
+| `POST`   | `/jobs`                                   | Create job posting        |
+| `GET`    | `/jobs/:id`                               | Job detail                |
+| `POST`   | `/jobs/:id/applications`                  | Apply to job              |
+| `PATCH`  | `/jobs/:jobId/applications/:appId/accept` | Accept → create contract  |
+| `GET`    | `/contracts/:id`                          | Contract detail           |
+| `PATCH`  | `/milestones/:id/complete`               | Worker marks complete     |
+| `PATCH`  | `/milestones/:id/approve`                | Client approves + release |
+
+For the full API reference see [`packages/api/DOCUMENTATION.json`](./packages/api/DOCUMENTATION.json).
 
 ---
 
 ## User roles
 
-| Role      | Can do                                                  |
-|-----------|---------------------------------------------------------|
-| `user`    | Browse workers, bookmark, review, contact, post jobs    |
-| `curator` | All of the above + create and manage worker listings    |
-| `admin`   | Full access including moderation and user management    |
+| Role      | Permissions                                                        |
+|-----------|--------------------------------------------------------------------|
+| `user`    | Browse, bookmark, review, contact, post jobs, hire freelancers     |
+| `curator` | All user permissions + create and manage tradesperson listings     |
+| `admin`   | Full access — moderation, user management, dispute resolution      |
+
+---
+
+## Environment variables
+
+### API (`packages/api/.env`)
+
+| Variable               | Required | Description                         |
+|------------------------|----------|-------------------------------------|
+| `DATABASE_URL`         | ✅       | PostgreSQL connection string        |
+| `JWT_SECRET`           | ✅       | JWT signing secret                  |
+| `APP_URL`              | ✅       | Frontend base URL                   |
+| `RESEND_API_KEY`       | ✅       | Resend API key for emails           |
+| `PORT`                 |          | API port (default: `3000`)          |
+| `ALLOWED_ORIGINS`      |          | CORS origins                        |
+| `GOOGLE_CLIENT_ID`     |          | Google OAuth client ID              |
+| `GOOGLE_CLIENT_SECRET` |          | Google OAuth client secret          |
+| `GITHUB_CLIENT_ID`     |          | GitHub OAuth client ID              |
+| `GITHUB_CLIENT_SECRET` |          | GitHub OAuth client secret          |
+| `REDIS_URL`            |          | Redis URL (default: localhost:6379) |
+| `VAPID_PUBLIC_KEY`     |          | Web push VAPID public key           |
+| `VAPID_PRIVATE_KEY`    |          | Web push VAPID private key          |
+| `DEV_EMAIL_OVERRIDE`   |          | Redirect all emails in dev          |
+
+### Frontend (`packages/app/.env.local`)
+
+| Variable                  | Description                        |
+|---------------------------|------------------------------------|
+| `NEXT_PUBLIC_API_URL`     | API base URL (default: port 3000)  |
+| `NEXT_PUBLIC_APP_URL`     | Frontend base URL (for OG/sitemap) |
+| `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `PUBLIC`          |
+
+---
+
+## Wallet support
+
+Alibabs supports all major Stellar wallets. Click "Connect Wallet" in the navbar to choose:
+
+| Wallet    | Install                              |
+|-----------|--------------------------------------|
+| Freighter | https://www.freighter.app            |
+| Lobstr    | https://lobstr.co                    |
+| xBull     | https://xbull.app                    |
+| Rabet     | https://rabet.io                     |
 
 ---
 
@@ -172,30 +244,15 @@ See [`packages/api/DOCUMENTATION.json`](./packages/api/DOCUMENTATION.json) for t
 
 Infrastructure configs live in [`deploy/`](./deploy/):
 
-- **Kubernetes** — `deploy/k8s/` (blue-green deployments, HPA, cert-manager)
-- **Helm** — `deploy/helm/bluecollar/`
-- **Terraform** — `deploy/terraform/` (CDN, autoscaling, cost alerts)
-- **ArgoCD** — `deploy/argocd/` (GitOps)
-- **Monitoring** — Prometheus, Grafana dashboards, alerting, Jaeger tracing
-
----
-
-## Environment variables (API)
-
-| Variable               | Required | Description                          |
-|------------------------|----------|--------------------------------------|
-| `DATABASE_URL`         | ✅       | PostgreSQL connection string         |
-| `JWT_SECRET`           | ✅       | JWT signing secret                   |
-| `APP_URL`              | ✅       | Frontend base URL                    |
-| `RESEND_API_KEY`       | ✅       | Resend API key for emails            |
-| `PORT`                 |          | API port (default: `3000`)           |
-| `ALLOWED_ORIGINS`      |          | CORS origins (default: `APP_URL`)    |
-| `GOOGLE_CLIENT_ID`     |          | Google OAuth client ID               |
-| `GOOGLE_CLIENT_SECRET` |          | Google OAuth client secret           |
-| `REDIS_URL`            |          | Redis URL (default: localhost:6379)  |
-| `DEV_EMAIL_OVERRIDE`   |          | Redirect all emails here in dev      |
-| `VAPID_PUBLIC_KEY`     |          | Web push VAPID public key            |
-| `VAPID_PRIVATE_KEY`    |          | Web push VAPID private key           |
+| Directory              | Contents                                     |
+|------------------------|----------------------------------------------|
+| `deploy/k8s/`          | Kubernetes manifests, blue-green, HPA        |
+| `deploy/helm/`         | Helm chart for the full stack                |
+| `deploy/terraform/`    | CDN, autoscaling, cost alerts                |
+| `deploy/argocd/`       | GitOps application definitions               |
+| `deploy/prometheus/`   | Alerting rules, business metrics             |
+| `deploy/grafana/`      | Dashboard JSONs                              |
+| `deploy/scripts/`      | Deploy, rollback, backup, secret rotation    |
 
 ---
 

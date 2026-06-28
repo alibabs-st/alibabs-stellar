@@ -6,7 +6,7 @@ import WorkerCard from "@/components/WorkerCard";
 import EmptyState from "@/components/EmptyState";
 import type { Worker, Meta } from "@/types";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+const API = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 interface Props {
   initialWorkers: Worker[];
@@ -104,7 +104,7 @@ export default function WorkerInfiniteList({ initialWorkers, initialMeta, params
         {loading && (
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <Loader2 size={18} className="animate-spin" />
-            Loading more workers…
+            Loading more workersâ€¦
           </div>
         )}
         {!loading && !hasMore && workers.length > 0 && (
@@ -127,7 +127,8 @@ export default function WorkerInfiniteList({ initialWorkers, initialMeta, params
         <button
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-20 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-opacity hover:bg-blue-700 md:bottom-6"
+          className="fixed bottom-20 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full text-[#05080f] shadow-lg transition-opacity hover:brightness-110 md:bottom-6"
+          style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
         >
           <ArrowUp size={18} />
         </button>

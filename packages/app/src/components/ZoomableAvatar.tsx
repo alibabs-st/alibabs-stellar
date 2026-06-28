@@ -19,7 +19,7 @@ export default function ZoomableAvatar({ src, alt, className, priority = false }
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`View full size photo of ${alt}`}
-        className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
       >
         <Image src={src} alt={alt} width={80} height={80} priority={priority} className={className} />
       </button>

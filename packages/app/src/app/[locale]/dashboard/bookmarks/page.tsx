@@ -38,7 +38,7 @@ export default function SavedWorkersPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="mb-8 flex items-center gap-3">
-        <Bookmark size={22} className="text-blue-600" />
+        <Bookmark size={22} className="text-gold" />
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Saved Workers</h1>
           <p className="mt-0.5 text-sm text-gray-500">Workers you&apos;ve bookmarked</p>

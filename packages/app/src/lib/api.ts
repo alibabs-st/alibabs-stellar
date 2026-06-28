@@ -18,7 +18,7 @@ import type {
   TopWorker,
 } from "@/types";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+const BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 const TOKEN_KEY = "bc_token";
 
 // ─── Core fetch wrapper ───────────────────────────────────────────────────────
@@ -257,3 +257,56 @@ export const sendJobMessage = (jobId: string, data: { recipientId: string; body:
 
 export const getJobMessages = (jobId: string) =>
   request<{ data: JobMessage[] }>(`/v1/jobs/${jobId}/messages`);
+
+// ─── Freelance API calls ──────────────────────────────────────────────────────
+
+import type { Skill, ServicePackage, Contract, Earnings } from "@/types";
+
+export function registerFreelancer(data: {
+  name: string; bio?: string; categoryId: string; timezone?: string;
+  spokenLanguages?: string[]; hourlyRate?: number; skills?: string[];
+}) {
+  return request<{ data: unknown }>("/freelance/register", { method: "POST", body: data });
+}
+
+export function listSkills(q?: string) {
+  const qs = q ? `?q=${encodeURIComponent(q)}` : "";
+  return request<{ data: Skill[] }>(`/freelance/skills${qs}`);
+}
+
+export function updateWorkerSkills(workerId: string, skills: string[]) {
+  return request<{ data: Skill[] }>(`/freelance/workers/${workerId}/skills`, { method: "PUT", body: { skills } });
+}
+
+export function getServicePackages(workerId: string) {
+  return request<{ data: ServicePackage[] }>(`/freelance/workers/${workerId}/packages`);
+}
+
+export function createServicePackage(workerId: string, data: Omit<ServicePackage, "id" | "workerId" | "isActive" | "createdAt">) {
+  return request<{ data: ServicePackage }>(`/freelance/workers/${workerId}/packages`, { method: "POST", body: data });
+}
+
+export function purchaseServicePackage(packageId: string) {
+  return request<{ data: Contract }>(`/freelance/packages/${packageId}/purchase`, { method: "POST" });
+}
+
+export function getContracts(role?: "client" | "worker") {
+  const qs = role ? `?role=${role}` : "";
+  return request<{ data: Contract[] }>(`/freelance/contracts${qs}`);
+}
+
+export function getContract(contractId: string) {
+  return request<{ data: Contract }>(`/freelance/contracts/${contractId}`);
+}
+
+export function completeMilestone(milestoneId: string) {
+  return request<{ data: unknown }>(`/freelance/milestones/${milestoneId}/complete`, { method: "PATCH" });
+}
+
+export function approveMilestone(milestoneId: string) {
+  return request<{ data: unknown }>(`/freelance/milestones/${milestoneId}/approve`, { method: "PATCH" });
+}
+
+export function getEarnings() {
+  return request<{ data: Earnings }>("/freelance/earnings");
+}

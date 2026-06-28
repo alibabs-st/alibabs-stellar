@@ -136,7 +136,8 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger asChild>
         {trigger ?? (
-          <button className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors">
+          <button className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-[#05080f] transition-all hover:brightness-110"
+            style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
             <Zap size={16} />
             Send Tip
           </button>
@@ -163,8 +164,8 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
 
           <div className="space-y-4">
             {/* Worker Info */}
-            <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 p-4 border border-blue-200 dark:border-blue-900">
-              <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wide mb-2">
+            <div className="rounded-lg p-4 border" style={{ background: "rgba(245,158,11,0.08)", borderColor: "rgba(245,158,11,0.25)" }}>
+              <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "#f59e0b" }}>
                 Recipient
               </p>
               <p className="font-mono text-sm text-gray-700 dark:text-gray-300 break-all">
@@ -188,7 +189,7 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                       value={amount}
                       onChange={(e: ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
                       disabled={status === "signing"}
-                      className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 pr-16 text-lg font-semibold text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                      className="w-full rounded-lg border border-[#1e2a42] bg-[#0f1628] px-4 py-3 pr-16 text-lg font-semibold text-white placeholder-[#5a6e8a] focus:outline-none focus:ring-2 focus:ring-[#f59e0b] disabled:opacity-50"
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-semibold text-gray-500 dark:text-gray-400">
                       {selectedToken}
@@ -205,7 +206,7 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                     value={selectedToken}
                     onChange={(e) => setSelectedToken(e.target.value)}
                     disabled={status === "signing"}
-                    className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                  className="w-full rounded-lg border border-[#1e2a42] bg-[#0f1628] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#f59e0b] disabled:opacity-50"
                   >
                     <option value="XLM">XLM (Stellar Lumens)</option>
                     <option value="USDC">USDC (USD Coin)</option>
@@ -225,7 +226,7 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                   <div className="h-px bg-gray-200 dark:bg-gray-700" />
                   <div className="flex justify-between text-sm font-semibold">
                     <span className="text-gray-900 dark:text-white">Total</span>
-                    <span className="text-blue-600 dark:text-blue-400">{total} {selectedToken}</span>
+                    <span style={{ color: "#f59e0b" }}>{total} {selectedToken}</span>
                   </div>
                 </div>
               </>
@@ -235,11 +236,11 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
             {status === "signing" && (
               <div className="flex flex-col items-center gap-3 py-8 text-center">
                 <div className="relative w-12 h-12">
-                  <div className="absolute inset-0 rounded-full bg-blue-100 dark:bg-blue-950 animate-pulse" />
-                  <Loader2 size={32} className="absolute inset-0 m-auto animate-spin text-blue-600 dark:text-blue-400" />
+                  <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: "rgba(245,158,11,0.12)" }} />
+                  <Loader2 size={32} className="absolute inset-0 m-auto animate-spin" style={{ color: "#f59e0b" }} />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">Waiting for signature</p>
+                  <p className="font-semibold text-white">Waiting for signature</p>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                     Please confirm in your Freighter wallet
                   </p>
@@ -251,11 +252,11 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
             {status === "pending" && (
               <div className="flex flex-col items-center gap-3 py-8 text-center">
                 <div className="relative w-12 h-12">
-                  <div className="absolute inset-0 rounded-full bg-blue-100 dark:bg-blue-950 animate-pulse" />
-                  <Loader2 size={32} className="absolute inset-0 m-auto animate-spin text-blue-600 dark:text-blue-400" />
+                  <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: "rgba(245,158,11,0.12)" }} />
+                  <Loader2 size={32} className="absolute inset-0 m-auto animate-spin" style={{ color: "#f59e0b" }} />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">Processing transaction</p>
+                  <p className="font-semibold text-white">Processing transaction</p>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                     Broadcasting to Stellar network…
                   </p>
@@ -311,7 +312,8 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                       href="https://www.freighter.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-blue-600 dark:bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 dark:hover:bg-blue-800 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-[#05080f] hover:brightness-110 transition-colors"
+                      style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
                     >
                       Download Freighter
                       <ExternalLink size={14} />
@@ -327,7 +329,7 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                     </div>
                     <button
                       onClick={reset}
-                      className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      className="text-sm font-medium hover:underline" style={{ color: "#f59e0b" }}
                     >
                       Try a different amount
                     </button>
@@ -344,7 +346,7 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                     </div>
                     <button
                       onClick={reset}
-                      className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      className="text-sm font-medium hover:underline" style={{ color: "#f59e0b" }}
                     >
                       Try again
                     </button>
@@ -366,8 +368,8 @@ export default function TipModalEnhanced({ workerName, walletAddress, trigger }:
                 className={cn(
                   "flex-1 rounded-lg py-2.5 text-sm font-semibold transition-colors",
                   !amount || Number(amount) <= 0 || status === "signing"
-                    ? "bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
-                    : "bg-blue-600 dark:bg-blue-700 text-white hover:bg-blue-700 dark:hover:bg-blue-800"
+                    ? "bg-[#1e2a42] text-[#5a6e8a] cursor-not-allowed"
+                    : "text-[#05080f] hover:brightness-110"
                 )}
               >
                 {status === "signing" ? "Signing…" : "Send Tip"}

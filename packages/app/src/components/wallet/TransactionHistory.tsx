@@ -201,7 +201,8 @@ export default function TransactionHistory({ publicKey }: { publicKey: string })
                       href={`https://stellar.expert/explorer/${EXPLORER_NETWORK}/tx/${item.hash}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700"
+                      className="inline-flex items-center gap-1 hover:underline transition-colors"
+                      style={{ color: "#f59e0b" }}
                     >
                       View <ExternalLink size={14} />
                     </a>

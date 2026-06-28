@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 const WorkerMap = dynamic(() => import("@/components/WorkerMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[500px] items-center justify-center rounded-xl border bg-gray-50">
-      <div className="h-8 w-8 rounded-full border-2 border-blue-200 border-t-blue-600 animate-spin" />
+    <div className="flex h-[500px] items-center justify-center rounded-xl border border-[#1e2a42] bg-[#0c1220]">
+      <div className="h-8 w-8 rounded-full border-2 border-[#2d1f00] border-t-[#f59e0b] animate-spin" />
     </div>
   ),
 });
@@ -47,16 +47,17 @@ export default function WorkersViewToggle({ workers, hasFilters }: Props) {
         <p className="text-sm text-gray-500">
           {workers.length} worker{workers.length !== 1 ? "s" : ""} found
         </p>
-        <div className="flex items-center rounded-lg border bg-white p-1 gap-1 shadow-sm">
+        <div className="flex items-center rounded-lg border border-[#1e2a42] bg-[#0c1220] p-1 gap-1 shadow-sm">
           <button
             onClick={() => changeView("list")}
             aria-label="List view"
             className={cn(
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
               view === "list"
-                ? "bg-blue-600 text-white"
-                : "text-gray-500 hover:bg-gray-100"
+                ? "text-[#05080f]"
+                : "text-[#a0b0cc] hover:bg-[#0f1628] hover:text-[#eef2ff]"
             )}
+            style={view === "list" ? { background: "linear-gradient(135deg,#fbbf24,#f59e0b)" } : {}}
           >
             <LayoutGrid size={15} />
             List
@@ -67,9 +68,10 @@ export default function WorkersViewToggle({ workers, hasFilters }: Props) {
             className={cn(
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
               view === "map"
-                ? "bg-blue-600 text-white"
-                : "text-gray-500 hover:bg-gray-100"
+                ? "text-[#05080f]"
+                : "text-[#a0b0cc] hover:bg-[#0f1628] hover:text-[#eef2ff]"
             )}
+            style={view === "map" ? { background: "linear-gradient(135deg,#fbbf24,#f59e0b)" } : {}}
           >
             <Map size={15} />
             Map

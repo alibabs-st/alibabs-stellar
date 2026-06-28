@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const TYPE_STYLES: Record<NotificationType, string> = {
   tip: "bg-yellow-100 text-yellow-700",
-  review: "bg-blue-100 text-blue-700",
+  review: "bg-[#2d1f00] text-[#fbbf24]",
   contact: "bg-green-100 text-green-700",
   system: "bg-gray-100 text-gray-600",
 };
@@ -113,7 +113,7 @@ export default function NotificationDropdown() {
                   key={n.id}
                   className={cn(
                     "flex items-start gap-3 px-4 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800",
-                    !n.read && "bg-blue-50/60 dark:bg-blue-950/30"
+                    !n.read && "bg-[#2d1f00]/30"
                   )}
                 >
                   <span
@@ -129,7 +129,7 @@ export default function NotificationDropdown() {
                       <Link
                         href={n.href}
                         onClick={() => { markRead(n.id); setOpen(false); }}
-                        className="block text-sm font-medium text-gray-800 dark:text-gray-100 hover:text-blue-600 truncate"
+                        className="block text-sm font-medium truncate hover:underline" style={{ color: "#eef2ff" }}
                       >
                         {n.title}
                       </Link>
@@ -147,7 +147,7 @@ export default function NotificationDropdown() {
                     <button
                       onClick={() => markRead(n.id)}
                       title="Mark as read"
-                      className="mt-0.5 shrink-0 text-blue-400 hover:text-blue-600 transition-colors"
+                      className="mt-0.5 shrink-0 transition-colors" style={{ color: "#f59e0b" }}
                     >
                       <Check size={14} />
                     </button>
@@ -162,7 +162,7 @@ export default function NotificationDropdown() {
             <Link
               href="/notifications/preferences"
               onClick={() => setOpen(false)}
-              className="text-xs text-gray-400 hover:text-blue-600 transition-colors"
+              className="text-xs transition-colors hover:underline" style={{ color: "#f59e0b" }}
             >
               Notification preferences
             </Link>

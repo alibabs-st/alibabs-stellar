@@ -52,7 +52,7 @@ export default function ProfilePreview({
 
       {visible && (
         <div className="p-4">
-          <div className="rounded-xl border bg-gradient-to-b from-blue-50/50 to-white p-4">
+          <div className="rounded-xl border p-4" style={{ background: "rgba(245,158,11,0.05)", borderColor: "rgba(245,158,11,0.15)" }}>
             {/* Header */}
             <div className="flex items-start gap-3">
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gray-100">
@@ -74,7 +74,8 @@ export default function ProfilePreview({
                   {name || "Worker Name"}
                 </h4>
                 {categoryName && (
-                  <span className="inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                  <span className="inline-block rounded-full px-2 py-0.5 text-[11px] font-medium"
+                    style={{ background: "rgba(245,158,11,0.12)", color: "#fbbf24" }}>
                     {categoryName}
                   </span>
                 )}

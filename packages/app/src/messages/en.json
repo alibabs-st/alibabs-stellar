@@ -33,9 +33,9 @@
     "password": "Password",
     "firstName": "First Name",
     "lastName": "Last Name",
-    "loginTitle": "Login to Aibabs",
-    "registerTitle": "Create Account",
-    "forgotPassword": "Forgot Password?",
+    "loginTitle": "Sign in to Alibabs",
+    "registerTitle": "Create an account",
+    "forgotPassword": "Forgot password?",
     "noAccount": "Don't have an account?",
     "haveAccount": "Already have an account?",
     "signInWithGoogle": "Sign in with Google"

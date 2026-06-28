@@ -1,57 +1,27 @@
 import { hash } from "argon2";
 import { db } from "../db.js";
 
-const categories = [
-  {
-    name: "Plumber",
-    description: "Pipe fitting, repairs, and water system installations",
-    icon: "🔧",
-  },
-  {
-    name: "Electrician",
-    description: "Wiring, electrical installations, and repairs",
-    icon: "⚡",
-  },
-  {
-    name: "Carpenter",
-    description: "Woodwork, furniture making, and framing",
-    icon: "🪚",
-  },
-  {
-    name: "Welder",
-    description: "Metal fabrication, welding, and structural work",
-    icon: "🔩",
-  },
-  {
-    name: "Mason",
-    description: "Brickwork, concrete, and stonework",
-    icon: "🧱",
-  },
-  {
-    name: "Painter",
-    description: "Interior and exterior painting and finishing",
-    icon: "🎨",
-  },
-  {
-    name: "Roofer",
-    description: "Roof installation, repair, and waterproofing",
-    icon: "🏠",
-  },
-  {
-    name: "HVAC Technician",
-    description: "Heating, ventilation, and air conditioning systems",
-    icon: "❄️",
-  },
-  {
-    name: "Landscaper",
-    description: "Garden design, lawn care, and outdoor maintenance",
-    icon: "🌿",
-  },
-  {
-    name: "General Contractor",
-    description: "Full-service construction and project management",
-    icon: "🏗️",
-  },
+const tradesCategories = [
+  { name: "Plumber", description: "Pipe fitting, repairs, and water system installations", icon: "🔧", workMode: "in_person" as const },
+  { name: "Electrician", description: "Wiring, electrical installations, and repairs", icon: "⚡", workMode: "in_person" as const },
+  { name: "Carpenter", description: "Woodwork, furniture making, and framing", icon: "🪚", workMode: "in_person" as const },
+  { name: "Welder", description: "Metal fabrication, welding, and structural work", icon: "🔩", workMode: "in_person" as const },
+  { name: "Mason", description: "Brickwork, concrete, and stonework", icon: "🧱", workMode: "in_person" as const },
+  { name: "Painter", description: "Interior and exterior painting and finishing", icon: "🎨", workMode: "in_person" as const },
+  { name: "Roofer", description: "Roof installation, repair, and waterproofing", icon: "🏠", workMode: "in_person" as const },
+  { name: "HVAC Technician", description: "Heating, ventilation, and air conditioning systems", icon: "❄️", workMode: "in_person" as const },
+  { name: "Landscaper", description: "Garden design, lawn care, and outdoor maintenance", icon: "🌿", workMode: "in_person" as const },
+  { name: "General Contractor", description: "Full-service construction and project management", icon: "🏗️", workMode: "in_person" as const },
+];
+
+const remoteCategories = [
+  { name: "Software Development", description: "Web, mobile, backend, and DevOps engineering", icon: "💻", workMode: "remote" as const },
+  { name: "Design & Creative", description: "UI/UX, graphic design, branding, and illustration", icon: "🎨", workMode: "remote" as const },
+  { name: "Writing & Content", description: "Copywriting, technical writing, blogging, and editing", icon: "✍️", workMode: "remote" as const },
+  { name: "Digital Marketing", description: "SEO, social media, PPC advertising, and growth", icon: "📈", workMode: "remote" as const },
+  { name: "Data & Analytics", description: "Data science, ML, business intelligence, and reporting", icon: "📊", workMode: "remote" as const },
+  { name: "Video & Animation", description: "Video editing, motion graphics, and production", icon: "🎬", workMode: "remote" as const },
+  { name: "Translation & Localization", description: "Document translation and software localization", icon: "🌐", workMode: "remote" as const },
 ];
 
 // DEV ONLY — override via env vars in production
@@ -68,7 +38,7 @@ async function seed() {
   ]);
 
   await db.$transaction([
-    db.category.createMany({ data: categories, skipDuplicates: true }),
+    db.category.createMany({ data: [...tradesCategories, ...remoteCategories], skipDuplicates: true }),
     db.user.upsert({
       where: { email: ADMIN_EMAIL },
       update: {},
@@ -95,7 +65,7 @@ async function seed() {
     }),
   ]);
 
-  console.log("✅ Seeded categories, admin, and curator.");
+  console.log("✅ Seeded categories (trades + remote), admin, and curator.");
   console.log(`   Admin:   ${ADMIN_EMAIL}`);
   console.log(`   Curator: ${CURATOR_EMAIL}`);
 }

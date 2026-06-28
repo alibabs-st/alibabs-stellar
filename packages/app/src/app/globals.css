@@ -4,22 +4,32 @@
 
 @layer base {
   :root {
-    --background: 222 47% 7%;
+    --background: 30 50% 4%;
     --foreground: 210 40% 98%;
   }
   .dark {
-    --background: 222 47% 7%;
+    --background: 30 50% 4%;
     --foreground: 210 40% 98%;
   }
   html {
     scroll-behavior: smooth;
   }
   body {
-    background-color: #060f1e;
+    background-color: #05080f;
     color: hsl(var(--foreground));
     transition: background-color 0.2s ease, color 0.2s ease;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Consistent section spacing */
+  .section-sm  { padding-top: 4rem;  padding-bottom: 4rem; }
+  .section-md  { padding-top: 6rem;  padding-bottom: 6rem; }
+  .section-lg  { padding-top: 8rem;  padding-bottom: 8rem; }
+  .section-hero{ padding-top: 8rem;  padding-bottom: 8rem; }
+
+  /* Scroll-to-top on route change — handled in layout */
 }
 
 @layer utilities {
@@ -63,7 +73,7 @@
   }
   .card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 0 28px 0 rgba(59, 130, 246, 0.18);
+    box-shadow: 0 0 28px 0 rgba(245, 158, 11, 0.18);
   }
 
   /* Animated gradient background — replaced by canvas */

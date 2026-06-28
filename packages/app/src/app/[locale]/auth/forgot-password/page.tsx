@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm">
         <Link
           href="/auth/login"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-blue-600 transition-colors"
+          className="mb-5 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gold transition-colors"
         >
           <ArrowLeft size={15} />
           Back to sign in
@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
                   placeholder="you@example.com"
                   {...register("email")}
                   className={cn(
-                    "rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500",
+                    "rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold",
                     errors.email && "border-red-400"
                   )}
                 />
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                className="flex items-center justify-center gap-2 rounded-lg bg-gold py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
               >
                 {isSubmitting && <Loader2 size={15} className="animate-spin" />}
                 Send reset link

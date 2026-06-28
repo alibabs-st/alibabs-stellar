@@ -5,8 +5,7 @@ import type { Worker } from "@/types";
 import Link from "next/link";
 import { MapPin, X, BadgeCheck } from "lucide-react";
 
-// Leaflet is loaded client-side only
-let L: typeof import("leaflet") | null = null;
+// Leaflet is loaded client-side only — L is scoped inside the effect
 
 interface Props {
   workers: Worker[];
@@ -18,7 +17,7 @@ interface PopupWorker {
   y: number;
 }
 
-export default function WorkerMap({ workers }: Props) {
+function WorkerMap({ workers }: Props) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<import("leaflet").Map | null>(null);
   const [popup, setPopup] = useState<PopupWorker | null>(null);
@@ -26,14 +25,21 @@ export default function WorkerMap({ workers }: Props) {
 
   useEffect(() => {
     if (typeof window === "undefined" || !mapRef.current) return;
-    if (mapInstanceRef.current) return; // already initialised
+    // Guard against React strict-mode double-invoke / HMR re-runs
+    if (mapInstanceRef.current) return;
+    if (mapRef.current.dataset.leafletInit === "1") return;
 
-    // Dynamically import leaflet + markercluster
+    mapRef.current.dataset.leafletInit = "1";
+
+    let cancelled = false;
+
     Promise.all([
       import("leaflet"),
       import("leaflet.markercluster"),
     ]).then(([leaflet]) => {
-      L = leaflet.default;
+      if (cancelled || !mapRef.current) return;
+
+      const L = leaflet.default;
 
       // Fix default icon paths broken by webpack
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -63,7 +69,7 @@ export default function WorkerMap({ workers }: Props) {
       ) as (Worker & { latitude: number; longitude: number })[];
 
       workersWithCoords.forEach((worker) => {
-        const marker = L!.marker([worker.latitude, worker.longitude]);
+        const marker = L.marker([worker.latitude, worker.longitude]);
         marker.on("click", (e: import("leaflet").LeafletMouseEvent) => {
           const point = map.latLngToContainerPoint(e.latlng);
           setPopup({ worker, x: point.x, y: point.y });
@@ -80,14 +86,20 @@ export default function WorkerMap({ workers }: Props) {
     });
 
     return () => {
-      mapInstanceRef.current?.remove();
-      mapInstanceRef.current = null;
+      cancelled = true;
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+      if (mapRef.current) {
+        delete mapRef.current.dataset.leafletInit;
+      }
     };
   }, []);
 
   // Update markers when workers change
   useEffect(() => {
-    if (!ready || !mapInstanceRef.current || !L) return;
+    if (!ready || !mapInstanceRef.current) return;
     // markers are set on initial load; for live updates a full re-init would be needed
   }, [workers, ready]);
 
@@ -128,10 +140,11 @@ export default function WorkerMap({ workers }: Props) {
               <img
                 src={popup.worker.avatar}
                 alt={popup.worker.name}
-                className="h-9 w-9 rounded-full object-cover ring-2 ring-blue-100"
+                className="h-9 w-9 rounded-full object-cover ring-2 ring-[#f59e0b]/20"
               />
             ) : (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold text-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold text-sm text-[#05080f]"
+                style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
                 {popup.worker.name.slice(0, 2).toUpperCase()}
               </div>
             )}
@@ -139,10 +152,10 @@ export default function WorkerMap({ workers }: Props) {
               <div className="flex items-center gap-1 text-sm font-semibold text-gray-800 truncate">
                 {popup.worker.name}
                 {popup.worker.isVerified && (
-                  <BadgeCheck size={13} className="text-blue-500 shrink-0" />
+                  <BadgeCheck size={13} style={{ color: "#f59e0b" }} className="shrink-0" />
                 )}
               </div>
-              <span className="text-xs text-blue-600">{popup.worker.category.name}</span>
+              <span className="text-xs" style={{ color: "#f59e0b" }}>{popup.worker.category.name}</span>
             </div>
           </div>
           {popup.worker.location && (
@@ -153,7 +166,8 @@ export default function WorkerMap({ workers }: Props) {
           )}
           <Link
             href={`/workers/${popup.worker.id}`}
-            className="block w-full rounded-md bg-blue-600 py-1.5 text-center text-xs font-medium text-white hover:bg-blue-700 transition-colors"
+            className="block w-full rounded-md py-1.5 text-center text-xs font-medium text-[#05080f] hover:brightness-110 transition-colors"
+            style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
           >
             View Profile
           </Link>
@@ -161,8 +175,8 @@ export default function WorkerMap({ workers }: Props) {
       )}
 
       {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
-          <div className="h-8 w-8 rounded-full border-2 border-blue-200 border-t-blue-600 animate-spin" />
+        <div className="absolute inset-0 flex items-center justify-center bg-[#05080f]">
+          <div className="h-8 w-8 rounded-full border-2 border-[#2d1f00] border-t-[#f59e0b] animate-spin" />
         </div>
       )}
     </div>

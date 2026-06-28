@@ -48,13 +48,13 @@ export default function PerformanceAnalytics({
         label: "Reviews",
         value: reviewCount,
         icon: MessageSquare,
-        color: "text-blue-500 bg-blue-50",
+        color: "text-[#f59e0b] bg-[#2d1f00]",
       },
       {
         label: "Profile Views",
         value: profileViews,
         icon: Eye,
-        color: "text-purple-500 bg-purple-50",
+        color: "text-crimson bg-crimson-muted",
       },
       {
         label: "Contact Requests",

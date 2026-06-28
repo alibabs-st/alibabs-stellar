@@ -40,7 +40,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           inline-flex items-center justify-center
           min-h-[44px] min-w-[44px] rounded-md
           transition-colors duration-150
-          focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-blue-600 focus-visible:outline-offset-2
+          focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-2
           disabled:pointer-events-none disabled:opacity-50
           ${className}
         `}

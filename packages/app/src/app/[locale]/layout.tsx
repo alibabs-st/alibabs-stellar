@@ -17,18 +17,27 @@ import ToasterClient from "@/components/ToasterClient";
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: ReactNode
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
-  const messages = await getMessages()
+  const { locale } = await params
+  const messages = await getMessages({ locale })
 
   return (
     <html lang={locale} suppressHydrationWarning>
+      <head>
+        {/* Blocking script: sets dark class before first paint to prevent flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('bc_theme');if(!t||t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="bc_theme">
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="bc_theme">
             <AuthProvider>
               <WalletProvider>
                 <OnboardingProvider>
@@ -37,7 +46,10 @@ export default async function LocaleLayout({
                       <OfflineBanner />
                       <ServiceWorkerRegister />
                       <WebVitalsReporter />
-                      {children}
+                      {/* pb-16 on mobile gives space above BottomNav */}
+                      <div className="pb-16 md:pb-0">
+                        {children}
+                      </div>
                       <CompareDrawer />
                       <OnboardingTour />
                       <PushNotificationPrompt />

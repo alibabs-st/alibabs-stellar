@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Search, Wallet, User } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { cn } from "@/lib/utils";
 
 const BOTTOM_NAV_ITEMS = [
   { href: "/", label: "Discover", icon: Compass },
@@ -17,12 +16,10 @@ export default function BottomNav() {
   const pathname = usePathname();
   const { user } = useAuth();
 
-  // Only show bottom nav on mobile
-  if (!user) return null;
-
   return (
-    <nav 
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t bg-white/95 dark:bg-gray-900/95 dark:border-gray-800 backdrop-blur safe-area-pb"
+    <nav
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md safe-area-pb"
+      style={{ background: "rgba(5,8,15,0.95)", borderTop: "1px solid #1e2a42" }}
       role="navigation"
       aria-label="Mobile navigation"
     >
@@ -33,18 +30,16 @@ export default function BottomNav() {
             <Link
               key={href}
               href={href}
-              className={cn(
-                "flex flex-1 flex-col items-center justify-center gap-1 py-2 min-h-[56px] text-xs font-medium transition-all duration-200",
-                isActive
-                  ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30"
-                  : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-              )}
+              className="flex flex-1 flex-col items-center justify-center gap-1 py-2 min-h-[56px] text-xs font-medium transition-all duration-200"
+              style={{
+                color: isActive ? "#fbbf24" : "#5a6e8a",
+                background: isActive ? "rgba(245,158,11,0.06)" : "transparent",
+              }}
               aria-current={isActive ? "page" : undefined}
             >
-              <Icon 
-                size={24} 
+              <Icon
+                size={22}
                 strokeWidth={isActive ? 2.5 : 1.75}
-                fill={isActive ? "currentColor" : "none"}
               />
               <span className="text-[10px]">{label}</span>
             </Link>

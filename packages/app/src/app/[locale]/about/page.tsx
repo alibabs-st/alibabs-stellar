@@ -4,28 +4,29 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Learn how Aibabs connects skilled workers with communities using the Stellar blockchain.",
+  title: "About | Alibabs",
+  description:
+    "Alibabs is a decentralised global marketplace connecting skilled workers and freelancers with clients — verified on-chain, paid on Stellar.",
 };
 
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Browse & Discover",
+    title: "Find the Right Worker",
     description:
-      "Search by skill or category to find verified tradespeople in your area. Every listing is community-curated.",
+      "Search by skill, category, location, or timezone. Browse verified tradespeople for local jobs or global freelancers for remote work — all in one place.",
   },
   {
     step: "02",
-    title: "Connect On-Chain",
+    title: "Hire with Confidence",
     description:
-      "Worker profiles are anchored on the Stellar blockchain via Soroban smart contracts — transparent and tamper-proof.",
+      "Every worker profile is community-curated or self-verified. Ratings, reviews, portfolios, and on-chain history give you the full picture before you commit.",
   },
   {
     step: "03",
-    title: "Pay Securely",
+    title: "Pay Directly On-Chain",
     description:
-      "Send tips and payments directly to workers using Stellar tokens. No middlemen, no hidden fees.",
+      "Payments are held in Stellar Soroban smart contract escrow and released milestone by milestone. No intermediary takes a cut — funds go straight to the worker.",
   },
 ];
 
@@ -33,17 +34,44 @@ const TECH = [
   {
     name: "Stellar",
     description:
-      "A fast, low-cost blockchain network designed for real-world financial applications. Aibabs uses Stellar for on-chain payments and worker registration.",
+      "A fast, low-cost public blockchain built for real-world payments. Alibabs uses Stellar to power escrow, tipping, and direct worker payouts with settlement in seconds.",
   },
   {
-    name: "Soroban",
+    name: "Soroban Smart Contracts",
     description:
-      "Stellar's smart contract platform. Our Registry contract stores worker listings immutably on-chain; the Market contract handles trustless token transfers.",
+      "Stellar's smart contract layer holds client funds in trustless escrow. Funds release automatically on milestone approval — no manual intervention, no platform risk.",
   },
   {
-    name: "Freighter Wallet",
+    name: "Community Curation",
     description:
-      "A browser extension wallet for the Stellar network. Connect your Freighter wallet to tip workers and interact with Aibabs contracts.",
+      "Trusted curators verify and manage tradesperson listings. Freelancers self-register and build reputation through completed contracts and client reviews.",
+  },
+];
+
+const VALUES = [
+  {
+    icon: "🔓",
+    title: "No Gatekeepers",
+    description:
+      "No agency fees, no approval queues, no locked payment rails. Workers list their services and get paid directly.",
+  },
+  {
+    icon: "🌍",
+    title: "Borderless Work",
+    description:
+      "Hire a plumber down the street or a developer across the world. Alibabs handles both local trades and remote freelance on one platform.",
+  },
+  {
+    icon: "🛡️",
+    title: "Built-In Trust",
+    description:
+      "On-chain worker registration, milestone escrow, and community reviews create accountability without a central authority.",
+  },
+  {
+    icon: "⚡",
+    title: "Instant Settlement",
+    description:
+      "Stellar processes payments in 3-5 seconds with near-zero fees. Workers get paid when work is done — not days later.",
   },
 ];
 
@@ -51,101 +79,217 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white dark:bg-gray-950">
+      <main className="min-h-screen" style={{ background: "#05080f" }}>
+
         {/* Hero */}
-        <section className="bg-blue-600 px-4 py-20 text-center text-white">
-          <h1 className="text-4xl font-bold sm:text-5xl">About Aibabs</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-blue-100">
-            A decentralised protocol connecting skilled workers with the communities that need them —
-            powered by the Stellar blockchain.
-          </p>
+        <section
+          className="relative px-4 py-24 text-center overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #1a0f00 0%, #2d1a00 50%, #0a0600 100%)" }}
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(245,158,11,0.14) 0%, transparent 70%)" }}
+          />
+          <div className="relative max-w-3xl mx-auto">
+            <span
+              className="inline-block mb-4 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest"
+              style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(251,191,36,0.25)", color: "#fbbf24" }}
+            >
+              Decentralised · Borderless · Community-Powered
+            </span>
+            <h1 className="text-4xl font-black sm:text-5xl text-white leading-tight">
+              Work Without{" "}
+              <span style={{ color: "#f59e0b" }}>Borders</span>
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "rgba(251,191,36,0.6)" }}>
+              Alibabs is a trustless marketplace connecting skilled workers and freelancers with
+              clients around the world — verified by the community, paid on Stellar.
+            </p>
+          </div>
         </section>
 
         {/* Mission */}
-        <section className="mx-auto max-w-3xl px-4 py-16 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">Our Mission</h2>
-          <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            Millions of skilled tradespeople — plumbers, electricians, carpenters, welders — lack a
-            platform to get noticed. Meanwhile, people struggle to find reliable, vetted workers they
-            can trust. Aibabs bridges that gap with a trustless, community-driven directory where
-            listings are verifiable on-chain and payments flow directly between users and workers.
+        <section className="mx-auto max-w-3xl px-4 py-20 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#f59e0b" }}>
+            Our Mission
+          </p>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+            Connecting Talent to Opportunity, Everywhere
+          </h2>
+          <p className="mt-6 text-base leading-relaxed" style={{ color: "#a0b0cc" }}>
+            Hundreds of millions of skilled workers — electricians, carpenters, welders, developers,
+            designers, writers — lack a reliable way to reach clients beyond their immediate network.
+            Meanwhile, clients struggle to find vetted, trustworthy professionals without relying
+            on expensive intermediaries that take 20–30% of every payment.
+          </p>
+          <p className="mt-4 text-base leading-relaxed" style={{ color: "#a0b0cc" }}>
+            Alibabs removes the middleman entirely. Worker listings are anchored on-chain via
+            Stellar Soroban smart contracts. Payments are held in trustless escrow and released
+            directly to workers when milestones are approved. No platform skimming payments.
+            No opaque review processes. Just transparent, community-verified work.
           </p>
         </section>
 
-        {/* How It Works */}
-        <section className="bg-gray-50 dark:bg-gray-900 px-4 py-16">
+        {/* Values */}
+        <section className="px-4 py-16" style={{ background: "#0c1220" }}>
           <div className="mx-auto max-w-5xl">
-            <h2 className="text-center text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
-              How It Works
+            <p className="text-center text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#f59e0b" }}>
+              What We Stand For
+            </p>
+            <h2 className="text-center text-2xl font-bold text-white sm:text-3xl mb-12">
+              Built on Four Principles
             </h2>
-            <div className="mt-12 grid gap-8 sm:grid-cols-3">
-              {HOW_IT_WORKS.map(({ step, title, description }) => (
-                <div key={step} className="rounded-2xl border bg-white p-6 shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                  <span className="text-4xl font-black text-blue-100 dark:text-blue-900">{step}</span>
-                  <h3 className="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
-                  <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{description}</p>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {VALUES.map(({ icon, title, description }) => (
+                <div
+                  key={title}
+                  className="rounded-2xl p-6 flex flex-col gap-3"
+                  style={{ border: "1px solid #1e2a42", background: "#0f1628" }}
+                >
+                  <span className="text-3xl">{icon}</span>
+                  <h3 className="font-semibold text-white">{title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "#a0b0cc" }}>{description}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* How It Works */}
+        <section className="px-4 py-20">
+          <div className="mx-auto max-w-5xl">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#f59e0b" }}>
+              How It Works
+            </p>
+            <h2 className="text-center text-2xl font-bold text-white sm:text-3xl mb-14">
+              From Search to Settlement
+            </h2>
+            <div className="grid gap-8 sm:grid-cols-3">
+              {HOW_IT_WORKS.map(({ step, title, description }) => (
+                <div
+                  key={step}
+                  className="rounded-2xl p-8"
+                  style={{ border: "1px solid #1e2a42", background: "#0c1220" }}
+                >
+                  <span className="text-5xl font-black" style={{ color: "rgba(245,158,11,0.15)" }}>{step}</span>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#a0b0cc" }}>{description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Two Sides */}
+        <section className="px-4 py-16" style={{ background: "#0c1220" }}>
+          <div className="mx-auto max-w-4xl">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#f59e0b" }}>
+              One Platform, Two Markets
+            </p>
+            <h2 className="text-center text-2xl font-bold text-white sm:text-3xl mb-10">
+              Local Trades + Global Freelance
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div
+                className="rounded-2xl p-8"
+                style={{ border: "1px solid rgba(245,158,11,0.2)", background: "rgba(245,158,11,0.04)" }}
+              >
+                <div className="text-3xl mb-4">🔨</div>
+                <h3 className="text-lg font-bold text-white mb-3">Skilled Trades</h3>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: "#a0b0cc" }}>
+                  Plumbers, electricians, carpenters, welders, masons, painters and more.
+                  Worker listings are created and verified by trusted community curators —
+                  ensuring every profile is legitimate before it goes live.
+                </p>
+                <ul className="flex flex-col gap-2 text-sm" style={{ color: "rgba(251,191,36,0.7)" }}>
+                  {["Community-curated listings", "Local search by area", "In-person service categories", "Direct tip payments in XLM"].map(f => (
+                    <li key={f} className="flex items-center gap-2">
+                      <span style={{ color: "#f59e0b" }}>✓</span> {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div
+                className="rounded-2xl p-8"
+                style={{ border: "1px solid rgba(220,38,38,0.2)", background: "rgba(220,38,38,0.04)" }}
+              >
+                <div className="text-3xl mb-4">💻</div>
+                <h3 className="text-lg font-bold text-white mb-3">Global Freelance</h3>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: "#a0b0cc" }}>
+                  Developers, designers, writers, marketers, data analysts and more.
+                  Freelancers self-register, publish service packages, and work with
+                  clients anywhere in the world — all paid through Stellar escrow.
+                </p>
+                <ul className="flex flex-col gap-2 text-sm" style={{ color: "rgba(251,191,36,0.7)" }}>
+                  {["Self-registration for freelancers", "Milestone-based contracts", "Remote-first, global categories", "Escrow-protected payments"].map(f => (
+                    <li key={f} className="flex items-center gap-2">
+                      <span style={{ color: "#f59e0b" }}>✓</span> {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Technology */}
-        <section className="mx-auto max-w-5xl px-4 py-16">
-          <h2 className="text-center text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+        <section className="mx-auto max-w-5xl px-4 py-20">
+          <p className="text-center text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#f59e0b" }}>
             The Technology
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-gray-500 dark:text-gray-400">
-            Aibabs is built on open, decentralised infrastructure — no single point of failure,
-            no gatekeepers.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <h2 className="text-center text-2xl font-bold text-white sm:text-3xl mb-4">
+            Open Infrastructure, Zero Gatekeepers
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed mb-12" style={{ color: "#a0b0cc" }}>
+            Alibabs is built on public, decentralised infrastructure — no single point of failure,
+            no platform that can freeze your funds or de-platform your business.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-3">
             {TECH.map(({ name, description }) => (
-              <div key={name} className="rounded-2xl border p-6 dark:border-gray-700">
-                <h3 className="font-semibold text-blue-600">{name}</h3>
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{description}</p>
+              <div
+                key={name}
+                className="rounded-2xl p-6"
+                style={{ border: "1px solid #1e2a42", background: "#0c1220" }}
+              >
+                <h3 className="font-semibold mb-2" style={{ color: "#f59e0b" }}>{name}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#a0b0cc" }}>{description}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Community */}
-        <section className="bg-gray-50 dark:bg-gray-900 px-4 py-16">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
-              Community-Driven
+        {/* CTA */}
+        <section className="px-4 py-24 text-center" style={{ background: "linear-gradient(135deg, #1a0f00 0%, #2d1a00 60%, #0a0600 100%)" }}>
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 50% 50% at 50% 100%, rgba(245,158,11,0.10) 0%, transparent 70%)" }}
+          />
+          <div className="relative max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-white sm:text-4xl">
+              Ready to Work Without Borders?
             </h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-              Aibabs is governed by its community. Curators — trusted members who create and
-              manage worker listings — are the backbone of the platform. Anyone can apply to become a
-              curator and help grow the network of verified tradespeople in their area.
+            <p className="mt-4 text-base" style={{ color: "rgba(251,191,36,0.6)" }}>
+              Join as a client to hire verified talent, or register as a worker to start earning directly.
             </p>
+            <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <Link
+                href="/auth/register"
+                className="rounded-xl px-8 py-3.5 text-sm font-semibold text-[#05080f] transition-all hover:brightness-110 shadow-lg"
+                style={{ background: "linear-gradient(135deg, #fbbf24, #f59e0b)", boxShadow: "0 0 24px rgba(245,158,11,0.35)" }}
+              >
+                Get Started Free
+              </Link>
+              <Link
+                href="/workers"
+                className="rounded-xl px-8 py-3.5 text-sm font-medium transition-colors hover:bg-white/5"
+                style={{ border: "1px solid rgba(251,191,36,0.3)", color: "#fbbf24" }}
+              >
+                Browse Workers
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="px-4 py-20 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
-            Ready to contribute?
-          </h2>
-          <p className="mt-3 text-gray-500 dark:text-gray-400">
-            Join as a curator and help skilled workers in your community get discovered.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href="/auth/register"
-              className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-            >
-              Join as a Curator
-            </Link>
-            <Link
-              href="/workers"
-              className="rounded-lg border px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-            >
-              Browse Workers
-            </Link>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

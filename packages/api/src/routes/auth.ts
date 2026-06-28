@@ -9,6 +9,7 @@ import {
   verifyAccount,
   resendVerification,
   googleAuthCallback,
+  githubAuthCallback,
   unsubscribeReminders,
   refresh,
   sendOtp,
@@ -40,15 +41,19 @@ import { idempotency } from '../middleware/idempotency.js'
 const router = Router()
 
 // ── Google OAuth ──────────────────────────────────────────────────────────────
-// Initiates the OAuth flow; redirects the user to Google's consent screen.
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }))
-
-// Google redirects back here after the user grants (or denies) access.
-// On success the handler issues a JWT and redirects to the frontend callback URL.
 router.get(
   '/google/callback',
-  passport.authenticate('google', { failureRedirect: '/login?error=unauthorized', session: false }),
+  passport.authenticate('google', { failureRedirect: `${process.env.APP_URL}/en/auth/login?error=oauth-failed`, session: false }),
   googleAuthCallback,
+)
+
+// ── GitHub OAuth ──────────────────────────────────────────────────────────────
+router.get('/github', passport.authenticate('github', { scope: ['user:email'] }))
+router.get(
+  '/github/callback',
+  passport.authenticate('github', { failureRedirect: `${process.env.APP_URL}/en/auth/login?error=oauth-failed`, session: false }),
+  githubAuthCallback,
 )
 
 // ── Email / password ──────────────────────────────────────────────────────────

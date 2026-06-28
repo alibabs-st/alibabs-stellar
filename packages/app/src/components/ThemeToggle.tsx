@@ -12,7 +12,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="rounded-md p-2 text-blue-200 hover:bg-blue-700/50 transition-colors"
+      className="rounded-md p-2 text-[#f59e0b] hover:bg-[#2d1f00] transition-colors"
       aria-label="Toggle theme"
       suppressHydrationWarning
     >

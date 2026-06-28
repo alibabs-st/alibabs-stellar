@@ -149,7 +149,7 @@ export default function EditWorkerPage({ params }: { params: { id: string } }) {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Link
         href="/dashboard"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-blue-600 transition-colors"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gold transition-colors"
       >
         <ArrowLeft size={15} />
         Back to dashboard
@@ -157,7 +157,7 @@ export default function EditWorkerPage({ params }: { params: { id: string } }) {
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 size={24} className="animate-spin text-blue-500" />
+          <Loader2 size={24} className="animate-spin text-gold" />
         </div>
       ) : worker ? (
         <div className="grid gap-6 lg:grid-cols-3">

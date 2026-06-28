@@ -44,7 +44,7 @@ function Section({ icon: Icon, title, children }: {
   return (
     <div className="rounded-xl border bg-white dark:bg-gray-900 dark:border-gray-800 p-6 shadow-sm">
       <div className="mb-5 flex items-center gap-2.5">
-        <Icon size={18} className="text-blue-600" />
+        <Icon size={18} className="text-gold" />
         <h2 className="font-semibold text-gray-900 dark:text-gray-100">{title}</h2>
       </div>
       {children}
@@ -67,7 +67,7 @@ function Field({ label, error, children }: {
 }
 
 const inputCls =
-  "w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100";
+  "w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100";
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 
@@ -159,7 +159,7 @@ export default function SettingsPage() {
   if (authLoading || !user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 size={24} className="animate-spin text-blue-600" />
+        <Loader2 size={24} className="animate-spin text-gold" />
       </div>
     );
   }
@@ -190,7 +190,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={profileSubmitting}
-                className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                className="flex items-center gap-2 rounded-lg bg-gold px-5 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
               >
                 {profileSubmitting && <Loader2 size={14} className="animate-spin" />}
                 Save changes
@@ -215,7 +215,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={pwdSubmitting}
-                className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                className="flex items-center gap-2 rounded-lg bg-gold px-5 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
               >
                 {pwdSubmitting && <Loader2 size={14} className="animate-spin" />}
                 Update password
@@ -237,7 +237,7 @@ export default function SettingsPage() {
                 role="switch"
                 aria-checked={emailNotifs}
                 onClick={() => setEmailNotifs((v) => !v)}
-                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${emailNotifs ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-700"}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 ${emailNotifs ? "bg-gold" : "bg-gray-200 dark:bg-gray-700"}`}
               >
                 <span
                   className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition-transform ${emailNotifs ? "translate-x-5" : "translate-x-0"}`}
@@ -255,7 +255,7 @@ export default function SettingsPage() {
                 role="switch"
                 aria-checked={pushNotifs}
                 onClick={() => setPushNotifs((v) => !v)}
-                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${pushNotifs ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-700"}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 ${pushNotifs ? "bg-gold" : "bg-gray-200 dark:bg-gray-700"}`}
               >
                 <span
                   className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition-transform ${pushNotifs ? "translate-x-5" : "translate-x-0"}`}

@@ -31,14 +31,14 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="py-16 px-4 bg-gray-50 dark:bg-gray-900">
+    <section className="py-16 px-4" style={{ background: "#05080f" }}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold text-white mb-4">
             Trusted by Workers & Customers
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            See what people are saying about Aibabs
+          <p className="text-lg" style={{ color: "#a0b0cc" }}>
+            See what people are saying about Alibabs
           </p>
         </div>
 
@@ -46,15 +46,16 @@ export default function Testimonials() {
           {TESTIMONIALS.map((testimonial) => (
             <div
               key={testimonial.id}
-              className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="rounded-xl p-6 hover:shadow-gold-sm transition-shadow"
+              style={{ background: "#0c1220", border: "1px solid #1e2a42" }}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="text-3xl">{testimonial.avatar}</div>
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">
+                  <p className="font-semibold text-white">
                     {testimonial.name}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm" style={{ color: "#a0b0cc" }}>
                     {testimonial.role}
                   </p>
                 </div>
@@ -70,8 +71,8 @@ export default function Testimonials() {
                 ))}
               </div>
 
-              <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
-                "{testimonial.content}"
+              <p className="text-sm leading-relaxed" style={{ color: "rgba(251,191,36,0.65)" }}>
+                &ldquo;{testimonial.content}&rdquo;
               </p>
             </div>
           ))}

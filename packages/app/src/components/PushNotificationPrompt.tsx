@@ -37,7 +37,7 @@ export default function PushNotificationPrompt() {
   return (
     <div className="fixed bottom-4 right-4 max-w-sm bg-white rounded-lg border shadow-lg p-4 z-40">
       <div className="flex items-start gap-3">
-        <Bell size={20} className="text-blue-600 shrink-0 mt-0.5" />
+        <Bell size={20} style={{ color: "#f59e0b" }} className="shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-gray-900">Stay Updated</p>
           <p className="text-sm text-gray-600 mt-1">

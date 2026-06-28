@@ -87,13 +87,13 @@ export default function VerifyPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-16">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border border-blue-900/50 bg-[#0d1f3c]/80 backdrop-blur p-8 shadow-2xl">
+        <div className="rounded-2xl border border-gold/20 bg-[#0f0a00]/90 backdrop-blur p-8 shadow-2xl">
           <div className="mb-8 text-center">
             <Link href="/" className="text-2xl font-bold text-white tracking-tight">
-              Ali<span className="text-blue-400">babs</span>
+              Ali<span className="text-gold/60">babs</span>
             </Link>
-            <p className="mt-2 text-sm text-blue-200/60">
-              We sent a 6-digit code to <span className="text-blue-300">{email}</span>
+            <p className="mt-2 text-sm text-gold/40/60">
+              We sent a 6-digit code to <span className="text-gold/50">{email}</span>
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function VerifyPage() {
                   value={d}
                   onChange={e => handleDigit(i, e.target.value)}
                   onKeyDown={e => handleKey(i, e)}
-                  className="h-14 w-12 rounded-xl border border-blue-800/60 bg-blue-950/50 text-center text-2xl font-bold text-white outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition"
+                  className="h-14 w-12 rounded-xl border border-gold/30 bg-surface-raised text-center text-2xl font-bold text-white outline-none focus:border-gold focus:ring-2 focus:ring-gold transition"
                 />
               ))}
             </div>
@@ -128,18 +128,18 @@ export default function VerifyPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-blue-500 py-2.5 text-sm font-semibold text-white hover:bg-blue-400 disabled:opacity-60 transition-colors shadow-lg shadow-blue-500/20"
+              className="w-full rounded-lg bg-gold py-2.5 text-sm font-semibold text-surface-base hover:bg-gold-400 disabled:opacity-60 transition-colors shadow-lg shadow-gold/20"
             >
               {loading ? "Verifying…" : "Verify"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-blue-200/50">
+          <p className="mt-6 text-center text-sm text-gold/40/50">
             Didn&apos;t get it?{" "}
             <button
               onClick={resend}
               disabled={resending}
-              className="text-blue-400 hover:text-blue-300 font-medium disabled:opacity-60"
+              className="text-gold/60 hover:text-gold/50 font-medium disabled:opacity-60"
             >
               {resending ? "Sending…" : "Resend code"}
             </button>

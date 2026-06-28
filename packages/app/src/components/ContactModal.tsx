@@ -49,7 +49,8 @@ export default function ContactModal({ workerId, workerName }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger asChild>
-        <button className="flex items-center gap-2 rounded-lg border border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+        <button className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors text-[#05080f] hover:brightness-110"
+          style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
           <MessageSquare size={15} />
           Contact
         </button>
@@ -95,7 +96,7 @@ export default function ContactModal({ workerId, workerName }: Props) {
                   value={message}
                   onChange={(e) => { setMessage(e.target.value); setError(null); }}
                   placeholder={`Hi ${workerName}, I'd like to discuss...`}
-                  className="w-full rounded-lg border px-3 py-2.5 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full rounded-lg border border-[#1e2a42] bg-[#0f1628] px-3 py-2.5 text-sm text-[#eef2ff] placeholder-[#5a6e8a] focus:outline-none focus:ring-2 focus:ring-[#f59e0b] resize-none"
                 />
                 <div className="mt-1 flex justify-between">
                   {error ? (
@@ -116,7 +117,8 @@ export default function ContactModal({ workerId, workerName }: Props) {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium text-[#05080f] disabled:opacity-60 transition-all hover:brightness-110"
+                  style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
                 >
                   {status === "loading" && <Loader2 size={14} className="animate-spin" />}
                   Send Message

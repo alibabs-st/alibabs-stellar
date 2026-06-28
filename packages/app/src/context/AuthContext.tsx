@@ -2,8 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
-const TOKEN_KEY = "alibabs_token";
+const TOKEN_KEY = "bc_token";
 
 export interface AuthUser {
   id: string;
@@ -41,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem(TOKEN_KEY);
     if (!stored) { setIsLoading(false); return; }
 
-    fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${stored}` } })
+    fetch(`/api/auth/me`, { headers: { Authorization: `Bearer ${stored}` } })
       .then((res) => { if (!res.ok) throw new Error(); return res.json(); })
       .then((json) => { setUser(json.data); setToken(stored); })
       .catch(() => localStorage.removeItem(TOKEN_KEY))

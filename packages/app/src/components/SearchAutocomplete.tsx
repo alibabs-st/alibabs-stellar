@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import type { Worker, ApiResponse } from "@/types";
 import { cn } from "@/lib/utils";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+const BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 const DEBOUNCE_MS = 300;
 const MIN_CHARS = 2;
 
@@ -27,7 +27,7 @@ function highlight(text: string, query: string) {
 
 interface Props {
   defaultValue?: string;
-  /** Called when user picks a suggestion or submits — passes the search term */
+  /** Called when user picks a suggestion or submits â€” passes the search term */
   onSelect?: (value: string) => void;
   /** Input name for use inside a <form> */
   name?: string;
@@ -39,7 +39,7 @@ export default function SearchAutocomplete({
   defaultValue = "",
   onSelect,
   name = "search",
-  placeholder = "Worker name…",
+  placeholder = "Worker nameâ€¦",
   className,
 }: Props) {
   const router = useRouter();
@@ -154,7 +154,7 @@ export default function SearchAutocomplete({
           aria-expanded={open}
           aria-controls="search-suggestions"
           aria-activedescendant={activeIndex >= 0 ? `suggestion-${activeIndex}` : undefined}
-          className="w-full rounded-md border pl-8 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-md border pl-8 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
         />
         {loading && (
           <Loader2
@@ -186,8 +186,8 @@ export default function SearchAutocomplete({
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-colors text-sm",
                 i === activeIndex
-                  ? "bg-blue-50 text-blue-700"
-                  : "hover:bg-gray-50 text-gray-700"
+                  ? "bg-[#2d1f00] text-[#fbbf24]"
+                  : "hover:bg-[#0f1628] text-[#eef2ff]"
               )}
             >
               {/* Avatar / initials */}
@@ -199,7 +199,8 @@ export default function SearchAutocomplete({
                   className="h-7 w-7 rounded-full object-cover shrink-0 ring-1 ring-gray-100"
                 />
               ) : (
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 text-xs font-bold">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#05080f]"
+          style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
                   {worker.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -211,7 +212,7 @@ export default function SearchAutocomplete({
                 <p className="truncate text-xs text-gray-400">
                   {highlight(worker.category.name, query)}
                   {worker.location && (
-                    <span className="text-gray-300"> · {worker.location}</span>
+                    <span className="text-gray-300"> Â· {worker.location}</span>
                   )}
                 </p>
               </div>

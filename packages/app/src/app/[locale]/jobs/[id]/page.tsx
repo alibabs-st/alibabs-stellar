@@ -18,7 +18,7 @@ import type { Job, JobApplication, JobMessage } from "@/types";
 
 const STATUS_STYLE: Record<string, string> = {
   open:    "bg-green-50 text-green-600",
-  filled:  "bg-blue-50 text-blue-600",
+  filled:  "bg-gold-muted text-gold",
   closed:  "bg-gray-100 text-gray-500",
   expired: "bg-yellow-50 text-yellow-600",
 };
@@ -159,7 +159,7 @@ export default function JobDetailPage() {
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
         <AlertTriangle size={36} className="mx-auto mb-4 text-gray-300" />
         <p className="text-gray-500">Job not found.</p>
-        <Link href="/jobs" className="mt-4 inline-block text-sm text-blue-600 hover:underline">← Back to jobs</Link>
+        <Link href="/jobs" className="mt-4 inline-block text-sm text-gold hover:underline">← Back to jobs</Link>
       </div>
     );
   }
@@ -272,7 +272,7 @@ export default function JobDetailPage() {
                     onChange={(e) => setCoverLetter(e.target.value)}
                     placeholder="Tell the poster why you're the right fit…"
                     rows={4}
-                    className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold resize-none"
                   />
                   <div className="mt-3 flex gap-3">
                     <input
@@ -280,12 +280,12 @@ export default function JobDetailPage() {
                       value={proposedRate}
                       onChange={(e) => setProposedRate(e.target.value)}
                       placeholder="Proposed rate (optional)"
-                      className="w-48 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-48 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
                     />
                     <button
                       onClick={handleApply}
                       disabled={applying}
-                      className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                      className="flex items-center gap-2 rounded-lg bg-gold px-5 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
                     >
                       {applying && <Loader2 size={14} className="animate-spin" />}
                       Apply
@@ -297,7 +297,7 @@ export default function JobDetailPage() {
           )}
 
           {!user && job.status === "open" && (
-            <div className="rounded-xl border bg-blue-50 p-5 text-center text-sm text-blue-700">
+            <div className="rounded-xl border bg-gold-muted p-5 text-center text-sm text-gold/80">
               <Link href="/auth/login" className="font-medium underline">Sign in</Link> to apply for this job.
             </div>
           )}
@@ -356,10 +356,10 @@ export default function JobDetailPage() {
                   const mine = m.sender.id === user?.id;
                   return (
                     <div key={m.id} className={cn("flex gap-3", mine ? "flex-row-reverse" : "flex-row")}>
-                      <div className={cn("max-w-xs rounded-2xl px-4 py-2.5 text-sm", mine ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-800")}>
+                      <div className={cn("max-w-xs rounded-2xl px-4 py-2.5 text-sm", mine ? "bg-gold text-surface-base" : "bg-gray-100 text-gray-800")}>
                         {!mine && <p className="mb-1 text-xs font-medium text-gray-500">{m.sender.firstName}</p>}
                         <p>{m.body}</p>
-                        <p className={cn("mt-1 text-[10px]", mine ? "text-blue-200" : "text-gray-400")}>
+                        <p className={cn("mt-1 text-[10px]", mine ? "text-gold/60" : "text-gray-400")}>
                           {new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                         </p>
                       </div>
@@ -375,7 +375,7 @@ export default function JobDetailPage() {
                   <select
                     value={msgRecipient}
                     onChange={(e) => setMsgRecipient(e.target.value)}
-                    className="mb-3 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mb-3 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
                   >
                     <option value="">Select recipient…</option>
                     {applications.map((a) => (
@@ -393,12 +393,12 @@ export default function JobDetailPage() {
                     onChange={(e) => setMsgBody(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }}
                     placeholder="Type a message…"
-                    className="flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                    className="flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold"
                   />
                   <button
                     onClick={handleSendMessage}
                     disabled={sending || !msgBody.trim() || (!msgRecipient && isOwner)}
-                    className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-50"
                   >
                     {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                   </button>

@@ -212,7 +212,7 @@ export default function ImageUpload({ existingUrl, onChange, className }: Props)
             {/* Crop selection rect */}
             {isCropping && cropRect && (
               <div
-                className="absolute border-2 border-blue-500 bg-blue-500/10 pointer-events-none"
+                className="absolute border-2 border-gold bg-gold/10 pointer-events-none"
                 style={{
                   left: cropRect.x,
                   top: cropRect.y,
@@ -261,7 +261,7 @@ export default function ImageUpload({ existingUrl, onChange, className }: Props)
                 type="button"
                 onClick={applyCrop}
                 disabled={!cropRect}
-                className="flex items-center gap-1.5 rounded-lg border border-blue-500 bg-blue-50 px-3 py-1.5 text-xs text-blue-600 hover:bg-blue-100 disabled:opacity-40 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg border border-gold bg-gold-muted px-3 py-1.5 text-xs text-gold hover:bg-gold/10 disabled:opacity-40 transition-colors"
               >
                 <Check size={13} /> Apply crop
               </button>
@@ -285,13 +285,13 @@ export default function ImageUpload({ existingUrl, onChange, className }: Props)
           className={cn(
             "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
             isDragging
-              ? "border-blue-400 bg-blue-50"
-              : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
+              ? "border-gold bg-gold-muted"
+              : "border-gray-200 hover:border-gold/50 hover:bg-gray-50"
           )}
         >
           <Upload size={24} className="text-gray-400" />
           <p className="text-sm font-medium text-gray-600">
-            Drag & drop or <span className="text-blue-600">browse</span>
+            Drag & drop or <span className="text-gold">browse</span>
           </p>
           <p className="text-xs text-gray-400">JPG, PNG or WebP · max 5 MB</p>
         </div>

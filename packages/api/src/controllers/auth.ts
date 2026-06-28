@@ -102,11 +102,16 @@ export const verifyAccount = catchAsync(async (req: Request, res: Response) => {
  */
 export async function googleAuthCallback(req: Request, res: Response) {
   const user = req.user as any;
-  if (!user) return res.redirect(`${env.APP_URL}/login?error=oauth-failed`);
-  const token = jwt.sign({ id: user.id, role: user.role }, env.JWT_SECRET, {
-    expiresIn: "7d",
-  });
-  return res.redirect(`${env.APP_URL}/auth-callback?token=${token}`);
+  if (!user) return res.redirect(`${env.APP_URL}/en/auth/login?error=oauth-failed`);
+  const token = jwt.sign({ id: user.id, role: user.role }, env.JWT_SECRET, { expiresIn: "7d" });
+  return res.redirect(`${env.APP_URL}/en/auth-callback?token=${token}`);
+}
+
+export async function githubAuthCallback(req: Request, res: Response) {
+  const user = req.user as any;
+  if (!user) return res.redirect(`${env.APP_URL}/en/auth/login?error=oauth-failed`);
+  const token = jwt.sign({ id: user.id, role: user.role }, env.JWT_SECRET, { expiresIn: "7d" });
+  return res.redirect(`${env.APP_URL}/en/auth-callback?token=${token}`);
 }
 
 /**

@@ -267,3 +267,65 @@ export interface JobMessage {
   sender: { id: string; firstName: string; lastName: string; avatar?: string | null };
   recipient: { id: string; firstName: string; lastName: string; avatar?: string | null };
 }
+
+// ─── Freelance platform types ─────────────────────────────────────────────────
+
+export type WorkMode = "remote" | "in_person" | "both";
+export type PricingType = "hourly" | "fixed" | "not_specified";
+export type ContractStatus = "active" | "completed" | "cancelled" | "disputed";
+export type MilestoneStatus = "pending" | "in_progress" | "pending_review" | "approved" | "disputed";
+
+export interface Skill {
+  id: string;
+  name: string;
+}
+
+export interface ServicePackage {
+  id: string;
+  workerId: string;
+  title: string;
+  description: string;
+  priceXlm: number;
+  deliveryDays: number;
+  deliverables: string[];
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface Milestone {
+  id: string;
+  contractId: string;
+  title: string;
+  description?: string | null;
+  amountXlm: number;
+  dueDate?: string | null;
+  status: MilestoneStatus;
+  completedAt?: string | null;
+  approvedAt?: string | null;
+  createdAt: string;
+}
+
+export interface Contract {
+  id: string;
+  jobId?: string | null;
+  servicePackageId?: string | null;
+  clientId: string;
+  workerId: string;
+  title: string;
+  status: ContractStatus;
+  totalXlm: number;
+  escrowTxId?: string | null;
+  createdAt: string;
+  milestones: Milestone[];
+  worker?: { id: string; name: string; avatar?: string | null };
+  job?: { id: string; title: string } | null;
+}
+
+export interface Earnings {
+  totalXlm: number;
+  monthXlm: number;
+  activeContracts: number;
+  pendingMilestones: number;
+  walletConnected: boolean;
+  payouts: Array<{ date: string | null; amountXlm: number; contractTitle: string }>;
+}

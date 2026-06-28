@@ -59,12 +59,12 @@ export default function OnboardingPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-16">
       <div className="w-full max-w-lg">
-        <div className="rounded-2xl border border-blue-900/50 bg-[#0d1f3c]/80 backdrop-blur p-8 shadow-2xl">
+        <div className="rounded-2xl border border-gold/20 bg-[#0f0a00]/90 backdrop-blur p-8 shadow-2xl">
 
           {/* Progress dots */}
           <div className="flex justify-center gap-2 mb-8">
             {["photo", "role"].map((s) => (
-              <div key={s} className={`h-2 w-8 rounded-full transition-colors ${step === s ? "bg-blue-500" : "bg-blue-900/60"}`} />
+              <div key={s} className={`h-2 w-8 rounded-full transition-colors ${step === s ? "bg-gold" : "bg-gold-muted"}`} />
             ))}
           </div>
 
@@ -73,7 +73,7 @@ export default function OnboardingPage() {
               <h1 className="text-center text-xl font-bold text-white mb-1">
                 Welcome, {user.firstName}!
               </h1>
-              <p className="text-center text-sm text-blue-200/60 mb-8">Pick a profile photo or choose an avatar</p>
+              <p className="text-center text-sm text-gold/40/60 mb-8">Pick a profile photo or choose an avatar</p>
 
               {/* Chosen photo preview */}
               <div className="flex justify-center mb-6">
@@ -83,11 +83,11 @@ export default function OnboardingPage() {
                     alt="Profile"
                     width={96}
                     height={96}
-                    className="rounded-full object-cover ring-4 ring-blue-500/40 w-24 h-24"
+                    className="rounded-full object-cover ring-4 ring-gold/30 w-24 h-24"
                   />
                   <button
                     onClick={() => fileRef.current?.click()}
-                    className="absolute -bottom-1 -right-1 rounded-full bg-blue-500 p-1.5 text-white hover:bg-blue-400 transition shadow"
+                    className="absolute -bottom-1 -right-1 rounded-full bg-gold p-1.5 text-surface-base hover:bg-gold-400 transition shadow"
                   >
                     <Camera size={14} />
                   </button>
@@ -96,13 +96,13 @@ export default function OnboardingPage() {
               </div>
 
               {/* Avatar grid */}
-              <p className="text-xs text-blue-200/50 text-center mb-3">Or pick an avatar</p>
+              <p className="text-xs text-gold/40/50 text-center mb-3">Or pick an avatar</p>
               <div className="grid grid-cols-6 gap-2 mb-8">
                 {AVATARS.map((a) => (
                   <button
                     key={a}
                     onClick={() => { setPhoto(null); setSelectedAvatar(a); }}
-                    className={`rounded-full overflow-hidden ring-2 transition ${(!photo && selectedAvatar === a) ? "ring-blue-500" : "ring-transparent hover:ring-blue-700"}`}
+                    className={`rounded-full overflow-hidden ring-2 transition ${(!photo && selectedAvatar === a) ? "ring-gold/30" : "ring-transparent hover:ring-gold/30"}`}
                   >
                     <Image src={a} alt="avatar" width={48} height={48} className="w-10 h-10 object-cover" />
                   </button>
@@ -111,7 +111,7 @@ export default function OnboardingPage() {
 
               <button
                 onClick={() => setStep("role")}
-                className="w-full rounded-lg bg-blue-500 py-2.5 text-sm font-semibold text-white hover:bg-blue-400 transition shadow-lg shadow-blue-500/20"
+                className="w-full rounded-lg bg-gold py-2.5 text-sm font-semibold text-surface-base hover:bg-gold-400 transition shadow-lg shadow-gold/20"
               >
                 Continue
               </button>
@@ -121,32 +121,32 @@ export default function OnboardingPage() {
           {step === "role" && (
             <>
               <h1 className="text-center text-xl font-bold text-white mb-1">How will you use Alibabs?</h1>
-              <p className="text-center text-sm text-blue-200/60 mb-8">You can change this later</p>
+              <p className="text-center text-sm text-gold/40/60 mb-8">You can change this later</p>
 
               <div className="grid grid-cols-2 gap-4 mb-8">
                 <button
                   onClick={() => setRole("user")}
-                  className={`flex flex-col items-center gap-3 rounded-2xl border p-6 transition ${role === "user" ? "border-blue-500 bg-blue-500/10" : "border-blue-900/60 bg-blue-950/30 hover:border-blue-700"}`}
+                  className={`flex flex-col items-center gap-3 rounded-2xl border p-6 transition ${role === "user" ? "border-gold bg-gold/10" : "border-gold/20 bg-gold-muted hover:border-gold/40"}`}
                 >
-                  <div className={`rounded-full p-3 ${role === "user" ? "bg-blue-500/20" : "bg-blue-900/40"}`}>
-                    <Search size={24} className="text-blue-300" />
+                  <div className={`rounded-full p-3 ${role === "user" ? "bg-gold/20" : "bg-gold-muted"}`}>
+                    <Search size={24} className="text-gold/50" />
                   </div>
                   <div className="text-center">
                     <p className="font-semibold text-white text-sm">Explorer</p>
-                    <p className="text-xs text-blue-200/50 mt-1">Find skilled workers for your jobs</p>
+                    <p className="text-xs text-gold/40/50 mt-1">Find skilled workers for your jobs</p>
                   </div>
                 </button>
 
                 <button
                   onClick={() => setRole("curator")}
-                  className={`flex flex-col items-center gap-3 rounded-2xl border p-6 transition ${role === "curator" ? "border-blue-500 bg-blue-500/10" : "border-blue-900/60 bg-blue-950/30 hover:border-blue-700"}`}
+                  className={`flex flex-col items-center gap-3 rounded-2xl border p-6 transition ${role === "curator" ? "border-gold bg-gold/10" : "border-gold/20 bg-gold-muted hover:border-gold/40"}`}
                 >
-                  <div className={`rounded-full p-3 ${role === "curator" ? "bg-blue-500/20" : "bg-blue-900/40"}`}>
-                    <Briefcase size={24} className="text-blue-300" />
+                  <div className={`rounded-full p-3 ${role === "curator" ? "bg-gold/20" : "bg-gold-muted"}`}>
+                    <Briefcase size={24} className="text-gold/50" />
                   </div>
                   <div className="text-center">
                     <p className="font-semibold text-white text-sm">Skilled Worker</p>
-                    <p className="text-xs text-blue-200/50 mt-1">List your skills and get hired</p>
+                    <p className="text-xs text-gold/40/50 mt-1">List your skills and get hired</p>
                   </div>
                 </button>
               </div>
@@ -154,14 +154,14 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   onClick={() => setStep("photo")}
-                  className="flex-1 rounded-lg border border-blue-800/60 py-2.5 text-sm font-medium text-blue-300 hover:bg-blue-900/40 transition"
+                  className="flex-1 rounded-lg border border-gold/30 py-2.5 text-sm font-medium text-gold/50 hover:bg-gold-muted transition"
                 >
                   Back
                 </button>
                 <button
                   onClick={finish}
                   disabled={!role || saving}
-                  className="flex-1 rounded-lg bg-blue-500 py-2.5 text-sm font-semibold text-white hover:bg-blue-400 disabled:opacity-60 transition shadow-lg shadow-blue-500/20"
+                  className="flex-1 rounded-lg bg-gold py-2.5 text-sm font-semibold text-surface-base hover:bg-gold-400 disabled:opacity-60 transition shadow-lg shadow-gold/20"
                 >
                   {saving ? "Setting up…" : "Let's go"}
                 </button>

@@ -30,17 +30,17 @@ export default function CompareDrawer() {
     { label: "Rating", render: (w) => <Rating value={w.averageRating} /> },
     { label: "Reviews", render: (w) => w.reviewCount ?? "—" },
     { label: "Location", render: (w) => w.location ? <span className="flex items-center gap-1"><MapPin size={12} />{w.location}</span> : "—" },
-    { label: "Verified", render: (w) => w.isVerified ? <BadgeCheck size={16} className="text-blue-500" /> : "—" },
+    { label: "Verified", render: (w) => w.isVerified ? <BadgeCheck size={16} className="text-gold" /> : "—" },
     { label: "Contact", render: (w) => w.email ?? w.phone ?? "—" },
   ];
 
   return (
     <>
       {/* Sticky bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white border-t shadow-lg px-4 py-3 flex items-center gap-3">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-surface-raised border-t border-surface-border shadow-lg px-4 py-3 flex items-center gap-3">
         <div className="flex items-center gap-2 flex-1 flex-wrap">
           {selected.map((w) => (
-            <span key={w.id} className="flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+            <span key={w.id} className="flex items-center gap-1.5 rounded-full bg-gold-muted px-3 py-1 text-sm font-medium text-gold">
               {w.name}
               <button onClick={() => remove(w.id)} aria-label={`Remove ${w.name}`}>
                 <X size={13} />
@@ -48,10 +48,10 @@ export default function CompareDrawer() {
             </span>
           ))}
         </div>
-        <button onClick={clear} className="text-xs text-gray-400 hover:text-gray-600 shrink-0">Clear</button>
+        <button onClick={clear} className="text-xs text-ink-secondary hover:text-ink-primary shrink-0">Clear</button>
         <button
           onClick={() => setOpen(true)}
-          className="shrink-0 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="shrink-0 rounded-md bg-gold px-4 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark"
         >
           Compare ({selected.length})
         </button>
@@ -75,9 +75,9 @@ export default function CompareDrawer() {
                       <th key={w.id} className="px-4 py-3 border-b">
                         <div className="flex flex-col items-center gap-1">
                           {w.avatar ? (
-                            <img src={w.avatar} alt={w.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-blue-100" />
+                            <img src={w.avatar} alt={w.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/30" />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-muted text-gold font-bold">
                               {w.name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()}
                             </div>
                           )}
@@ -101,7 +101,7 @@ export default function CompareDrawer() {
                       <td key={w.id} className="px-4 py-3 border-b">
                         <a
                           href={`/workers/${w.id}`}
-                          className="block rounded-md bg-blue-600 py-1.5 text-center text-sm font-medium text-white hover:bg-blue-700"
+                          className="block rounded-md bg-gold py-1.5 text-center text-sm font-medium text-surface-base hover:bg-gold-dark"
                         >
                           View Profile
                         </a>

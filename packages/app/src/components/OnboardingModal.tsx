@@ -21,21 +21,21 @@ export default function OnboardingModal({
       number: 1,
       title: "Complete Your Profile",
       description: "Add a profile picture and bio to help workers know who you are.",
-      icon: <User size={32} className="text-blue-600" />,
+      icon: <User size={32} style={{ color: "#f59e0b" }} />,
       action: "Go to Profile",
     },
     {
       number: 2,
       title: "Connect Your Wallet",
       description: "Link your Stellar wallet to send tips and payments securely.",
-      icon: <Wallet size={32} className="text-blue-600" />,
+      icon: <Wallet size={32} style={{ color: "#f59e0b" }} />,
       action: "Connect Wallet",
     },
     {
       number: 3,
       title: "Explore Workers",
       description: "Browse skilled workers in your area and find the perfect match.",
-      icon: <Users size={32} className="text-blue-600" />,
+      icon: <Users size={32} style={{ color: "#f59e0b" }} />,
       action: "Browse Workers",
     },
   ];
@@ -63,9 +63,10 @@ export default function OnboardingModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
         {/* Progress bar */}
-        <div className="h-1 bg-gray-200">
+        <div className="h-1 bg-[#1e2a42]">
           <div
-            className="h-full bg-blue-600 transition-all duration-300"
+            className="h-full transition-all duration-300"
+            style={{ width: `${progress}%`, background: "linear-gradient(90deg,#fbbf24,#f59e0b)" }}
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -86,7 +87,7 @@ export default function OnboardingModal({
               <div
                 key={s.number}
                 className={`h-2 w-2 rounded-full transition-colors ${
-                  s.number <= step ? "bg-blue-600" : "bg-gray-300"
+                  s.number <= step ? "bg-[#f59e0b]" : "bg-[#1e2a42]"
                 }`}
               />
             ))}
@@ -96,7 +97,8 @@ export default function OnboardingModal({
           <div className="space-y-3">
             <button
               onClick={handleNext}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 rounded-md font-medium hover:bg-blue-700 transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-md font-medium transition-colors text-[#05080f]"
+              style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
             >
               {currentStep.action}
               <ChevronRight size={18} />

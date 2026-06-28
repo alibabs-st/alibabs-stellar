@@ -98,7 +98,7 @@ export default function NotificationPreferencesPage() {
   if (isLoading || !user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 size={24} className="animate-spin text-blue-600" />
+        <Loader2 size={24} className="animate-spin text-gold" />
       </div>
     );
   }
@@ -123,8 +123,8 @@ export default function NotificationPreferencesPage() {
               aria-label={`Toggle ${LABELS[key]}`}
               onClick={() => toggle(key)}
               className={cn(
-                "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500",
-                prefs[key] ? "bg-blue-600" : "bg-gray-300"
+                "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold",
+                prefs[key] ? "bg-gold" : "bg-gray-300"
               )}
             >
               <span
@@ -143,7 +143,7 @@ export default function NotificationPreferencesPage() {
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="flex-1 rounded-lg bg-blue-600 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          className="flex-1 rounded-lg bg-gold py-2 text-sm font-medium text-surface-base hover:bg-gold-dark disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save preferences"}
         </button>

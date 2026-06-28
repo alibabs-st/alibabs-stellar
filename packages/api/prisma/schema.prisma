@@ -26,6 +26,7 @@ model User {
   email                   String    @unique
   password                String?
   googleId                String?   @unique
+  githubId                String?   @unique
   firstName               String
   lastName                String
   role                    Role      @default(user)
@@ -71,6 +72,8 @@ model User {
   jobMessagesReceived         JobMessage[]          @relation("JobMessagesReceived")
   refreshTokens               RefreshToken[]
   notificationPreferences     NotificationPreferences?
+  ownedWorkers                Worker[]              @relation("WorkerOwner")
+  contractsAsClient           Contract[]            @relation("ContractsAsClient")
 }
 
 model Category {
@@ -78,6 +81,8 @@ model Category {
   name        String   @unique
   description String?
   icon        String?
+  /// Whether workers in this category work remotely, in-person, or both
+  workMode    WorkMode @default(in_person)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   workers     Worker[]
@@ -101,12 +106,24 @@ model Worker {
   isActive            Boolean         @default(true)
   isVerified          Boolean         @default(false)
   stellarContractId   String?
+  /// Whether this worker works remotely, in-person, or both
+  workMode            WorkMode        @default(in_person)
+  /// IANA timezone string e.g. "America/Sao_Paulo"
+  timezone            String?
+  /// BCP-47 language tags e.g. ["en","fr","pt"]
+  spokenLanguages     String[]        @default([])
+  /// Hourly rate in XLM (for remote freelancers)
+  hourlyRate          Float?
   /// PostgreSQL tsvector column — maintained by DB trigger, used for full-text search
   searchVector        Unsupported("tsvector")?
   categoryId          String
   category            Category        @relation(fields: [categoryId], references: [id])
-  curatorId           String
-  curator             User            @relation(fields: [curatorId], references: [id])
+  /// Null for self-registered freelancers
+  curatorId           String?
+  curator             User?           @relation(fields: [curatorId], references: [id])
+  /// Owner user (for self-registered freelancers)
+  ownerId             String?
+  owner               User?           @relation("WorkerOwner", fields: [ownerId], references: [id])
   locationId          String?
   location            Location?       @relation(fields: [locationId], references: [id])
   createdAt           DateTime        @default(now())
@@ -125,6 +142,9 @@ model Worker {
   jobApplications     JobApplication[]
   profileViews        ProfileView[]
   analytics           WorkerAnalytics?
+  skills              WorkerSkill[]
+  servicePackages     ServicePackage[]
+  contracts           Contract[]
 }
 
 model Bookmark {
@@ -163,7 +183,9 @@ model PortfolioItem {
   id          String   @id @default(cuid())
   workerId    String
   worker      Worker   @relation(fields: [workerId], references: [id], onDelete: Cascade)
-  imageUrl    String
+  imageUrl    String?
+  /// External URL e.g. GitHub, Behance, live demo
+  externalUrl String?
   description String?
   order       Int      @default(0)
   createdAt   DateTime @default(now())
@@ -354,6 +376,11 @@ model Job {
   title         String
   description   String
   budget        Float?
+  budgetMin     Float?
+  budgetMax     Float?
+  pricingType   PricingType   @default(not_specified)
+  /// Whether the job is remote, in-person, or both
+  workMode      WorkMode      @default(in_person)
   /// Required skills as a plain string array (e.g. ["plumbing","pipe fitting"])
   skills        String[]      @default([])
   urgency       JobUrgency    @default(normal)
@@ -374,11 +401,13 @@ model Job {
   updatedAt     DateTime      @updatedAt
   applications  JobApplication[]
   messages      JobMessage[]
+  contracts     Contract[]
 
   @@index([status])
   @@index([categoryId])
   @@index([postedById])
   @@index([expiresAt])
+  @@index([workMode])
 }
 
 model JobApplication {
@@ -567,6 +596,33 @@ enum ReferralStatus {
   rewarded
 }
 
+enum WorkMode {
+  remote
+  in_person
+  both
+}
+
+enum PricingType {
+  hourly
+  fixed
+  not_specified
+}
+
+enum ContractStatus {
+  active
+  completed
+  cancelled
+  disputed
+}
+
+enum MilestoneStatus {
+  pending
+  in_progress
+  pending_review
+  approved
+  disputed
+}
+
 model NotificationPreferences {
   id                String  @id @default(cuid())
   userId            String  @unique
@@ -578,4 +634,81 @@ model NotificationPreferences {
   updatedAt         DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Global Freelance Platform ────────────────────────────────────────────────
+
+model Skill {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  createdAt DateTime     @default(now())
+  workers   WorkerSkill[]
+}
+
+model WorkerSkill {
+  workerId  String
+  skillId   String
+  worker    Worker @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  skill     Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([workerId, skillId])
+  @@index([skillId])
+}
+
+model ServicePackage {
+  id           String    @id @default(cuid())
+  workerId     String
+  worker       Worker    @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  title        String
+  description  String
+  priceXlm     Float
+  deliveryDays Int
+  deliverables String[]  @default([])
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  contracts    Contract[]
+
+  @@index([workerId])
+}
+
+model Contract {
+  id               String         @id @default(cuid())
+  jobId            String?
+  job              Job?           @relation(fields: [jobId], references: [id])
+  servicePackageId String?
+  servicePackage   ServicePackage? @relation(fields: [servicePackageId], references: [id])
+  clientId         String
+  client           User           @relation("ContractsAsClient", fields: [clientId], references: [id])
+  workerId         String
+  worker           Worker         @relation(fields: [workerId], references: [id])
+  title            String
+  status           ContractStatus @default(active)
+  totalXlm         Float
+  escrowTxId       String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  milestones       Milestone[]
+
+  @@index([clientId])
+  @@index([workerId])
+  @@index([status])
+}
+
+model Milestone {
+  id           String          @id @default(cuid())
+  contractId   String
+  contract     Contract        @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  amountXlm    Float
+  dueDate      DateTime?
+  status       MilestoneStatus @default(pending)
+  completedAt  DateTime?
+  approvedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([contractId])
+  @@index([status])
 }

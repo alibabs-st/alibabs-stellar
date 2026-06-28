@@ -14,7 +14,8 @@ export default function ReviewCard({ review }: { review: Review }) {
           className="h-9 w-9 rounded-full object-cover shrink-0"
         />
       ) : (
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 text-xs font-bold">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#05080f]"
+          style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
           {initials}
         </div>
       )}

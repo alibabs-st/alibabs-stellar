@@ -28,10 +28,10 @@ export function WorkerHeader({ worker, averageRating, reviewCount }: Props) {
           src={worker.avatar}
           alt={worker.name}
           priority
-          className="h-20 w-20 rounded-full object-cover ring-2 ring-blue-100 cursor-zoom-in"
+          className="h-20 w-20 rounded-full object-cover ring-2 ring-gold/30 cursor-zoom-in"
         />
       ) : (
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold text-2xl">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gold-muted text-gold font-bold text-2xl">
           {initials}
         </div>
       )}
@@ -40,11 +40,11 @@ export function WorkerHeader({ worker, averageRating, reviewCount }: Props) {
         <div className="flex items-center gap-2 text-xl font-bold text-gray-900">
           {worker.name}
           {worker.isVerified && (
-            <BadgeCheck size={20} className="text-blue-500" aria-label="Verified" />
+            <BadgeCheck size={20} className="text-gold" aria-label="Verified" />
           )}
           <QRCodeButton workerName={worker.name} workerId={worker.id} />
         </div>
-        <span className="mt-1 inline-block rounded-full bg-blue-50 px-3 py-0.5 text-sm font-medium text-blue-600">
+        <span className="mt-1 inline-block rounded-full bg-gold-muted px-3 py-0.5 text-sm font-medium text-gold">
           {worker.category.name}
         </span>
         {averageRating != null && (

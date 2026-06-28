@@ -14,25 +14,25 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    icon: <Search size={28} className="text-blue-500" />,
+    icon: <Search size={28} style={{ color: "#f59e0b" }} />,
     title: "Find skilled workers",
     description:
       "Use the search bar to find tradespeople by name, skill, or location. Filter by category to narrow results.",
   },
   {
-    icon: <Bookmark size={28} className="text-blue-500" />,
+    icon: <Bookmark size={28} style={{ color: "#f59e0b" }} />,
     title: "Save your favourites",
     description:
       "Tap the bookmark icon on any worker card to save them. Access all your saved workers from the Bookmarks page.",
   },
   {
-    icon: <Wallet size={28} className="text-blue-500" />,
+    icon: <Wallet size={28} style={{ color: "#f59e0b" }} />,
     title: "Pay with Stellar",
     description:
       "Connect your Freighter wallet to send instant, low-fee payments directly to workers on the Stellar network.",
   },
   {
-    icon: <Star size={28} className="text-blue-500" />,
+    icon: <Star size={28} style={{ color: "#f59e0b" }} />,
     title: "Leave a review",
     description:
       "After hiring a worker, leave a rating and comment to help others in the community make informed decisions.",
@@ -40,7 +40,6 @@ const STEPS: Step[] = [
 ];
 
 interface Props {
-  /** Force the tour to show regardless of localStorage (for restart) */
   forceShow?: boolean;
   onClose?: () => void;
 }
@@ -50,6 +49,7 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "development") return;
     if (forceShow) {
       setVisible(true);
       setStep(0);
@@ -77,17 +77,16 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
   const current = STEPS[step];
 
   return (
-    /* Backdrop */
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
       onClick={close}
       role="dialog"
       aria-modal="true"
       aria-label="Onboarding tour"
     >
-      {/* Card — stop propagation so clicking inside doesn't close */}
       <div
-        className="relative w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-900"
+        className="relative w-full max-w-sm rounded-2xl p-8 shadow-2xl"
+        style={{ background: "#0c1220", border: "1px solid #1e2a42" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}
@@ -95,19 +94,23 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
           type="button"
           onClick={close}
           aria-label="Skip tour"
-          className="absolute right-4 top-4 rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+          className="absolute right-4 top-4 rounded-full p-1 transition-colors"
+          style={{ color: "#5a6e8a" }}
+          onMouseEnter={e => (e.currentTarget.style.color = "#eef2ff")}
+          onMouseLeave={e => (e.currentTarget.style.color = "#5a6e8a")}
         >
           <X size={16} />
         </button>
 
         {/* Step icon */}
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"
+          style={{ background: "rgba(245,158,11,0.12)" }}>
           {current.icon}
         </div>
 
         {/* Content */}
-        <h2 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">{current.title}</h2>
-        <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+        <h2 className="mb-2 text-lg font-bold text-white">{current.title}</h2>
+        <p className="text-sm leading-relaxed" style={{ color: "#a0b0cc" }}>
           {current.description}
         </p>
 
@@ -119,10 +122,12 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
               type="button"
               onClick={() => setStep(i)}
               aria-label={`Go to step ${i + 1}`}
-              className={cn(
-                "h-2 rounded-full transition-all",
-                i === step ? "w-5 bg-blue-500" : "w-2 bg-gray-200"
-              )}
+              className="rounded-full transition-all"
+              style={{
+                height: "8px",
+                width: i === step ? "20px" : "8px",
+                background: i === step ? "#f59e0b" : "#1e2a42",
+              }}
             />
           ))}
         </div>
@@ -133,7 +138,8 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
             type="button"
             onClick={prev}
             disabled={step === 0}
-            className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 disabled:opacity-0 transition-colors"
+            className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm transition-colors disabled:opacity-0"
+            style={{ color: "#a0b0cc" }}
           >
             <ChevronLeft size={15} /> Back
           </button>
@@ -141,7 +147,8 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
           <button
             type="button"
             onClick={next}
-            className="flex items-center gap-1 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-1 rounded-lg px-5 py-2 text-sm font-semibold text-[#05080f] transition-all hover:brightness-110"
+            style={{ background: "linear-gradient(135deg, #fbbf24, #f59e0b)" }}
           >
             {step < STEPS.length - 1 ? (
               <>Next <ChevronRight size={15} /></>
@@ -153,8 +160,13 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
 
         {/* Skip link */}
         {step < STEPS.length - 1 && (
-          <p className="mt-3 text-center text-xs text-gray-400">
-            <button type="button" onClick={close} className="hover:underline">
+          <p className="mt-3 text-center text-xs">
+            <button
+              type="button"
+              onClick={close}
+              className="transition-colors hover:underline"
+              style={{ color: "#f59e0b" }}
+            >
               Skip tour
             </button>
           </p>
@@ -164,7 +176,6 @@ export default function OnboardingTour({ forceShow, onClose }: Props) {
   );
 }
 
-/** Small button to restart the tour — place anywhere in the UI */
 export function RestartTourButton({ className }: { className?: string }) {
   const [show, setShow] = useState(false);
 
@@ -174,9 +185,10 @@ export function RestartTourButton({ className }: { className?: string }) {
         type="button"
         onClick={() => setShow(true)}
         className={cn(
-          "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs text-gray-500 hover:bg-gray-50 transition-colors",
+          "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors",
           className
         )}
+        style={{ color: "#a0b0cc", borderColor: "#1e2a42" }}
       >
         <RotateCcw size={12} /> Restart tour
       </button>

@@ -71,7 +71,7 @@ function ProfileCompletionBar({
   percentage: number;
 }) {
   const color =
-    percentage === 100 ? "bg-green-500" : percentage >= 60 ? "bg-blue-500" : "bg-amber-500";
+    percentage === 100 ? "bg-green-500" : percentage >= 60 ? "bg-[#f59e0b]" : "bg-amber-500";
 
   return (
     <div className="rounded-xl border bg-white p-4 shadow-sm">
@@ -156,7 +156,7 @@ export default function WorkerForm({
 
   const inputClass = (hasError?: boolean, valid?: boolean) =>
     cn(
-      "w-full rounded-lg border px-3 py-2.5 pr-9 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-colors",
+      "w-full rounded-lg border border-[#1e2a42] bg-[#0f1628] px-3 py-2.5 pr-9 text-sm text-[#eef2ff] outline-none focus:ring-2 focus:ring-[#f59e0b] transition-colors",
       hasError && "border-red-400 focus:ring-red-300",
       valid && !hasError && "border-green-400 focus:ring-green-300"
     );
@@ -295,7 +295,8 @@ export default function WorkerForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+        className="flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium text-[#05080f] disabled:opacity-60 transition-all hover:brightness-110"
+        style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
       >
         {isSubmitting && <Loader2 size={15} className="animate-spin" />}
         {submitLabel}

@@ -28,7 +28,7 @@ const ModalDemo = (props: any) => {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="px-4 py-2 bg-blue-600 text-white rounded-md"
+        className="px-4 py-2 bg-gold text-surface-base rounded-md"
       >
         Open Modal
       </button>
@@ -60,7 +60,7 @@ export const WithForm: Story = {
       <form className="space-y-4">
         <input placeholder="Name" className="w-full px-3 py-2 border rounded-md" />
         <input placeholder="Email" className="w-full px-3 py-2 border rounded-md" />
-        <button className="w-full px-4 py-2 bg-blue-600 text-white rounded-md">Save</button>
+        <button className="w-full px-4 py-2 bg-gold text-surface-base rounded-md">Save</button>
       </form>
     ),
   },

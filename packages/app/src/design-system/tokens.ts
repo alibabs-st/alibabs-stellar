@@ -14,18 +14,18 @@
 // ============================================================================
 
 export const colors = {
-  // Primary brand color (blue)
+  // Primary brand color (gold)
   brand: {
-    50:  '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#3b82f6',
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
+    50:  '#fffbeb',
+    100: '#fef3c7',
+    200: '#fde68a',
+    300: '#fcd34d',
+    400: '#fbbf24',
+    500: '#f59e0b',
+    600: '#d97706',
+    700: '#b45309',
+    800: '#92400e',
+    900: '#78350f',
   },
   
   // Neutral colors (grays)
@@ -46,7 +46,7 @@ export const colors = {
   success: { light: '#d1fae5', DEFAULT: '#10b981', dark: '#065f46' },
   warning: { light: '#fef3c7', DEFAULT: '#f59e0b', dark: '#92400e' },
   error:   { light: '#fee2e2', DEFAULT: '#ef4444', dark: '#991b1b' },
-  info:    { light: '#dbeafe', DEFAULT: '#3b82f6', dark: '#1e40af' },
+  info:    { light: '#fef3c7', DEFAULT: '#f59e0b', dark: '#92400e' },
 } as const
 
 // ============================================================================

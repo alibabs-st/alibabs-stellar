@@ -153,7 +153,7 @@ export default function ProfileSettingsPage() {
   if (isLoading || !user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 size={24} className="animate-spin text-blue-600" />
+        <Loader2 size={24} className="animate-spin text-gold" />
       </div>
     );
   }
@@ -175,7 +175,7 @@ export default function ProfileSettingsPage() {
               onChange={(event) =>
                 setProfile((current) => ({ ...current, [field]: event.target.value }))
               }
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold"
             />
             {profileErrors[field] && (
               <p className="mt-1 text-xs text-red-600">{profileErrors[field]}</p>
@@ -186,7 +186,7 @@ export default function ProfileSettingsPage() {
           type="button"
           onClick={handleProfileSave}
           disabled={profileSaving}
-          className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-gold px-5 py-2 text-sm font-medium text-surface-base transition-colors hover:bg-gold-dark disabled:opacity-50"
         >
           {profileSaving ? "Saving..." : "Save changes"}
         </button>

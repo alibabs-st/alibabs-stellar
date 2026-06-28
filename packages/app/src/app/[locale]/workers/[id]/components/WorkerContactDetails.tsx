@@ -14,7 +14,7 @@ export function WorkerContactDetails({ worker }: { worker: Worker }) {
       {worker.email && (
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <Mail size={15} className="shrink-0" />
-          <a href={`mailto:${worker.email}`} className="hover:text-blue-600 transition-colors">
+          <a href={`mailto:${worker.email}`} className="hover:text-gold transition-colors">
             {worker.email}
           </a>
         </div>
@@ -22,7 +22,7 @@ export function WorkerContactDetails({ worker }: { worker: Worker }) {
       {worker.phone && (
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <Phone size={15} className="shrink-0" />
-          <a href={`tel:${worker.phone}`} className="hover:text-blue-600 transition-colors">
+          <a href={`tel:${worker.phone}`} className="hover:text-gold transition-colors">
             {worker.phone}
           </a>
         </div>

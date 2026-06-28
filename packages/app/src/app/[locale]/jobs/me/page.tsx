@@ -11,7 +11,7 @@ import type { Job, Meta } from "@/types";
 
 const STATUS_STYLE: Record<string, string> = {
   open:    "bg-green-50 text-green-600",
-  filled:  "bg-blue-50 text-blue-600",
+  filled:  "bg-gold-muted text-gold",
   closed:  "bg-gray-100 text-gray-500",
   expired: "bg-yellow-50 text-yellow-600",
 };
@@ -71,7 +71,7 @@ export default function MyJobsPage() {
         </div>
         <Link
           href="/jobs/new"
-          className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
         >
           <Plus size={15} /> Post a Job
         </Link>
@@ -87,7 +87,7 @@ export default function MyJobsPage() {
         <div className="flex flex-col items-center justify-center rounded-xl border bg-white py-24 text-center">
           <Briefcase size={40} className="mb-4 text-gray-300" />
           <p className="font-medium text-gray-500">No jobs posted yet</p>
-          <Link href="/jobs/new" className="mt-4 flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+          <Link href="/jobs/new" className="mt-4 flex items-center gap-1.5 rounded-lg bg-gold px-4 py-2 text-sm font-medium text-surface-base hover:bg-gold-dark">
             <Plus size={14} /> Post your first job
           </Link>
         </div>
@@ -102,7 +102,7 @@ export default function MyJobsPage() {
               <div key={job.id} className="rounded-xl border bg-white p-5 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <Link href={`/jobs/${job.id}`} className="truncate font-semibold text-gray-900 hover:text-blue-600">
+                    <Link href={`/jobs/${job.id}`} className="truncate font-semibold text-gray-900 hover:text-gold">
                       {job.title}
                     </Link>
                     <p className="mt-0.5 text-xs text-gray-400">{job.category.name}</p>

@@ -8,55 +8,54 @@ import BookmarkButton from "./BookmarkButton";
 import StarRating from "./StarRating";
 import { useCompare } from "@/context/CompareContext";
 
+const GOLD = "#f59e0b";
+const GOLD_GRADIENT = "linear-gradient(135deg,#fbbf24,#f59e0b)";
+const GOLD_MUTED_BG = "rgba(245,158,11,0.10)";
+const CARD_BG = "#0c1220";
+const CARD_BORDER = "#1e2a42";
+const TEXT_PRIMARY = "#eef2ff";
+const TEXT_SECONDARY = "#a0b0cc";
+
 interface WorkerCardProps {
   worker: Worker;
   variant?: "standard" | "compact" | "featured";
 }
 
+function Avatar({ avatar, name, initials, size = 56 }: { avatar?: string | null; name: string; initials: string; size?: number }) {
+  if (avatar) return <Image src={avatar} alt={name} width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} />;
+  return (
+    <div
+      className="shrink-0 flex items-center justify-center rounded-full font-bold text-[#05080f]"
+      style={{ width: size, height: size, background: GOLD_GRADIENT, fontSize: size * 0.3 }}
+    >
+      {initials}
+    </div>
+  );
+}
+
 export default function WorkerCard({ worker, variant = "standard" }: WorkerCardProps) {
   const { toggle, isSelected, isFull } = useCompare();
   const checked = isSelected(worker.id);
+  const initials = worker.name.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase();
 
-  const initials = worker.name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
-  // Compact variant - minimal information
+  // ── Compact ──────────────────────────────────────────────────────────────
   if (variant === "compact") {
     return (
       <Link href={`/workers/${worker.id}`}>
-        <div className="relative group flex items-center gap-3 rounded-lg border bg-white p-3 shadow-sm transition-all duration-200 hover:shadow-md hover:border-blue-300">
-          {worker.avatar ? (
-            <Image
-              src={worker.avatar}
-              alt={worker.name}
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-full object-cover"
-            />
-          ) : (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold text-xs">
-              {initials}
-            </div>
-          )}
-
+        <div className="relative group flex items-center gap-3 rounded-lg border p-3 shadow-sm transition-all duration-200 hover:shadow-md"
+          style={{ background: CARD_BG, borderColor: CARD_BORDER }}>
+          <Avatar avatar={worker.avatar} name={worker.name} initials={initials} size={40} />
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1 font-semibold text-gray-800 truncate text-sm">
+            <div className="flex items-center gap-1 font-semibold truncate text-sm" style={{ color: TEXT_PRIMARY }}>
               <span className="truncate">{worker.name}</span>
-              {worker.isVerified && (
-                <BadgeCheck size={14} className="shrink-0 text-blue-500" aria-label="Verified" />
-              )}
+              {worker.isVerified && <BadgeCheck size={14} className="shrink-0" style={{ color: GOLD }} />}
             </div>
-            <span className="text-xs text-gray-500">{worker.category.name}</span>
+            <span className="text-xs" style={{ color: TEXT_SECONDARY }}>{worker.category.name}</span>
           </div>
-
           {worker.averageRating != null && (
             <div className="flex items-center gap-0.5 shrink-0">
               <StarRating rating={worker.averageRating} size="sm" />
-              <span className="text-xs text-gray-400">{worker.averageRating.toFixed(1)}</span>
+              <span className="text-xs" style={{ color: TEXT_SECONDARY }}>{worker.averageRating.toFixed(1)}</span>
             </div>
           )}
         </div>
@@ -64,88 +63,48 @@ export default function WorkerCard({ worker, variant = "standard" }: WorkerCardP
     );
   }
 
-  // Featured variant - highlighted with more prominence
+  // ── Featured ─────────────────────────────────────────────────────────────
   if (variant === "featured") {
     return (
-      <div className="relative group flex flex-col gap-4 rounded-xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-white p-6 shadow-md transition-all duration-200 hover:shadow-lg hover:border-blue-400">
-        {/* Featured badge */}
-        <div className="absolute top-3 right-3 flex items-center gap-1 bg-blue-600 text-white px-2 py-1 rounded-full text-xs font-semibold">
-          <Zap size={12} />
-          Featured
+      <div className="relative group flex flex-col gap-4 rounded-xl border-2 p-6 shadow-md transition-all duration-200 hover:shadow-lg"
+        style={{ background: CARD_BG, borderColor: GOLD, boxShadow: "0 0 20px rgba(245,158,11,0.15)" }}>
+        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold text-[#05080f]"
+          style={{ background: GOLD_GRADIENT }}>
+          <Zap size={12} /> Featured
         </div>
-
-        {/* Compare checkbox */}
-        <label
-          className="absolute bottom-3 right-3 flex items-center gap-1.5 cursor-pointer z-10"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <input
-            type="checkbox"
-            checked={checked}
-            disabled={!checked && isFull}
-            onChange={() => toggle(worker)}
-            className="h-4 w-4 rounded border-gray-300 accent-blue-600 cursor-pointer disabled:cursor-not-allowed"
-            aria-label={`Compare ${worker.name}`}
-          />
-          <span className="text-xs text-gray-500 select-none">Compare</span>
+        <label className="absolute bottom-3 right-3 flex items-center gap-1.5 cursor-pointer z-10" onClick={e => e.stopPropagation()}>
+          <input type="checkbox" checked={checked} disabled={!checked && isFull} onChange={() => toggle(worker)}
+            className="h-4 w-4 rounded cursor-pointer" style={{ accentColor: GOLD }} aria-label={`Compare ${worker.name}`} />
+          <span className="text-xs select-none" style={{ color: TEXT_SECONDARY }}>Compare</span>
         </label>
-
         <Link href={`/workers/${worker.id}`} className="flex flex-col gap-4">
-          {/* Avatar + name + category */}
           <div className="flex items-start gap-4">
-            {worker.avatar ? (
-              <Image
-                src={worker.avatar}
-                alt={worker.name}
-                width={64}
-                height={64}
-                className="h-16 w-16 rounded-full object-cover ring-3 ring-blue-200"
-              />
-            ) : (
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-200 text-blue-700 font-bold text-xl">
-                {initials}
-              </div>
-            )}
-
+            <Avatar avatar={worker.avatar} name={worker.name} initials={initials} size={64} />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 font-bold text-gray-900 text-lg truncate">
+              <div className="flex items-center gap-2 font-bold text-lg truncate" style={{ color: TEXT_PRIMARY }}>
                 <span className="truncate">{worker.name}</span>
-                {worker.isVerified && (
-                  <BadgeCheck size={18} className="shrink-0 text-blue-600" aria-label="Verified" />
-                )}
+                {worker.isVerified && <BadgeCheck size={18} className="shrink-0" style={{ color: GOLD }} />}
               </div>
-              <span className="mt-1 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
+              <span className="mt-1 inline-block rounded-full px-3 py-1 text-sm font-semibold text-[#05080f]" style={{ background: GOLD_GRADIENT }}>
                 {worker.category.name}
               </span>
             </div>
           </div>
-
-          {/* Rating - prominent */}
           {worker.averageRating != null && (
-            <div className="flex items-center gap-2 bg-white rounded-lg p-3">
+            <div className="flex items-center gap-2 rounded-lg p-3" style={{ background: "#0f1628" }}>
               <StarRating rating={worker.averageRating} />
-              <span className="font-semibold text-gray-800">
-                {worker.averageRating.toFixed(1)}
-              </span>
-              <span className="text-sm text-gray-500">({worker.reviewCount} reviews)</span>
+              <span className="font-semibold" style={{ color: TEXT_PRIMARY }}>{worker.averageRating.toFixed(1)}</span>
+              <span className="text-sm" style={{ color: TEXT_SECONDARY }}>({worker.reviewCount} reviews)</span>
             </div>
           )}
-
-          {/* Bio */}
-          {worker.bio && (
-            <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed">{worker.bio}</p>
-          )}
-
-          {/* Location */}
+          {worker.bio && <p className="text-sm line-clamp-2 leading-relaxed" style={{ color: TEXT_SECONDARY }}>{worker.bio}</p>}
           {worker.location && (
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <MapPin size={14} className="shrink-0" />
-              <span>{worker.location}</span>
+            <div className="flex items-center gap-2 text-sm" style={{ color: TEXT_SECONDARY }}>
+              <MapPin size={14} className="shrink-0" /> {worker.location}
             </div>
           )}
-
           <div className="mt-auto pt-2">
-            <span className="inline-block w-full rounded-lg bg-blue-600 py-2.5 text-center text-sm font-semibold text-white transition-colors group-hover:bg-blue-700">
+            <span className="inline-block w-full rounded-lg py-2.5 text-center text-sm font-semibold text-[#05080f] transition-all hover:brightness-110" style={{ background: GOLD_GRADIENT }}>
               View Profile
             </span>
           </div>
@@ -154,80 +113,51 @@ export default function WorkerCard({ worker, variant = "standard" }: WorkerCardP
     );
   }
 
-  // Standard variant (default)
+  // ── Standard (default) ────────────────────────────────────────────────────
   return (
-    <div className="relative group flex flex-col gap-4 rounded-xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-      {/* Compare checkbox */}
-      <label
-        className="absolute top-3 right-3 flex items-center gap-1.5 cursor-pointer z-10"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <input
-          type="checkbox"
-          checked={checked}
-          disabled={!checked && isFull}
-          onChange={() => toggle(worker)}
-          className="h-4 w-4 rounded border-gray-300 accent-blue-600 cursor-pointer disabled:cursor-not-allowed"
-          aria-label={`Compare ${worker.name}`}
-        />
-        <span className="text-xs text-gray-500 select-none">Compare</span>
+    <div className="relative group flex flex-col gap-4 rounded-xl border p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+      style={{ background: CARD_BG, borderColor: CARD_BORDER }}>
+      <label className="absolute top-3 right-3 flex items-center gap-1.5 cursor-pointer z-10" onClick={e => e.stopPropagation()}>
+        <input type="checkbox" checked={checked} disabled={!checked && isFull} onChange={() => toggle(worker)}
+          className="h-4 w-4 rounded cursor-pointer" style={{ accentColor: GOLD }} aria-label={`Compare ${worker.name}`} />
+        <span className="text-xs select-none" style={{ color: TEXT_SECONDARY }}>Compare</span>
       </label>
 
       <Link href={`/workers/${worker.id}`} className="flex flex-col gap-4">
-        {/* Avatar + name */}
         <div className="flex items-center gap-3">
-          {worker.avatar ? (
-            <Image
-              src={worker.avatar}
-              alt={worker.name}
-              width={56}
-              height={56}
-              className="h-14 w-14 rounded-full object-cover ring-2 ring-blue-100"
-            />
-          ) : (
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold text-lg">
-              {initials}
-            </div>
-          )}
-
+          <Avatar avatar={worker.avatar} name={worker.name} initials={initials} size={56} />
           <div className="min-w-0 flex-1 pr-16">
-            <div className="flex items-center gap-1.5 font-semibold text-gray-800 truncate">
+            <div className="flex items-center gap-1.5 font-semibold truncate" style={{ color: TEXT_PRIMARY }}>
               <span className="truncate">{worker.name}</span>
-              {worker.isVerified && (
-                <BadgeCheck size={16} className="shrink-0 text-blue-500" aria-label="Verified" />
-              )}
+              {worker.isVerified && <BadgeCheck size={16} className="shrink-0" style={{ color: GOLD }} />}
             </div>
-            <span className="mt-0.5 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-600">
+            <span className="mt-0.5 inline-block rounded-full px-2 py-0.5 text-xs font-medium text-[#05080f]"
+              style={{ background: GOLD_MUTED_BG, color: GOLD }}>
               {worker.category.name}
             </span>
           </div>
-
           <BookmarkButton workerId={worker.id} />
         </div>
 
-        {/* Rating - prominent in standard view */}
         {worker.averageRating != null && (
           <div className="flex items-center gap-1.5">
             <StarRating rating={worker.averageRating} />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs" style={{ color: TEXT_SECONDARY }}>
               {worker.averageRating.toFixed(1)} ({worker.reviewCount})
             </span>
           </div>
         )}
 
-        {worker.bio && (
-          <p className="text-sm text-gray-500 line-clamp-2 leading-relaxed">{worker.bio}</p>
-        )}
+        {worker.bio && <p className="text-sm line-clamp-2 leading-relaxed" style={{ color: TEXT_SECONDARY }}>{worker.bio}</p>}
 
         {worker.location && (
-          <div className="flex items-center gap-1 text-xs text-gray-400">
-            <MapPin size={12} />
-            <span>{worker.location}</span>
+          <div className="flex items-center gap-1 text-xs" style={{ color: TEXT_SECONDARY }}>
+            <MapPin size={12} /> {worker.location}
           </div>
         )}
 
         <div className="mt-auto pt-1">
-          <span className="inline-block w-full rounded-md border border-blue-600 py-1.5 text-center text-sm font-medium text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+          <span className="inline-block w-full rounded-md py-1.5 text-center text-sm font-semibold text-[#05080f] transition-all hover:brightness-110" style={{ background: GOLD_GRADIENT }}>
             View Profile
           </span>
         </div>

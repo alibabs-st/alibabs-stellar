@@ -48,14 +48,14 @@ export default function NotificationPreferencesPage() {
     <div className="mx-auto max-w-lg px-4 py-10">
       <Link
         href={`/${locale}/workers`}
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-blue-600 transition-colors"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gold transition-colors"
       >
         <ArrowLeft size={15} />
         Back
       </Link>
 
       <div className="flex items-center gap-3 mb-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-muted text-gold">
           <Bell size={20} />
         </div>
         <div>
@@ -76,8 +76,8 @@ export default function NotificationPreferencesPage() {
               aria-checked={prefs[type]}
               onClick={() => toggle(type)}
               className={cn(
-                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
-                prefs[type] ? "bg-blue-600" : "bg-gray-200"
+                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2",
+                prefs[type] ? "bg-gold" : "bg-gray-200"
               )}
             >
               <span
@@ -93,7 +93,7 @@ export default function NotificationPreferencesPage() {
 
       <button
         onClick={save}
-        className="mt-6 w-full rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+        className="mt-6 w-full rounded-lg bg-gold py-2.5 text-sm font-medium text-surface-base hover:bg-gold-dark transition-colors"
       >
         {saved ? "Saved!" : "Save preferences"}
       </button>

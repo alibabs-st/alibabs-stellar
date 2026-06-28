@@ -95,7 +95,7 @@ export default function NewJobPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Experienced Plumber Needed"
-              className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
               maxLength={120}
               required
             />
@@ -109,7 +109,7 @@ export default function NewJobPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the work, requirements, location, timeline…"
               rows={6}
-              className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold resize-none"
               maxLength={5000}
               required
             />
@@ -123,7 +123,7 @@ export default function NewJobPage() {
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
                 required
               >
                 <option value="">Select…</option>
@@ -135,7 +135,7 @@ export default function NewJobPage() {
               <select
                 value={urgency}
                 onChange={(e) => setUrgency(e.target.value as typeof urgency)}
-                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
               >
                 <option value="low">⚪ Low</option>
                 <option value="normal">🔵 Normal</option>
@@ -154,7 +154,7 @@ export default function NewJobPage() {
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="e.g. 200"
                 min={0}
-                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
               />
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function NewJobPage() {
                 onChange={(e) => setEscrowAmount(e.target.value)}
                 placeholder="Optional"
                 min={0}
-                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
               />
             </div>
           </div>
@@ -178,7 +178,7 @@ export default function NewJobPage() {
               value={expiresAt}
               onChange={(e) => setExpiresAt(e.target.value)}
               min={minDateStr}
-              className="rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
             />
             <p className="mt-1 text-xs text-gray-400">Leave blank for no expiry</p>
           </div>
@@ -193,7 +193,7 @@ export default function NewJobPage() {
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addSkill(); } }}
                 placeholder="e.g. plumbing, welding…"
-                className="flex-1 rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gold"
                 maxLength={60}
               />
               <button
@@ -221,7 +221,7 @@ export default function NewJobPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-gold py-3 text-sm font-semibold text-surface-base hover:bg-gold-dark disabled:opacity-60 transition-colors"
           >
             {submitting && <Loader2 size={15} className="animate-spin" />}
             Post Job
