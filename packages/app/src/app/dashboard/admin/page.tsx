@@ -160,8 +160,8 @@ export default function AdminDashboard() {
             onClick={() => setTab(t)}
             className={`px-4 py-2 text-sm font-medium capitalize transition-colors ${
               tab === t
-                ? "border-b-2 text-[#f59e0b]" : "text-[#a0b0cc] hover:text-white"
-                : "text-gray-500 hover:text-gray-700"
+                ? "border-b-2 text-[#f59e0b]"
+                : "text-[#a0b0cc] hover:text-white"
             }`}
           >
             {t}

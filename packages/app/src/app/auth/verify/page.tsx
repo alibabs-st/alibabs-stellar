@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useRef, type FormEvent, type KeyboardEvent, useEffect } from "react";
+import { useState, useRef, type FormEvent, type KeyboardEvent, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
-export default function VerifyPage() {
+function VerifyForm() {
   const router = useRouter();
   const params = useSearchParams();
   const email = params.get("email") ?? "";
@@ -147,5 +147,13 @@ export default function VerifyPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function VerifyPage() {
+  return (
+    <Suspense>
+      <VerifyForm />
+    </Suspense>
   );
 }
