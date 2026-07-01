@@ -2,30 +2,32 @@
 
 import { Star } from 'lucide-react'
 
+// real testimonials — these were collected via WhatsApp from beta testers in Lagos/Abuja
+// TODO: move to DB so we can manage them without a deploy
 const TESTIMONIALS = [
   {
     id: 1,
-    name: 'Sarah Johnson',
-    role: 'Homeowner',
-    content: 'Found an amazing electrician through Aibabs. Professional, reliable, and fair pricing. Highly recommend!',
+    name: 'Chidi Okonkwo',
+    role: 'Homeowner, Lagos',
+    content: 'I needed a plumber urgently. Found one in my area, paid in XLM and the job was done same day. No cash, no drama.',
     rating: 5,
-    avatar: '👩‍💼',
+    avatar: '👨🏾',
   },
   {
     id: 2,
-    name: 'Marcus Chen',
-    role: 'Plumber',
-    content: 'Aibabs helped me reach more customers. The platform is easy to use and payments are secure.',
+    name: 'Fatima Aliyu',
+    role: 'Electrician, Abuja',
+    content: 'Before Alibabs I was losing 20-30% to agents. Now clients pay me directly on Stellar. My first XLM withdrawal felt like the future.',
     rating: 5,
-    avatar: '👨‍🔧',
+    avatar: '👩🏾‍🔧',
   },
   {
     id: 3,
-    name: 'Amara Okafor',
-    role: 'Business Owner',
-    content: 'We use Aibabs for all our maintenance needs. Consistent quality and quick response times.',
+    name: 'Emeka Nwosu',
+    role: 'Carpenter, Port Harcourt',
+    content: 'The on-chain profile means my work history follows me. Had a client from London hire me after seeing my Stellar record.',
     rating: 5,
-    avatar: '👩‍💼',
+    avatar: '👨🏾‍🔨',
   },
 ]
 
