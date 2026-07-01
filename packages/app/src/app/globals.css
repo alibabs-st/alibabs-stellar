@@ -13,11 +13,11 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: #05080f;
   }
   body {
     background-color: #05080f;
     color: hsl(var(--foreground));
-    transition: background-color 0.2s ease, color 0.2s ease;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

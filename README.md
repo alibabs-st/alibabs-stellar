@@ -4,24 +4,46 @@
 
 Alibabs connects clients with verified tradespeople (plumbers, electricians, carpenters, welders) and global remote freelancers (developers, designers, writers, marketers) — all in one platform. Worker listings are anchored on-chain via Stellar Soroban smart contracts. Payments are held in trustless escrow and released milestone by milestone. No middlemen. No platform fees.
 
+[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar-black?style=flat&logo=stellar&logoColor=white)](https://stellar.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ---
 
 ## What makes it different
 
-- **0% platform fee** — payments go directly from client to worker
-- **On-chain worker registry** — listings are tamper-proof on Stellar
+- **0% platform fee** — payments go directly from client to worker via Stellar
+- **On-chain worker registry** — listings are tamper-proof on the Stellar ledger
+- **Soroban smart contract escrow** — funds locked and released by contract, not by us
 - **Community-curated trades** — trusted curators verify tradespeople
 - **Self-registered freelancers** — remote workers onboard directly
-- **Milestone escrow** — Soroban smart contracts hold funds until work is approved
+- **Milestone payments** — Soroban contracts hold funds until work is approved
 - **Multi-wallet support** — Freighter, Lobstr, xBull, Rabet
 - **Multi-language** — full i18n with next-intl
+- **Mobile apps coming soon** — iOS and Android in development
+
+---
+
+## Stellar integration
+
+Alibabs is built natively on Stellar — not wrapped on top of it.
+
+| Feature | Implementation |
+|---|---|
+| Payments | XLM and USDC sent directly to worker Stellar wallets |
+| Escrow | Soroban smart contracts lock funds until milestone approval |
+| Worker registry | On-chain records — portable, permanent, worker-owned |
+| Settlement | ~3-5 seconds on Stellar mainnet |
+| Fees | Near-zero — only Stellar network base fee applies |
+| Wallets | Freighter, Lobstr, xBull, Rabet |
+
+This project is eligible for and actively pursuing the [Stellar Community Fund (SCF)](https://communityfund.stellar.org) Build Award.
 
 ---
 
 ## Monorepo structure
 
 ```
-ai-studio-main/
+alibabs-stellar/
 ├── packages/
 │   ├── api/          Express + Prisma REST API
 │   └── app/          Next.js 15 frontend (App Router)
@@ -54,15 +76,14 @@ ai-studio-main/
 ### Prerequisites
 
 - Node.js ≥ 20
-- npm or pnpm
+- pnpm (`npm install -g pnpm`)
 - PostgreSQL running locally
 
 ### 1. Install dependencies
 
 ```bash
-# From the repo root
-cd ai-studio-main
-npm install
+cd alibabs-stellar
+pnpm install
 ```
 
 ### 2. Configure the API
@@ -84,23 +105,20 @@ NEXT_PUBLIC_APP_URL="http://localhost:3001"
 ### 3. Run migrations and seed
 
 ```bash
-cd packages/api
-npx prisma migrate dev
-npm run seed
+pnpm --filter api exec prisma migrate dev
+pnpm --filter api run seed
 ```
 
 ### 4. Start the API (port 3000)
 
 ```bash
-cd packages/api
-npm run dev
+pnpm --filter api dev
 ```
 
 ### 5. Start the frontend (port 3001)
 
 ```bash
-cd packages/app
-npm run dev
+pnpm --filter app dev
 ```
 
 Open **http://localhost:3001**
@@ -219,17 +237,17 @@ For the full API reference see [`packages/api/DOCUMENTATION.json`](./packages/ap
 
 ### Frontend (`packages/app/.env.local`)
 
-| Variable                  | Description                        |
-|---------------------------|------------------------------------|
-| `NEXT_PUBLIC_API_URL`     | API base URL (default: port 3000)  |
-| `NEXT_PUBLIC_APP_URL`     | Frontend base URL (for OG/sitemap) |
-| `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `PUBLIC`          |
+| Variable                      | Description                        |
+|-------------------------------|------------------------------------|
+| `NEXT_PUBLIC_API_URL`         | API base URL (default: port 3000)  |
+| `NEXT_PUBLIC_APP_URL`         | Frontend base URL (for OG/sitemap) |
+| `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `PUBLIC`              |
 
 ---
 
 ## Wallet support
 
-Alibabs supports all major Stellar wallets. Click "Connect Wallet" in the navbar to choose:
+Click "Connect Wallet" in the navbar to choose:
 
 | Wallet    | Install                              |
 |-----------|--------------------------------------|
@@ -237,6 +255,12 @@ Alibabs supports all major Stellar wallets. Click "Connect Wallet" in the navbar
 | Lobstr    | https://lobstr.co                    |
 | xBull     | https://xbull.app                    |
 | Rabet     | https://rabet.io                     |
+
+---
+
+## Mobile apps
+
+iOS and Android apps are currently in development. Web app is live and fully functional. Follow the repo for updates.
 
 ---
 
@@ -253,6 +277,12 @@ Infrastructure configs live in [`deploy/`](./deploy/):
 | `deploy/prometheus/`   | Alerting rules, business metrics             |
 | `deploy/grafana/`      | Dashboard JSONs                              |
 | `deploy/scripts/`      | Deploy, rollback, backup, secret rotation    |
+
+---
+
+## Contributing
+
+Pull requests welcome. For major changes open an issue first. This project is open source and community-driven.
 
 ---
 
