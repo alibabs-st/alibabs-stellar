@@ -1,11 +1,13 @@
 # Alibabs
 
+[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar-black?style=flat&logo=stellar&logoColor=white)](https://stellar.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-red.svg)](SECURITY.md)
+
 > A decentralised global marketplace for skilled workers and freelancers, built on the Stellar blockchain.
 
 Alibabs connects clients with verified tradespeople (plumbers, electricians, carpenters, welders) and global remote freelancers (developers, designers, writers, marketers) — all in one platform. Worker listings are anchored on-chain via Stellar Soroban smart contracts. Payments are held in trustless escrow and released milestone by milestone. No middlemen. No platform fees.
-
-[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar-black?style=flat&logo=stellar&logoColor=white)](https://stellar.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
