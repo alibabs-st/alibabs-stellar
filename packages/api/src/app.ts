@@ -76,13 +76,16 @@ app.use('/api/recommendations', recommendationRoutes)
 app.use('/api/webhooks', webhookRoutes)
 app.use('/api/verifications', verificationRoutes)
 app.use('/api/audit', auditRoutes)
-app.use('/api', responseTimeRoutes)
 app.use('/api/workers', insuranceRoutes)
 app.use('/api/referrals', referralRoutes)
 app.use('/api/analytics', analyticsRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/freelance', freelancerRoutes)
+
+// Debug: confirm jobs route is alive
+app.get('/api/jobs-ping', (_req, res) => res.json({ ok: true }))
+app.use('/api', responseTimeRoutes)
 app.use('/api', vitalsRoutes)
 // ── Versioned routes (v1) ─────────────────────────────────────────────────────
 app.use('/api/v1/auth', authRoutes)
@@ -100,6 +103,7 @@ app.use('/api/v1/workers', insuranceRoutes)
 app.use('/api/v1/referrals', referralRoutes)
 app.use('/api/v1/payments', paymentRoutes)
 app.use('/api/v1/jobs', jobRoutes)
+app.use('/api/v1/freelance', freelancerRoutes)
 
 // ── Versioned routes (v2) ─────────────────────────────────────────────────────
 app.use('/api/v2/auth', authRoutes)
@@ -118,7 +122,7 @@ app.use('/api/v2/referrals', referralRoutes)
 app.use('/api/v2/payments', paymentRoutes)
 
 // ── Version endpoint ──────────────────────────────────────────────────────────
-app.get('/api/version', (_req, res) => {
+app.get('/api/version', async (_req, res) => {
   const { VERSION_CONFIG } = await import('./middleware/version.js')
   res.json({
     apiPackageVersion: API_VERSION,
@@ -129,7 +133,7 @@ app.get('/api/version', (_req, res) => {
   })
 })
 
-app.get('/api/v1/version', (_req, res) => {
+app.get('/api/v1/version', async (_req, res) => {
   const { VERSION_CONFIG } = await import('./middleware/version.js')
   res.json({
     version: API_VERSION,
@@ -141,7 +145,7 @@ app.get('/api/v1/version', (_req, res) => {
   })
 })
 
-app.get('/api/v2/version', (_req, res) => {
+app.get('/api/v2/version', async (_req, res) => {
   const { VERSION_CONFIG } = await import('./middleware/version.js')
   res.json({
     version: API_VERSION,
@@ -153,7 +157,7 @@ app.get('/api/v2/version', (_req, res) => {
   })
 })
 
-app.get('/api/v1/versions', (_req, res) => {
+app.get('/api/v1/versions', async (_req, res) => {
   const { VERSION_CONFIG } = await import('./middleware/version.js')
   const versionInfo = Array.from(VERSION_CONFIG.supported).map(v => ({
     version: v,
@@ -168,7 +172,7 @@ app.get('/api/v1/versions', (_req, res) => {
   })
 })
 
-app.get('/api/v2/versions', (_req, res) => {
+app.get('/api/v2/versions', async (_req, res) => {
   const { VERSION_CONFIG } = await import('./middleware/version.js')
   const versionInfo = Array.from(VERSION_CONFIG.supported).map(v => ({
     version: v,
@@ -198,11 +202,8 @@ app.put('/api/admin/rollout', updateRolloutEndpoint)
 app.put('/api/v1/admin/rollout', updateRolloutEndpoint)
 app.put('/api/v2/admin/rollout', updateRolloutEndpoint)
 
-// ── Redirect unversioned /api/* → /api/v1/* with deprecation headers ──────────
-app.use('/api', deprecationWarning, (req, res) => {
-  const target = `/api/v1${req.path}${req.search ?? (Object.keys(req.query).length ? '?' + new URLSearchParams(req.query as any).toString() : '')}`
-  res.redirect(301, target)
-})
+// ── Fallback: redirect unversioned to v1 (only for unknown paths) ─────────────
+// app.use('/api', deprecationWarning, ...) — disabled: causes redirect loops
 
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' })

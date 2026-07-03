@@ -129,8 +129,15 @@ export async function registerUser({ email, password, firstName, lastName }: Reg
     data: { verificationToken: hash, verificationTokenExpiry: expiry },
   })
 
-  sendVerificationEmail(email, firstName, raw).catch((err) =>
-    logger.error('Failed to send verification email', err, { email, userId: user.id }),
+  // Send OTP code instead of a link — works without a custom domain
+  const { code, hash: otpHash, expiry: otpExpiry } = generateOtp()
+  await db.user.update({
+    where: { id: user.id },
+    data: { verificationToken: otpHash, verificationTokenExpiry: otpExpiry },
+  })
+  const { sendOtpEmail } = await import('../mailer/index.js')
+  sendOtpEmail(email, firstName, code).catch((err) =>
+    logger.error('Failed to send OTP email', err, { email, userId: user.id }),
   )
 
   logger.info('User registered successfully', { userId: user.id, email })
