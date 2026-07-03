@@ -286,6 +286,33 @@ Pull requests welcome. For major changes open an issue first. This project is op
 
 ---
 
+## Code of Conduct
+
+This project follows the [Contributor Covenant](https://www.contributor-covenant.org) Code of Conduct. By participating you agree to uphold a welcoming and respectful environment.
+
+In short:
+- Be respectful and inclusive
+- No harassment, discrimination, or personal attacks
+- Constructive feedback only
+- Report violations to the maintainers
+
+See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the full text.
+
+---
+
+## Security
+
+We take security seriously. If you discover a vulnerability:
+
+- **Do not** open a public GitHub issue
+- Email the maintainers directly or use GitHub's private vulnerability reporting
+- Include steps to reproduce, impact, and any suggested fixes
+- We aim to respond within 48 hours and patch critical issues within 7 days
+
+See [SECURITY.md](./SECURITY.md) for the full disclosure policy.
+
+---
+
 ## License
 
-MIT
+MIT — see [LICENSE](./LICENSE) for full text.

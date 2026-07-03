@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, BadgeCheck } from "lucide-react";
 import type { Worker, Category, ApiResponse } from "@/types";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
   description: "Hire remote developers, designers, writers, marketers and more from around the world.",
 };
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+const API = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
 
 async function fetchFreelancers(params: Record<string, string>) {
   try {
@@ -35,117 +37,152 @@ async function fetchRemoteCategories(): Promise<Category[]> {
 }
 
 interface PageProps {
-  searchParams: Promise<{ category?: string; search?: string; minRating?: string; page?: string }>
+  searchParams: Promise<{ category?: string; search?: string; page?: string }>
 }
+
+const REMOTE_CATEGORY_NAMES = [
+  "Software Development", "Design & Creative", "Writing & Content",
+  "Digital Marketing", "Data & Analytics", "Video & Animation", "Translation & Localization",
+];
 
 export default async function FreelancePage({ searchParams }: PageProps) {
   const sp = await searchParams;
   const params: Record<string, string> = { limit: "20", page: sp.page ?? "1" };
   if (sp.category) params.category = sp.category;
   if (sp.search) params.search = sp.search;
-  if (sp.minRating) params.minRating = sp.minRating;
 
   const [freelancers, categories] = await Promise.all([
     fetchFreelancers(params),
     fetchRemoteCategories(),
   ]);
 
-  const REMOTE_CATEGORY_NAMES = [
-    "Software Development", "Design & Creative", "Writing & Content",
-    "Digital Marketing", "Data & Analytics", "Video & Animation", "Translation & Localization",
-  ];
   const remoteCategories = categories.filter(c => REMOTE_CATEGORY_NAMES.includes(c.name));
 
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-50">
+      <main style={{ background: "#05080f", minHeight: "100vh" }}>
+
         {/* Hero */}
-        <div className="bg-gradient-to-br from-gold-dark to-crimson px-4 py-16 text-center text-white">
-          <h1 className="text-4xl font-bold tracking-tight">Global Freelance Marketplace</h1>
-          <p className="mt-3 text-lg text-blue-100">
-            Hire talented freelancers from anywhere in the world, paid on Stellar
-          </p>
-          <form method="GET" className="mx-auto mt-8 flex max-w-xl gap-2">
-            <input
-              name="search"
-              defaultValue={sp.search ?? ""}
-              placeholder="Search by skill or name…"
-              className="flex-1 rounded-lg px-4 py-3 text-gray-900 outline-none shadow"
-            />
-            <button type="submit" className="rounded-lg bg-white px-6 py-3 font-semibold text-gold shadow hover:bg-gold-muted transition-colors">
-              Search
-            </button>
-          </form>
-        </div>
+        <section
+          className="relative px-4 py-20 text-center overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #1a0f00 0%, #2d1a00 40%, #0a0600 100%)" }}
+        >
+          <div className="pointer-events-none absolute inset-0" style={{
+            background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(251,191,36,0.12) 0%, transparent 80%)"
+          }} />
+          <div className="relative mx-auto max-w-3xl">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-sm mb-6 transition-colors hover:text-white" style={{ color: "#a0b0cc" }}>
+              <ArrowLeft size={14} /> Back to Home
+            </Link>
+            <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Global Freelance <span style={{ color: "#fbbf24" }}>Marketplace</span>
+            </h1>
+            <p className="mt-4 text-lg" style={{ color: "rgba(251,191,36,0.65)" }}>
+              Hire talented remote freelancers from anywhere — paid instantly on Stellar
+            </p>
+            <form method="GET" className="mx-auto mt-8 flex max-w-xl gap-2">
+              <input
+                name="search"
+                defaultValue={sp.search ?? ""}
+                placeholder="Search by skill or name…"
+                className="flex-1 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(251,191,36,0.3)",
+                  color: "white",
+                }}
+              />
+              <button
+                type="submit"
+                className="rounded-xl px-6 py-3 text-sm font-semibold text-[#05080f] transition-all hover:brightness-110"
+                style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}
+              >
+                Search
+              </button>
+            </form>
+          </div>
+        </section>
 
         <div className="mx-auto max-w-7xl px-4 py-10">
+
           {/* Category pills */}
           <div className="mb-8 flex flex-wrap gap-2">
-            <Link
-              href="/freelance"
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${!sp.category ? "bg-gold text-white border-gold" : "bg-white text-gray-600 hover:border-gold/50"}`}
-            >
+            <Link href="/freelance"
+              className="rounded-full px-4 py-1.5 text-xs font-semibold transition-all"
+              style={!sp.category
+                ? { background: "linear-gradient(135deg,#fbbf24,#f59e0b)", color: "#05080f" }
+                : { background: "#0c1220", border: "1px solid #1e2a42", color: "#a0b0cc" }}>
               All
             </Link>
             {remoteCategories.map(c => (
-              <Link
-                key={c.id}
-                href={`/freelance?category=${c.id}`}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${sp.category === c.id ? "bg-gold text-white border-gold" : "bg-white text-gray-600 hover:border-gold/50"}`}
-              >
+              <Link key={c.id} href={`/freelance?category=${c.id}`}
+                className="rounded-full px-4 py-1.5 text-xs font-semibold transition-all"
+                style={sp.category === c.id
+                  ? { background: "linear-gradient(135deg,#fbbf24,#f59e0b)", color: "#05080f" }
+                  : { background: "#0c1220", border: "1px solid #1e2a42", color: "#a0b0cc" }}>
                 {c.icon} {c.name}
               </Link>
             ))}
           </div>
 
-          {/* CTA for workers */}
-          <div className="mb-8 flex items-center justify-between rounded-xl border border-gold/20 bg-gold-muted px-5 py-4">
+          {/* CTA banner */}
+          <div className="mb-8 flex items-center justify-between rounded-2xl px-6 py-5"
+            style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.2)" }}>
             <div>
-              <p className="font-semibold text-gold">Offer your services globally</p>
-              <p className="text-sm text-gold/70">Create a freelancer profile and get hired from anywhere</p>
+              <p className="font-semibold text-white">Offer your services globally</p>
+              <p className="text-sm mt-0.5" style={{ color: "#a0b0cc" }}>
+                Create a freelancer profile and get hired from anywhere — 0% fees
+              </p>
             </div>
-            <Link
-              href="/freelance/register"
-              className="rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-surface-base hover:bg-gold-dark transition-colors whitespace-nowrap"
-            >
+            <Link href="/freelance/register"
+              className="rounded-xl px-5 py-2.5 text-sm font-semibold text-[#05080f] transition-all hover:brightness-110 whitespace-nowrap"
+              style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
               Become a Freelancer
             </Link>
           </div>
 
           {/* Results */}
           {freelancers.length === 0 ? (
-            <div className="py-24 text-center text-gray-400">
-              <p className="text-lg font-medium">No freelancers found</p>
-              <p className="mt-1 text-sm">Try a different search or category</p>
+            <div className="py-24 text-center">
+              <p className="text-lg font-medium text-white">No freelancers found</p>
+              <p className="mt-1 text-sm" style={{ color: "#a0b0cc" }}>Try a different search or category</p>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {freelancers.map(w => (
-                <Link
-                  key={w.id}
-                  href={`/workers/${w.id}`}
-                  className="group rounded-xl border bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
-                >
+                <Link key={w.id} href={`/workers/${w.id}`}
+                  className="group flex flex-col gap-4 rounded-xl p-5 transition-all hover:-translate-y-1 hover:border-[#2d1f00]"
+                  style={{ background: "#0c1220", border: "1px solid #1e2a42" }}>
                   <div className="flex items-center gap-3">
                     {w.avatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={w.avatar} alt={w.name} className="h-12 w-12 rounded-full object-cover" />
+                      <Image src={w.avatar} alt={w.name} width={48} height={48}
+                        className="rounded-full object-cover shrink-0" unoptimized />
                     ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-muted text-gold font-bold text-lg">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-bold text-lg text-[#05080f]"
+                        style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)" }}>
                         {w.name.slice(0, 2).toUpperCase()}
                       </div>
                     )}
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-gray-900 group-hover:text-gold transition-colors">{w.name}</p>
-                      <p className="truncate text-xs text-gray-500">{w.category.name}</p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1">
+                        <p className="truncate font-semibold text-white group-hover:text-[#fbbf24] transition-colors">{w.name}</p>
+                        {w.isVerified && <BadgeCheck size={14} className="shrink-0" style={{ color: "#fbbf24" }} />}
+                      </div>
+                      <p className="truncate text-xs mt-0.5" style={{ color: "#a0b0cc" }}>{w.category.name}</p>
                     </div>
                   </div>
-                  {w.bio && <p className="mt-3 line-clamp-2 text-sm text-gray-500">{w.bio}</p>}
-                  <div className="mt-3 flex items-center justify-between text-xs text-gray-400">
-                    {w.isVerified && <span className="text-gold font-medium">✓ Verified</span>}
+                  {w.bio && (
+                    <p className="text-sm line-clamp-2 leading-relaxed" style={{ color: "#a0b0cc" }}>{w.bio}</p>
+                  )}
+                  <div className="mt-auto flex items-center justify-between text-xs">
+                    {w.hourlyRate && (
+                      <span style={{ color: "#fbbf24" }} className="font-semibold">
+                        ₦{w.hourlyRate.toLocaleString()}/hr
+                      </span>
+                    )}
                     {w.averageRating != null && (
-                      <span className="ml-auto">★ {w.averageRating.toFixed(1)}</span>
+                      <span style={{ color: "#a0b0cc" }}>★ {w.averageRating.toFixed(1)}</span>
                     )}
                   </div>
                 </Link>

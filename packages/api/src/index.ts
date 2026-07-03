@@ -17,6 +17,12 @@ import workerRoutes from './routes/workers.js'
 import portfolioRoutes from './routes/portfolio.js'
 import reviewRoutes from './routes/reviews.js'
 import subscriptionRoutes from './routes/subscriptions.js'
+import jobRoutes from './routes/jobs.js'
+import freelancerRoutes from './routes/freelancer.js'
+import adminRoutes from './routes/admin.js'
+import userRoutes from './routes/users.js'
+import paymentRoutes from './routes/payments.js'
+import vitalsRoutes from './routes/vitals.js'
 import { startReminderScheduler } from './services/reminder.service.js'
 import { startHorizonPoller } from './services/horizon-poller.service.js'
 import { metricsRecorder } from './monitoring/business-metrics.js'
@@ -32,15 +38,7 @@ const connectSrc = ["'self'", ...allowedOrigins]
 
 app.disable('x-powered-by')
 app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:'],
-      connectSrc,
-    },
-  },
+  contentSecurityPolicy: false,
   hsts: {
     maxAge: 31_536_000,
     includeSubDomains: true,
@@ -62,6 +60,12 @@ app.use('/api/workers', workerRoutes)
 app.use('/api/workers/:workerId/portfolio', portfolioRoutes)
 app.use('/api/workers/:workerId/reviews', reviewRoutes)
 app.use('/api/subscriptions', subscriptionRoutes)
+app.use('/api/jobs', jobRoutes)
+app.use('/api/freelance', freelancerRoutes)
+app.use('/api/admin', adminRoutes)
+app.use('/api/users', userRoutes)
+app.use('/api/payments', paymentRoutes)
+app.use('/api', vitalsRoutes)
 
 // Global error handler - must be last
 app.use(errorHandler)
