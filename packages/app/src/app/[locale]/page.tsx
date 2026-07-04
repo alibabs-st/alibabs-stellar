@@ -8,6 +8,7 @@ import Categories, { CategoriesSkeleton } from '@/features/landing-page/Categori
 import HowItWorks from '@/features/landing-page/HowItWorks'
 import FeaturedWorkers, { FeaturedWorkersSkeleton } from '@/features/landing-page/FeaturedWorkers'
 import Testimonials from '@/features/landing-page/Testimonials'
+import TrustBar from '@/features/landing-page/TrustBar'
 import SplashScreen from '@/components/SplashScreen'
 
 export const metadata: Metadata = {
@@ -163,26 +164,7 @@ function StellarSection() {
   );
 }
 
-function TrustBar() {
-  const stats = [
-    { value: "0%", label: "Platform fee" },
-    { value: "3s", label: "Settlement time" },
-    { value: "500+", label: "Verified workers" },
-    { value: "On-chain", label: "Worker registry" },
-  ];
-  return (
-    <section style={{ background: "#0c1220", borderTop: "1px solid #1e2a42", borderBottom: "1px solid #1e2a42" }}>
-      <div className="mx-auto max-w-5xl px-4 py-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
-        {stats.map(({ value, label }) => (
-          <div key={label} className="flex flex-col items-center text-center gap-1">
-            <span className="text-2xl font-black" style={{ color: "#fbbf24" }}>{value}</span>
-            <span className="text-xs font-medium uppercase tracking-wider" style={{ color: "#a0b0cc" }}>{label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+
 
 function CtaBanner() {
   return (
