@@ -42,8 +42,17 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
 
           {/* Wordmark */}
-          <Link href="/" className="text-2xl font-black tracking-tight text-white">
-            Ali<span style={{ color: GOLD }}>babs</span>
+          <Link href="/" className="flex items-center">
+            <span className="text-2xl font-black tracking-tight leading-none">
+              <span style={{ color: "#fbbf24" }}>A</span>
+              <span className="text-white">li</span>
+              <span style={{
+                background: "linear-gradient(135deg, #fbbf24, #dc2626)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}>babs</span>
+            </span>
           </Link>
 
           {/* Desktop nav */}
@@ -172,7 +181,16 @@ export default function Navbar() {
           <div className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col shadow-2xl"
             style={{ background: SURFACE, borderLeft: `1px solid ${BORDER}` }}>
             <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
-              <span className="text-lg font-black text-white">Ali<span style={{ color: GOLD }}>babs</span></span>
+              <span className="text-lg font-black tracking-tight leading-none">
+                <span style={{ color: "#fbbf24" }}>A</span>
+                <span className="text-white">li</span>
+                <span style={{
+                  background: "linear-gradient(135deg, #fbbf24, #dc2626)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}>babs</span>
+              </span>
               <div className="flex items-center gap-1">
                 <ThemeToggle />
                 <button onClick={() => setMobileOpen(false)} className="rounded-lg p-2 hover:bg-[#0f1628]" style={{ color: T2 }}>

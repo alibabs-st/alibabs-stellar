@@ -8,7 +8,7 @@ interface Category {
 }
 
 async function getCategories(): Promise<Category[]> {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+  const base = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
   try {
     const res = await fetch(`${base}/categories`, { cache: "force-cache" });
     if (!res.ok) return [];
@@ -39,7 +39,7 @@ export default async function Categories() {
               {cat.icon && <span className="text-3xl">{cat.icon}</span>}
               <span className="text-sm font-semibold text-white">{cat.name}</span>
               <span className="rounded-full px-2 py-0.5 text-xs" style={{ background: "rgba(245,158,11,0.12)", color: "#fbbf24" }}>
-                {cat._count.workers} workers
+                {cat._count?.workers ?? 0} workers
               </span>
             </Link>
           ))}

@@ -73,13 +73,18 @@ export async function listWorkers(req: Request, res: Response) {
       where,
       ...(cursor ? { cursor: { id: String(cursor) }, skip: 1 } : {}),
       take: limitNum + 1,
-      include: { category: true, curator: true },
+      include: { category: true, curator: true, location: true },
       orderBy: { createdAt: 'desc' },
     })
     const data = rows.slice(0, limitNum)
 
     return res.json({
-      data: WorkerCollection(data as any),
+      data: data.map((w: any) => ({
+        ...w,
+        searchVector: undefined,
+        location: w.location ? [w.location.city, w.location.state, w.location.country].filter(Boolean).join(', ') : null,
+        curator: w.curator ? { id: w.curator.id, firstName: w.curator.firstName, lastName: w.curator.lastName, avatar: w.curator.avatar } : null,
+      })),
       nextCursor: rows.length > limitNum ? data[data.length - 1]?.id ?? null : null,
       limit: limitNum,
       status: 'success',

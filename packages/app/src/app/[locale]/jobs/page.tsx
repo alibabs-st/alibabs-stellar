@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { Search, SlidersHorizontal, Plus, Briefcase, Clock, DollarSign, Zap } from "lucide-react";
+import { Search, SlidersHorizontal, Plus, Briefcase, Clock, DollarSign, Zap, ArrowLeft } from "lucide-react";
 import { getJobs, getCategories } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
@@ -123,6 +123,9 @@ export default function JobsPage() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm mb-2 transition-colors hover:text-white" style={{ color: "#a0b0cc" }}>
+            <ArrowLeft size={14} /> Back to Home
+          </Link>
           <h1 className="text-2xl font-bold text-gray-900">Job Board</h1>
           <p className="mt-0.5 text-sm text-gray-500">Find skilled-work opportunities near you</p>
         </div>

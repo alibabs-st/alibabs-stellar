@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import WorkersViewToggle from "@/components/WorkersViewToggle";
 import WorkersFilterPanel from "@/components/WorkersFilterPanel";
 import type { Worker, Category, ApiResponse } from "@/types";
@@ -8,7 +11,7 @@ export const metadata: Metadata = {
   description: "Find skilled tradespeople and global freelancers — plumbers, electricians, developers, designers and more.",
 };
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+const API = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
 
 async function fetchWorkers(params: Record<string, string>) {
   const qs = new URLSearchParams(params).toString();
@@ -58,14 +61,19 @@ export default async function WorkersPage({ searchParams }: PageProps) {
   return (
     <div className="min-h-screen" style={{ background: "#05080f" }}>
       <div className="mx-auto max-w-7xl px-4 py-10">
-        {/* Pull-tab drawer — fixed to left edge */}
-        <WorkersFilterPanel
-          categories={categories}
-          defaults={sp}
-          hasFilters={hasFilters}
-        />
+        {/* Horizontal filter bar */}
+        <Suspense>
+          <WorkersFilterPanel
+            categories={categories}
+            defaults={sp}
+            hasFilters={hasFilters}
+          />
+        </Suspense>
 
         <div className="mb-8">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm mb-3 transition-colors hover:text-white" style={{ color: "#a0b0cc" }}>
+            <ArrowLeft size={14} /> Back to Home
+          </Link>
           <h1 className="text-2xl font-bold text-white">Browse Workers</h1>
           <p className="mt-1 text-sm" style={{ color: "#a0b0cc" }}>
             {workers.length > 0

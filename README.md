@@ -1,11 +1,13 @@
 # Alibabs
 
+[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar-black?style=flat&logo=stellar&logoColor=white)](https://stellar.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-red.svg)](SECURITY.md)
+
 > A decentralised global marketplace for skilled workers and freelancers, built on the Stellar blockchain.
 
 Alibabs connects clients with verified tradespeople (plumbers, electricians, carpenters, welders) and global remote freelancers (developers, designers, writers, marketers) — all in one platform. Worker listings are anchored on-chain via Stellar Soroban smart contracts. Payments are held in trustless escrow and released milestone by milestone. No middlemen. No platform fees.
-
-[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar-black?style=flat&logo=stellar&logoColor=white)](https://stellar.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -286,6 +288,33 @@ Pull requests welcome. For major changes open an issue first. This project is op
 
 ---
 
+## Code of Conduct
+
+This project follows the [Contributor Covenant](https://www.contributor-covenant.org) Code of Conduct. By participating you agree to uphold a welcoming and respectful environment.
+
+In short:
+- Be respectful and inclusive
+- No harassment, discrimination, or personal attacks
+- Constructive feedback only
+- Report violations to the maintainers
+
+See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the full text.
+
+---
+
+## Security
+
+We take security seriously. If you discover a vulnerability:
+
+- **Do not** open a public GitHub issue
+- Email the maintainers directly or use GitHub's private vulnerability reporting
+- Include steps to reproduce, impact, and any suggested fixes
+- We aim to respond within 48 hours and patch critical issues within 7 days
+
+See [SECURITY.md](./SECURITY.md) for the full disclosure policy.
+
+---
+
 ## License
 
-MIT
+MIT — see [LICENSE](./LICENSE) for full text.

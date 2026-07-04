@@ -10,6 +10,19 @@ import { workerRepository } from '../repositories/worker.repository.js'
 const logger = createServiceLogger('WorkerService')
 const workerInclude = { category: true, curator: true } as const
 
+// searchVector is an unsupported tsvector type — must be omitted from all queries
+const workerSelect = {
+  id: true, name: true, bio: true, avatar: true,
+  imageThumb: true, imageMedium: true, imageFull: true,
+  phone: true, email: true, walletAddress: true,
+  isActive: true, isVerified: true, stellarContractId: true,
+  workMode: true, timezone: true, spokenLanguages: true,
+  hourlyRate: true, categoryId: true, curatorId: true,
+  ownerId: true, locationId: true,
+  createdAt: true, updatedAt: true, deletedAt: true,
+  category: true, curator: true, location: true,
+} as const
+
 const VALID_LANG_CONFIGS = new Set([
   'simple', 'english', 'french', 'german', 'spanish',
   'portuguese', 'italian', 'dutch', 'russian', 'arabic',
@@ -107,7 +120,7 @@ export async function listWorkers(opts: {
   // 'rating' sort is handled post-query since it requires aggregation
 
   const [data, total] = await Promise.all([
-    db.worker.findMany({ where, skip: (page - 1) * limit, take: limit, include: workerInclude, orderBy }),
+    db.worker.findMany({ where, skip: (page - 1) * limit, take: limit, select: workerSelect, orderBy }),
     db.worker.count({ where }),
   ])
 
@@ -260,14 +273,14 @@ async function listWorkersFullText(opts: FtsOpts) {
 // ── CRUD helpers ──────────────────────────────────────────────────────────────
 
 export async function getWorker(id: string) {
-  const worker = await db.worker.findUnique({ where: { id, deletedAt: null }, include: workerInclude })
+  const worker = await db.worker.findUnique({ where: { id, deletedAt: null }, select: workerSelect })
   if (!worker) throw new AppError('Not found', 404)
   return formatWorker(worker)
 }
 
 export async function createWorker(data: CreateWorkerBody, curatorId: string) {
   logger.debug('Creating worker', { curatorId, name: data.name })
-  const worker = await db.worker.create({ data: { ...data, curatorId } as any, include: workerInclude })
+  const worker = await db.worker.create({ data: { ...data, curatorId } as any, select: workerSelect })
   publishEvent('worker.created', { worker: formatWorker(worker) }).catch(() => {})
   appEvents.emit('worker.created', { workerId: worker.id, curatorId })
   logger.info('Worker created successfully', { workerId: worker.id, curatorId })
@@ -276,7 +289,7 @@ export async function createWorker(data: CreateWorkerBody, curatorId: string) {
 
 export async function updateWorker(id: string, data: UpdateWorkerBody) {
   logger.debug('Updating worker', { workerId: id })
-  const worker = await db.worker.update({ where: { id }, data: data as any, include: workerInclude })
+  const worker = await db.worker.update({ where: { id }, data: data as any, select: workerSelect })
   publishEvent('worker.updated', { worker: formatWorker(worker) }).catch(() => {})
   appEvents.emit('worker.updated', { workerId: id, curatorId: worker.curatorId })
   logger.info('Worker updated successfully', { workerId: id })
@@ -302,7 +315,7 @@ export async function restoreWorker(id: string) {
     logger.warn('Restore failed: worker is not deleted', { workerId: id })
     throw new AppError('Worker is not deleted', 400)
   }
-  const restored = await db.worker.update({ where: { id }, data: { deletedAt: null }, include: workerInclude })
+  const restored = await db.worker.update({ where: { id }, data: { deletedAt: null }, select: workerSelect })
   return formatWorker(restored)
 }
 
@@ -312,7 +325,7 @@ export async function toggleWorker(id: string) {
   const updated = await db.worker.update({
     where: { id },
     data: { isActive: !worker.isActive },
-    include: workerInclude,
+    select: workerSelect,
   })
   appEvents.emit('worker.toggled', { workerId: id, isActive: updated.isActive })
   return formatWorker(updated)

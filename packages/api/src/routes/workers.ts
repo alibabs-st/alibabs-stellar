@@ -36,7 +36,7 @@ async function showWorkerWithRatings(req: Request, res: Response) {
   const [worker, rating] = await Promise.all([
     db.worker.findUnique({
       where: { id: req.params.id },
-      include: { category: true, portfolio: { orderBy: { order: 'asc' } } },
+      include: { category: true, portfolioItems: { orderBy: { order: 'asc' } } },
     }),
     db.review.aggregate({
       where: { workerId: req.params.id },
