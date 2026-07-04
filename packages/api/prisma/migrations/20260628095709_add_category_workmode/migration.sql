@@ -20,7 +20,7 @@ CREATE TYPE "MilestoneStatus" AS ENUM ('pending', 'in_progress', 'pending_review
 ALTER TABLE "Worker" DROP CONSTRAINT "Worker_curatorId_fkey";
 
 -- DropIndex
-DROP INDEX "PushSubscription_userId_endpoint_key";
+DROP INDEX IF EXISTS "PushSubscription_userId_endpoint_key";
 
 -- AlterTable
 ALTER TABLE "Category" ADD COLUMN     "workMode" "WorkMode" NOT NULL DEFAULT 'in_person';
