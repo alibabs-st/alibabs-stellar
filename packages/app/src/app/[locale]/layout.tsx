@@ -3,15 +3,12 @@ import { AuthProvider } from "@/context/AuthContext";
 import { WalletProvider } from "@/context/WalletContext";
 import { CompareProvider } from "@/context/CompareContext";
 import { NotificationProvider } from "@/context/NotificationContext";
-import { OnboardingProvider } from "@/context/OnboardingContext";
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import CompareDrawer from "@/components/CompareDrawer";
-import OnboardingTour from "@/components/OnboardingTour";
 import WebVitalsReporter from "@/components/WebVitalsReporter";
 import OfflineBanner from "@/components/OfflineBanner";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import ToasterClient from "@/components/ToasterClient";
 
 export default async function LocaleLayout({
@@ -30,22 +27,18 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <AuthProvider>
             <WalletProvider>
-              <OnboardingProvider>
-                <NotificationProvider>
-                  <CompareProvider>
-                    <OfflineBanner />
-                    <ServiceWorkerRegister />
-                    <WebVitalsReporter />
-                    <div className="pb-16 md:pb-0">
-                      {children}
-                    </div>
-                    <CompareDrawer />
-                    <OnboardingTour />
-                    <PushNotificationPrompt />
-                    <ToasterClient />
-                  </CompareProvider>
-                </NotificationProvider>
-              </OnboardingProvider>
+              <NotificationProvider>
+                <CompareProvider>
+                  <OfflineBanner />
+                  <ServiceWorkerRegister />
+                  <WebVitalsReporter />
+                  <div className="pb-16 md:pb-0">
+                    {children}
+                  </div>
+                  <CompareDrawer />
+                  <ToasterClient />
+                </CompareProvider>
+              </NotificationProvider>
             </WalletProvider>
           </AuthProvider>
         </NextIntlClientProvider>

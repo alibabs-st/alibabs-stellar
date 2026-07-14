@@ -1,6 +1,8 @@
 import type { Category } from '@prisma/client'
 
-export function CategoryResource(category: Category) {
+type CategoryWithCount = Category & { _count?: { workers: number } }
+
+export function CategoryResource(category: CategoryWithCount) {
   return {
     id: category.id,
     name: category.name,
@@ -8,9 +10,10 @@ export function CategoryResource(category: Category) {
     icon: category.icon,
     createdAt: category.createdAt,
     updatedAt: category.updatedAt,
+    _count: { workers: category._count?.workers ?? 0 },
   }
 }
 
-export function CategoryCollection(categories: Category[]) {
+export function CategoryCollection(categories: CategoryWithCount[]) {
   return categories.map(CategoryResource)
 }

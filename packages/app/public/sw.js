@@ -1,4 +1,4 @@
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const CACHE_NAME = `Alibabs-v${CACHE_VERSION}`;
 const SHELL_CACHE = `Alibabs-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = `Alibabs-data-v${CACHE_VERSION}`;
@@ -71,8 +71,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: cache-first
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.match(/\.(woff2?|css|js)$/)) {
+  // Static assets (_next/static): skip — Next.js uses content hashing,
+  // browser cache handles these correctly. Never SW-cache JS chunks.
+  if (url.pathname.startsWith("/_next/static/")) {
+    return; // let browser handle natively
+  }
+
+  // CSS/fonts: cache-first
+  if (url.pathname.match(/\.(woff2?|css)$/)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
   }
 });

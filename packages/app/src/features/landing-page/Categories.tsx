@@ -10,7 +10,7 @@ interface Category {
 async function getCategories(): Promise<Category[]> {
   const base = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
   try {
-    const res = await fetch(`${base}/categories`, { cache: "force-cache" });
+    const res = await fetch(`${base}/categories`, { cache: "no-store" });
     if (!res.ok) return [];
     const json = await res.json();
     return json.data ?? [];
