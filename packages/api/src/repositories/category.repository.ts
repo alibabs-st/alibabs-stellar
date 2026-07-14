@@ -11,12 +11,20 @@ export interface ICategoryRepository extends IRepository<Category, Prisma.Catego
 // ── Prisma implementation ─────────────────────────────────────────────────────
 
 export class CategoryRepository implements ICategoryRepository {
-  async findById(id: string): Promise<Category | null> {
-    return db.category.findUnique({ where: { id } })
+  async findById(id: string) {
+    return db.category.findUnique({
+      where: { id },
+      include: { _count: { select: { workers: true } } },
+    })
   }
 
-  async findAll(opts: { skip?: number; take?: number } = {}): Promise<Category[]> {
-    return db.category.findMany({ skip: opts.skip, take: opts.take, orderBy: { name: 'asc' } })
+  async findAll(opts: { skip?: number; take?: number } = {}) {
+    return db.category.findMany({
+      skip: opts.skip,
+      take: opts.take,
+      orderBy: { name: 'asc' },
+      include: { _count: { select: { workers: true } } },
+    })
   }
 
   async findByName(name: string): Promise<Category | null> {

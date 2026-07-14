@@ -25,10 +25,13 @@ const nextConfig = {
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        "@stellar/freighter-api": new URL('./src/lib/freighter-stub.ts', import.meta.url).pathname,
+      };
       config.resolve.fallback = {
         ...config.resolve.fallback,
         "sodium-native": false,
-        "@stellar/freighter-api": false,
         fs: false,
         net: false,
         tls: false,

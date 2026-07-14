@@ -67,7 +67,6 @@ export default function OnboardingModal({
           <div
             className="h-full transition-all duration-300"
             style={{ width: `${progress}%`, background: "linear-gradient(90deg,#fbbf24,#f59e0b)" }}
-            style={{ width: `${progress}%` }}
           />
         </div>
 

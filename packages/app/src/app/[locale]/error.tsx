@@ -30,6 +30,13 @@ export default function Error({
       <p className="mt-3 max-w-sm text-sm" style={{ color: "#a0b0cc" }}>
         An unexpected error occurred. Our team has been notified.
       </p>
+      {/* Temporary debug — remove after fixing */}
+      <pre className="mt-4 max-w-lg rounded-xl p-4 text-left text-xs text-red-300 overflow-auto"
+        style={{ background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)" }}>
+        {error?.message}
+        {"\n"}
+        {error?.stack}
+      </pre>
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
         <button
           onClick={reset}

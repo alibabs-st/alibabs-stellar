@@ -11,7 +11,7 @@ interface Worker {
 async function getFeaturedWorkers(): Promise<Worker[]> {
   const base = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
   try {
-    const res = await fetch(`${base}/workers?limit=6`, { cache: "force-cache" });
+    const res = await fetch(`${base}/workers?limit=6`, { cache: "no-store" });
     if (!res.ok) return [];
     const json = await res.json();
     return json.data ?? [];
