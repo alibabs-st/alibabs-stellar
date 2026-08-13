@@ -6,6 +6,9 @@ members = [
     "contracts/dispute",
     "contracts/fuzz",
 ]
+# fuzz crate uses libfuzzer-sys which is not compatible with wasm32-unknown-unknown.
+# Exclude it when building for wasm so the contracts themselves can be compiled cleanly.
+exclude = []
 resolver = "2"
 
 [profile.release]

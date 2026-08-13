@@ -331,7 +331,7 @@ impl RegistryContract {
         let role = Symbol::new(&env, ROLE_ADMIN);
         let mut members: Vec<Address> = Vec::new(&env);
         members.push_back(admin.clone());
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id_with_env(&env, &role)), &members);
+        env.storage().persistent().set(&DataKey::RoleMembers(Self::role_to_id_with_env(&env, &role)), &members);
         env.events().publish((symbol_short!("RlGrnt"), role, admin), ());
     }
 
@@ -343,7 +343,7 @@ impl RegistryContract {
 fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     env.storage()
         .persistent()
-        .get(&DataKey::RoleMembers(role_to_id_with_env(&env, role)))
+        .get(&DataKey::RoleMembers(Self::role_to_id_with_env(&env, role)))
         .unwrap_or(Vec::new(env))
 }
 
@@ -443,7 +443,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         let mut members = Self::get_role_members(&env, &role);
         if members.iter().all(|m| m != account) {
             members.push_back(account.clone());
-            env.storage().persistent().set(&DataKey::RoleMembers(role_to_id_with_env(&env, &role)), &members);
+            env.storage().persistent().set(&DataKey::RoleMembers(Self::role_to_id_with_env(&env, &role)), &members);
         }
 
         env.events().publish((symbol_short!("RlGrnt"), role, account), ());
@@ -479,7 +479,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
             }
         }
         assert!(found, "Account does not hold role");
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id_with_env(&env, &role)), &updated);
+        env.storage().persistent().set(&DataKey::RoleMembers(Self::role_to_id_with_env(&env, &role)), &updated);
 
         env.events().publish((symbol_short!("RlRvkd"), role, account), ());
     }
@@ -623,7 +623,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         let pauser_role = Self::role_symbol(&env, ROLE_PAUSER_CACHED);
         Self::require_role(&env, &pauser_role, &admin);
         env.storage().instance().set(&DataKey::Paused, &true);
-        env.events().publish((symbol_short!("ContractPaused"), admin), ());
+        env.events().publish((symbol_short!("CtrPaused"), admin), ());
     }
 
     /// Unpause the contract, re-enabling all state-mutating operations.
@@ -640,7 +640,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         let pauser_role = Self::role_symbol(&env, ROLE_PAUSER_CACHED);
         Self::require_role(&env, &pauser_role, &admin);
         env.storage().instance().set(&DataKey::Paused, &false);
-        env.events().publish((symbol_short!("ContractUnpaused"), admin), ());
+        env.events().publish((symbol_short!("CtrUnpaus"), admin), ());
     }
 
     /// Returns `true` if the contract is currently paused.
@@ -802,7 +802,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         env.storage().persistent().set(&key, &worker);
         env.storage().persistent().extend_ttl(&key, TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit Worker TTL extended event
-        env.events().publish((symbol_short!("WorkerTTLExtended"), id), ());
+        env.events().publish((symbol_short!("WrkTTLExt"), id.clone()), ());
 
         let list_key = DataKey::WorkerList;
         let mut list: Vec<Symbol> = env
@@ -814,7 +814,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         env.storage().persistent().set(&list_key, &list);
         env.storage().persistent().extend_ttl(&list_key, TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit WorkerList TTL extended event
-        env.events().publish((symbol_short!("WorkerListTTLExtended"), ()), ());
+        env.events().publish((symbol_short!("LstTTLExt"), ()), ());
 
         // #529: Maintain WorkerCount for efficient pagination.
         let count: u32 = env
@@ -827,7 +827,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
             .set(&DataKey::WorkerCount, &(count + 1));
 
         env.events().publish(
-            (symbol_short!("WorkerRegistered"), id),
+            (symbol_short!("WrkRegd"), id),
             (owner, category),
         );
     }
@@ -861,7 +861,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         let new_status = worker.is_active;
         env.storage().persistent().set(&DataKey::Worker(id.clone()), &worker);
 
-        env.events().publish((symbol_short!("WorkerToggled"), id), new_status);
+        env.events().publish((symbol_short!("WrkTgld"), id), new_status);
     }
 
     /// Update a worker's name, category, location hash, and contact hash. Owner only.
@@ -1131,7 +1131,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         if updated.iter().all(|m| m != new_admin) {
             updated.push_back(new_admin.clone());
         }
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id_with_env(&env, &admin_role)), &updated);
+        env.storage().persistent().set(&DataKey::RoleMembers(Self::role_to_id_with_env(&env, &admin_role)), &updated);
     }
 
     // -------------------------------------------------------------------------
@@ -1209,7 +1209,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         env.storage().persistent().set(&DataKey::Worker(id.clone()), &worker);
         env.storage().persistent().extend_ttl(&DataKey::Worker(id.clone()), TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit Worker TTL extended event
-        env.events().publish((symbol_short!("WorkerTTLExtended"), id), ());
+        env.events().publish((symbol_short!("WrkTTLExt"), id.clone()), ());
 
         env.events().publish((symbol_short!("RevUpd"), id), (review_count, avg_rating));
     }
@@ -1296,7 +1296,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         env.storage().persistent().set(&DataKey::Worker(id.clone()), &worker);
         env.storage().persistent().extend_ttl(&DataKey::Worker(id.clone()), TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit Worker TTL extended event
-        env.events().publish((symbol_short!("WorkerTTLExtended"), id), ());
+        env.events().publish((symbol_short!("WrkTTLExt"), id.clone()), ());
 
         env.events().publish((symbol_short!("SubRnw"), id), new_expires_at);
     }
@@ -1585,7 +1585,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
             env.storage().persistent().set(&key, &worker);
         env.storage().persistent().extend_ttl(&key, TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit Worker TTL extended event
-        env.events().publish((symbol_short!("WorkerTTLExtended"), id), ());
+        env.events().publish((symbol_short!("WrkTTLExt"), id.clone()), ());
             list.push_back(id.clone());
 
             env.events().publish(
@@ -1599,7 +1599,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         env.storage().persistent().set(&list_key, &list);
         env.storage().persistent().extend_ttl(&list_key, TTL_THRESHOLD, TTL_EXTEND_TO);
         // Emit WorkerList TTL extended event
-        env.events().publish((symbol_short!("WorkerListTTLExtended"), ()), ());
+        env.events().publish((symbol_short!("LstTTLExt"), ()), ());
 
         results
     }
@@ -1855,7 +1855,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         let is_curator = Self::is_curator(env.clone(), issuer.clone());
         assert!(is_admin || is_curator, "Not authorized");
 
-        let worker: Worker = env
+        let _worker: Worker = env
             .storage()
             .persistent()
             .get(&DataKey::Worker(worker_id.clone()))
@@ -2137,7 +2137,7 @@ fn role_to_id_with_env(env: &Env, role: &Symbol) -> u64 {
         }
         env.storage().persistent().set(&DataKey::Categories, &updated);
 
-        env.events().publish((symbol_short!("CatRemoved"), name), ());
+        env.events().publish((symbol_short!("CatRmvd"), name), ());
     }
 
     /// Return all valid on-chain categories.

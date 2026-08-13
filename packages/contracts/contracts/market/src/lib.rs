@@ -52,22 +52,21 @@ const ROLE_DISPUTE_MGR_ID: u64 = 3;
 const ROLE_UPGRADER_ID: u64 = 4;
 
 /// Convert a role symbol to its compact u64 ID for storage optimization.
-fn role_to_id(role: &Symbol) -> u64 {
-    match role.as_string().as_str() {
-        ROLE_ADMIN => ROLE_ADMIN_ID,
-        ROLE_PAUSER => ROLE_PAUSER_ID,
-        ROLE_FEE_MANAGER => ROLE_FEE_MANAGER_ID,
-        ROLE_DISPUTE_MGR => ROLE_DISPUTE_MGR_ID,
-        ROLE_UPGRADER => ROLE_UPGRADER_ID,
-        _ => {
-            // Fallback for unknown roles - create a hash-based ID
-            // This ensures forward compatibility while maintaining optimization for known roles
-            let hash = env.crypto().sha256(role.as_string().as_bytes());
-            // Take first 8 bytes and convert to u64
-            let mut id_bytes = [0u8; 8];
-            id_bytes.copy_from_slice(&hash[0..8]);
-            u64::from_le_bytes(id_bytes)
-        }
+/// Unknown roles map to u64::MAX as a safe sentinel — they will never collide
+/// with the well-known IDs above and will simply result in an empty member list.
+fn role_to_id(env: &Env, role: &Symbol) -> u64 {
+    if *role == Symbol::new(env, ROLE_ADMIN) {
+        ROLE_ADMIN_ID
+    } else if *role == Symbol::new(env, ROLE_PAUSER) {
+        ROLE_PAUSER_ID
+    } else if *role == Symbol::new(env, ROLE_FEE_MANAGER) {
+        ROLE_FEE_MANAGER_ID
+    } else if *role == Symbol::new(env, ROLE_DISPUTE_MGR) {
+        ROLE_DISPUTE_MGR_ID
+    } else if *role == Symbol::new(env, ROLE_UPGRADER) {
+        ROLE_UPGRADER_ID
+    } else {
+        u64::MAX
     }
 }
 
@@ -217,7 +216,7 @@ impl MarketContract {
         let role = Symbol::new(&env, ROLE_ADMIN);
         let mut members: Vec<Address> = Vec::new(&env);
         members.push_back(admin.clone());
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&role)), &members);
+        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&env, &role)), &members);
         env.events().publish((symbol_short!("RlGrnt"), role, admin), ());
     }
 
@@ -235,7 +234,11 @@ impl MarketContract {
     /// - `"Unauthorized"` if caller does not match the stored admin.
     /// - `"Not initialized"` if [`initialize`] has not been called.
     pub fn update_fee(env: Env, new_fee_bps: u32) {
-        let admin = Self::get_admin(env);
+        let admin: Address = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Admin)
+            .expect("Not initialized");
         Self::require_role(&env, &Symbol::new(&env, ROLE_FEE_MANAGER), &admin);
         assert!(new_fee_bps <= MAX_FEE_BPS, "fee_bps exceeds maximum (500)");
         let mut config: Config = env
@@ -276,8 +279,13 @@ impl MarketContract {
 fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     env.storage()
         .persistent()
-        .get(&DataKey::RoleMembers(role_to_id(role)))
+        .get(&DataKey::RoleMembers(role_to_id(env, role)))
         .unwrap_or(Vec::new(env))
+}
+
+/// Create a role symbol helper.
+fn role_symbol(env: &Env, role_str: &str) -> Symbol {
+    Symbol::new(env, role_str)
 }
 
     /// Assert that `caller` holds `role` and has authorised this call.
@@ -317,7 +325,7 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
         let mut members = Self::get_role_members(&env, &role);
         if members.iter().all(|m| m != account) {
             members.push_back(account.clone());
-            env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&role)), &members);
+            env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&env, &role)), &members);
         }
 
         env.events().publish((symbol_short!("RlGrnt"), role, account), ());
@@ -353,7 +361,7 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
             }
         }
         assert!(found, "Account does not hold role");
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&role)), &updated);
+        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&env, &role)), &updated);
 
         env.events().publish((symbol_short!("RlRvkd"), role, account), ());
     }
@@ -396,27 +404,10 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     /// # Events
     /// Emits `("Paused", admin)`.
     pub fn pause(env: Env, admin: Address) {
-        let pauser_role = Self::role_symbol(&env, ROLE_PAUSER);
+        let pauser_role = Symbol::new(&env, ROLE_PAUSER);
         Self::require_role(&env, &pauser_role, &admin);
         env.storage().instance().set(&DataKey::Paused, &true);
         env.events().publish((symbol_short!("Paused"), admin), ());
-    }
-
-    /// Unpause the contract, re-enabling all state-mutating operations.
-    ///
-    /// # Parameters
-    /// - `admin`: Must hold [`ROLE_PAUSER`]; `require_auth()` is enforced.
-    ///
-    /// # Panics
-    /// Panics with `"Missing role"` if `admin` does not hold `ROLE_PAUSER`.
-    ///
-    /// # Events
-    /// Emits `("Unpaused", admin)`.
-    pub fn unpause(env: Env, admin: Address) {
-        let pauser_role = Self::role_symbol(&env, ROLE_PAUSER);
-        Self::require_role(&env, &pauser_role, &admin);
-        env.storage().instance().set(&DataKey::Paused, &false);
-        env.events().publish((symbol_short!("Unpaused"), admin), ());
     }
 
     /// Unpause the contract, re-enabling all state-mutating operations.
@@ -463,20 +454,28 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     /// - `"Not initialized"` if [`initialize`] has not been called.
     /// - `"Unauthorized"` if caller does not match the stored admin.
     pub fn set_admin(env: Env, new_admin: Address) {
-        let current_admin = Self::get_admin(env);
-        current_admin.require_auth(); // Require auth from current admin
-        
-        // Update admin in persistent storage
+        let current_admin: Address = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Admin)
+            .expect("Not initialized");
+        current_admin.require_auth();
+
         env.storage().persistent().set(&DataKey::Admin, &new_admin);
-        
-        // Update role membership: remove old admin from ADMIN role, add new admin
+
+        // Update role membership: remove old admin, add new admin
         let admin_role = Self::role_symbol(&env, ROLE_ADMIN);
-        let mut members = Self::get_role_members(&env, &admin_role);
-        members.retain(|m| m != &current_admin); // Remove old admin
-        if !members.iter().any(|m| m == &new_admin) {
-            members.push_back(new_admin.clone()); // Add new admin if not already present
+        let old_members = Self::get_role_members(&env, &admin_role);
+        let mut updated: Vec<Address> = Vec::new(&env);
+        for m in old_members.iter() {
+            if m != current_admin {
+                updated.push_back(m);
+            }
         }
-        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&admin_role)), &members);
+        if updated.iter().all(|m| m != new_admin) {
+            updated.push_back(new_admin.clone());
+        }
+        env.storage().persistent().set(&DataKey::RoleMembers(role_to_id(&env, &admin_role)), &updated);
     }
 
     // -------------------------------------------------------------------------
@@ -918,7 +917,11 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     /// - `"Not initialized"` if [`initialize`] has not been called.
     /// - `"Unauthorized"` if caller does not match the stored admin.
     pub fn add_arbitrator(env: Env, arbitrator: Address) {
-        let admin = Self::get_admin(env);
+        let admin: Address = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Admin)
+            .expect("Not initialized");
         admin.require_auth();
         let mut arbitrators: Vec<Address> = env
             .storage()
@@ -941,7 +944,11 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     /// - `"Not initialized"` if [`initialize`] has not been called.
     /// - `"Unauthorized"` if caller does not match the stored admin.
     pub fn remove_arbitrator(env: Env, arbitrator: Address) {
-        let admin = Self::get_admin(env);
+        let admin: Address = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Admin)
+            .expect("Not initialized");
         admin.require_auth();
         let arbitrators: Vec<Address> = env
             .storage()
@@ -950,7 +957,7 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
             .unwrap_or(Vec::new(&env));
         let mut updated: Vec<Address> = Vec::new(&env);
         for a in arbitrators.iter() {
-            if a != &arbitrator {
+            if a != arbitrator {
                 updated.push_back(a.clone());
             }
         }
@@ -1125,7 +1132,11 @@ fn get_role_members(env: &Env, role: &Symbol) -> Vec<Address> {
     /// - `"Not initialized"` if [`initialize`] has not been called.
     /// - `"Unauthorized"` if caller does not match the stored admin.
     pub fn upgrade(env: Env, new_wasm_hash: soroban_sdk::BytesN<32>) {
-        let admin = Self::get_admin(env);
+        let admin: Address = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Admin)
+            .expect("Not initialized");
         admin.require_auth();
         let upgrader_role = Self::role_symbol(&env, ROLE_UPGRADER);
         Self::require_role(&env, &upgrader_role, &admin);
